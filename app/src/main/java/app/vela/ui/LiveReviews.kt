@@ -11,17 +11,16 @@ import androidx.compose.runtime.mutableStateOf
  * scrape in Settings if Google's markup shifts under the CSS surgery.
  */
 object LiveReviews {
-    val on = mutableStateOf(true)
+    // Nova build: locked off, no Settings row, set() is a no-op (app.vela.core.nova.NovaLockdown).
+    val on = mutableStateOf(false)
 
+    @Suppress("UNUSED_PARAMETER")
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, true)
+        on.value = false
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "live_reviews_panel"
 }

@@ -35,8 +35,7 @@ internal fun PerformanceSettingsScreen(onBack: () -> Unit) {
             hint = stringResource(R.string.settings_speech_preload_hint),
             switchModifier = topRow,
         )
-        GroupDivider()
-        FullPlaceLoadRow()
+        // Nova build: "Load all photos and reviews" removed.
         GroupDivider()
         // From Navigation (2026-10-03): it exists for the frame rate in turns, so it lives with the
         // other speed choices.

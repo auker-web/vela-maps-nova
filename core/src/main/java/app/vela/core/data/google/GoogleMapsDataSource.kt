@@ -587,6 +587,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun reviews(featureId: String): List<Review> = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io emptyList()
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return@io emptyList() // Nova build: removed
         // /maps/preview/review/listentitiesreviews — a keyless GET. The feature id
         // "0xHIGH:0xLOW" splits into two unsigned-64 decimals (1y/2y); 2i/3i page,
         // 3e1 sorts by most-relevant. The 1s session token can be any string.
@@ -603,6 +604,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun reviewFeed(featureId: String, hl: String?, pageToken: String): app.vela.core.data.google.parse.ReviewFeed? = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io null
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return@io null // Nova build: removed
         if (!featureId.contains(":")) return@io null
         session.ensure()
         val cal = calibration.current()
@@ -636,6 +638,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun placePhotoPage(featureId: String, pageToken: String): app.vela.core.data.google.parse.PhotoPage? = io {
         if (app.vela.core.data.NoGoogle.enabled || !featureId.contains(":")) return@io null
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return@io null // Nova build: removed
         session.ensure()
         val cal = calibration.current()
         var inner = cal.photosProto.replace("{FID}", featureId).replace("{COUNT}", PHOTO_COUNT.toString())
@@ -660,6 +663,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun placePhotos(featureId: String): List<app.vela.core.model.Photo> = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io emptyList()
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return@io emptyList() // Nova build: removed
         // batchexecute `hspqX` (/MapsPhotoService.ListEntityPhotos) — a keyless POST
         // (no `at` token, just the warmed session cookies). The feature id goes in
         // the proto verbatim ([2][0]); the response carries the full gallery, URL at
@@ -677,6 +681,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun streetView(location: LatLng, preferStreet: String?): app.vela.core.model.StreetViewPano? = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io null
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return@io null // Nova build: removed
         // Keyless nearest-pano lookup - the JS Maps API's own GeoPhotoService.SingleImageSearch,
         // authorized by referer (the get() helper already sends it). The parser returns null with no
         // imagery near the point.
@@ -746,6 +751,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun streetViewByPano(panoId: String): app.vela.core.model.StreetViewPano? = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io null
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return@io null // Nova build: removed
         // Epoch-exact pano fetch (walking): photometa/v1 by id, keyless. Same parser - it handles
         // the )]}' guard and the extra nesting. Lat/lng fall back to the response's own position.
         val cal = calibration.current()
@@ -755,6 +761,7 @@ class GoogleMapsDataSource @Inject constructor(
 
     override suspend fun streetViewTile(panoId: String, x: Int, y: Int, zoom: Int): ByteArray? = io {
         if (app.vela.core.data.NoGoogle.enabled) return@io null
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return@io null // Nova build: removed
         // The consumer equirect tile endpoint (what maps.google.com renders) - keyless, JPEG,
         // needs only the Google referer. Fixed template, no calibration: the panoid + x/y/zoom
         // fully address a tile in the standard SV pyramid.

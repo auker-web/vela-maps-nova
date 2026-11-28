@@ -2201,7 +2201,8 @@ fun MapScreen(
         // In-app Street View (keyless pano tiles on a GL sphere). HALF-SCREEN over the map by
         // default (Google-style: the map underneath shows a rotating view cone at the pano and
         // eases along as you walk), with a corner button to go full screen.
-        if (state.streetView != null || state.streetViewLoading) {
+        // Nova build: Street View removed; the viewer is never composed.
+        if (app.vela.core.nova.NovaLockdown.STREET_VIEW && (state.streetView != null || state.streetViewLoading)) {
             app.vela.ui.place.StreetViewScreen(
                 pano = state.streetView,
                 bitmap = state.streetViewBitmap,
@@ -2632,7 +2633,8 @@ fun MapScreen(
                 }
                 if (bareMap) {
                     // A newer release on GitHub (self-updater; the check is a Settings toggle).
-                    state.updateInfo?.let { u ->
+                    // Nova build: no self-update card.
+                    if (app.vela.core.nova.NovaLockdown.SELF_UPDATE) state.updateInfo?.let { u ->
                         UpdateCard(
                             versionName = u.versionName,
                             notes = u.notes,

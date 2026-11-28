@@ -55,7 +55,8 @@ internal fun BoxScope.MapFloaters(state: MapUiState, vm: MapViewModel, sheet: Sh
     DrivingChrome(state, vm)
     if (state.replaying && !state.demoDriving) ReplayControls(state, vm)
     // Only beside its sheet: with the search page up the place stays selected and the sheet is gone.
-    if (sheet.shown.value) StreetViewThumb(state, vm, sheet.top)
+    // Nova build: no Street View thumbnail or 360 window (unmounted, not hidden).
+    if (app.vela.core.nova.NovaLockdown.STREET_VIEW && sheet.shown.value) StreetViewThumb(state, vm, sheet.top)
     MapKeysCrosshair(state)
 }
 

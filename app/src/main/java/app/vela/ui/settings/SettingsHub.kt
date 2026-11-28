@@ -342,19 +342,14 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_transit_stops_train to SettingsSection.PLACES,
     R.string.settings_place_pages to SettingsSection.PLACES,
     // Places (place pages)
-    R.string.settings_show_reviews to SettingsSection.PLACES,
-    R.string.settings_reviews_on_tap to SettingsSection.PLACES,
     R.string.settings_nav_north_up to SettingsSection.NAVIGATION,
     R.string.settings_zoom_to_turn to SettingsSection.NAVIGATION,
     R.string.settings_fused_position to SettingsSection.NAVIGATION,
     R.string.settings_zoom_to_turn_floor to SettingsSection.NAVIGATION,
     R.string.settings_road_numbers to SettingsSection.NAVIGATION,
     R.string.settings_puck_shape to SettingsSection.NAVIGATION,
-    R.string.settings_photos_on_tap to SettingsSection.PLACES,
     R.string.settings_details_retry to SettingsSection.PLACES,
     R.string.settings_route_traffic_on_tap to SettingsSection.PRIVACY,
-    R.string.settings_read_all_reviews to SettingsSection.PLACES,
-    R.string.settings_load_photos to SettingsSection.PLACES,
     R.string.settings_hide_adult to SettingsSection.PLACES,
     R.string.settings_hide_external_links to SettingsSection.PLACES,
     // Navigation
@@ -450,7 +445,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_name_trips to SettingsSection.DIAGNOSTICS,
     R.string.settings_texture_render to SettingsSection.PERFORMANCE,
     R.string.settings_speech_preload to SettingsSection.PERFORMANCE,
-    R.string.settings_full_place_load to SettingsSection.PERFORMANCE,
     R.string.settings_performance to SettingsSection.PERFORMANCE,
     R.string.settings_save_trips to SettingsSection.DIAGNOSTICS,
     R.string.settings_building_debug to SettingsSection.DIAGNOSTICS,
@@ -462,7 +456,4 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     // About
     R.string.settings_support to SettingsSection.ABOUT,
     R.string.settings_version to SettingsSection.ABOUT,
-    R.string.settings_update_auto to SettingsSection.ABOUT,
-    R.string.settings_update_channel to SettingsSection.ABOUT,
-    R.string.settings_update_check_now to SettingsSection.ABOUT,
 )

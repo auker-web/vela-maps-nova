@@ -10,19 +10,19 @@ import androidx.compose.runtime.mutableStateOf
  * [LiveReviews] / [Traffic], persisted in vela_settings.
  */
 object ShowReviews {
-    val on = mutableStateOf(true)
+    // Nova build: locked off. Not read from or written to preferences; the Settings row is gone
+    // and set() is a no-op, so nothing can turn it back on (app.vela.core.nova.NovaLockdown.REVIEWS).
+    val on = mutableStateOf(false)
 
+    @Suppress("UNUSED_PARAMETER")
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, true)
+        on.value = false
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "show_reviews"
 }
 
 /**
@@ -31,19 +31,19 @@ object ShowReviews {
  * request, so this is also the data-saver switch).
  */
 object LoadPhotos {
-    val on = mutableStateOf(true)
+    // Nova build: locked off. Not read from or written to preferences; the Settings row is gone
+    // and set() is a no-op, so nothing can turn it back on (app.vela.core.nova.NovaLockdown.PHOTOS).
+    val on = mutableStateOf(false)
 
+    @Suppress("UNUSED_PARAMETER")
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, true)
+        on.value = false
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "load_photos"
 }
 
 /**
@@ -119,19 +119,19 @@ object HideExternalLinks {
 
 /** Reviews load only when the user taps "Show reviews" on a place (pref `reviews_on_tap`, off). */
 object ReviewsOnTap {
+    // Nova build: locked off. Not read from or written to preferences; the Settings row is gone
+    // and set() is a no-op, so nothing can turn it back on (app.vela.core.nova.NovaLockdown.REVIEWS).
     val on = mutableStateOf(false)
 
+    @Suppress("UNUSED_PARAMETER")
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, false)
+        on.value = false
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "reviews_on_tap"
 }
 
 /** Routes ask Google for live traffic only after the user taps "Show traffic" (pref
@@ -154,19 +154,19 @@ object RouteTrafficOnTap {
 
 /** Place photos load only when the user taps Show photos (pref `photos_on_tap`, off). */
 object PhotosOnTap {
+    // Nova build: locked off. Not read from or written to preferences; the Settings row is gone
+    // and set() is a no-op, so nothing can turn it back on (app.vela.core.nova.NovaLockdown.PHOTOS).
     val on = mutableStateOf(false)
 
+    @Suppress("UNUSED_PARAMETER")
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, false)
+        on.value = false
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "photos_on_tap"
 }
 
 /** Retry a place's details while popular times are missing (pref `details_retry`, on). Off = one request. */

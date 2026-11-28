@@ -1135,7 +1135,8 @@ fun PlaceSheet(
                 // coverage shows a brief "no Street View here" toast.
                 // Hidden without Google: the imagery is Google's, and a pill that always answers
                 // "no Street View here" is worse than no pill.
-                if (!app.vela.ui.GoogleFree.on.value) {
+                // Nova build: Street View removed; the pill is not composed.
+                if (app.vela.core.nova.NovaLockdown.STREET_VIEW && !app.vela.ui.GoogleFree.on.value) {
                     ActionPill(Sym.Streetview, stringResource(R.string.place_street_view), onClick = onStreetView)
                 }
             }
@@ -3340,11 +3341,12 @@ object FullReviewsOverlay {
  *  edge-to-edge window. The gallery is drawn after the reviews page so a review-photo tap layers on top. */
 @Composable
 fun PlaceOverlays() {
-    FullReviewsOverlay.req?.let { r ->
+    // Nova build: the full reviews page and the photo viewer are never composed.
+    if (app.vela.core.nova.NovaLockdown.REVIEWS) FullReviewsOverlay.req?.let { r ->
         val dark = isAppInDarkTheme()
         FullScreenReviewsContent(r.featureId, r.place, if (dark) InkDark else InkLight, if (dark) DimDark else DimLight) { FullReviewsOverlay.dismiss() }
     }
-    GalleryOverlay.req?.let { r ->
+    if (app.vela.core.nova.NovaLockdown.PHOTOS) GalleryOverlay.req?.let { r ->
         PhotoGalleryContent(r.urls, r.dates, r.start) { GalleryOverlay.dismiss() }
     }
 }

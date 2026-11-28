@@ -48,3 +48,7 @@ core/libs/*.jar
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Nova build signing material (never commit)
+keys/
+release-artifacts/

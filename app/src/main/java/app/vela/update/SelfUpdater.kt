@@ -76,6 +76,7 @@ class SelfUpdater @Inject constructor(
      *  changes), or the newest nightly when that is ahead and holds canary's commit
      *  ([canaryPick]). */
     suspend fun check(installedVersionCode: Int, channel: String = CHANNEL_STABLE): UpdateInfo? = withContext(Dispatchers.IO) {
+        if (!app.vela.core.nova.NovaLockdown.SELF_UPDATE) return@withContext null // Nova build: no self-update
         val currentVersionCode = legacyCode(installedVersionCode)
         runCatching {
             fun releaseToInfo(o: JSONObject): UpdateInfo? {

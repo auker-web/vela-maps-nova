@@ -117,6 +117,7 @@ class WebPhotoFetcher @Inject constructor(
      *  whole cold start on top of the place page load. Booted, not running: the session puts
      *  the view to sleep once the page has landed. No-op while the view exists. */
     suspend fun warm() {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no photo WebView, ever
         if (warmed) return
         session {
             if (warmed || webView != null) return@session
@@ -151,6 +152,7 @@ class WebPhotoFetcher @Inject constructor(
         onHistogram: ((List<Int>) -> Unit)? = null,
         onPhotoDates: ((List<Pair<String, String>>) -> Unit)? = null,
     ): List<Photo> {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return emptyList() // Nova build: no photo WebView, ever
         val cid = cidOf(featureId) ?: return emptyList()
         synchronized(cache) { cache[featureId] }?.let { cached ->
             if (onHistogram != null) histCache[featureId]?.let(onHistogram) // cached walk = cached histogram

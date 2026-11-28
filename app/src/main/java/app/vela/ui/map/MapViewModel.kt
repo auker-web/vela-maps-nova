@@ -1829,6 +1829,7 @@ class MapViewModel @Inject constructor(
      *  NB called from init{}, which runs BEFORE the later-declared `settingsPrefs` field
      *  initializer — resolve the prefs locally or this NPEs on launch (it did). */
     private fun maybeCheckForUpdate() {
+        if (!app.vela.core.nova.NovaLockdown.SELF_UPDATE) return // Nova build: no self-update
         val prefs = appContext.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
         if (!prefs.getBoolean("self_update_check", true)) return
         val now = System.currentTimeMillis()
@@ -1845,6 +1846,7 @@ class MapViewModel @Inject constructor(
     /** Settings "Check for updates" button — unthrottled, reports back via [onResult]
      *  (true = an update was found and the card is up; false = already current / check failed). */
     fun checkForUpdateNow(onResult: (Boolean) -> Unit) {
+        if (!app.vela.core.nova.NovaLockdown.SELF_UPDATE) { onResult(false); return } // Nova build: no self-update
         val channel = app.vela.update.SelfUpdater.channel(settingsPrefs)
         viewModelScope.launch {
             val info = selfUpdater.check(app.vela.BuildConfig.VERSION_CODE, channel)
@@ -1937,6 +1939,7 @@ class MapViewModel @Inject constructor(
     }
 
     fun downloadUpdate() {
+        if (!app.vela.core.nova.NovaLockdown.SELF_UPDATE) return // Nova build: no self-update
         val info = _state.value.updateInfo ?: return
         if (_state.value.updateDownloadPct != null) return // already downloading
         updateCancel.set(false)
@@ -1963,6 +1966,7 @@ class MapViewModel @Inject constructor(
     /** Install the held-back update anyway; the car will stop listing Vela until it is installed
      *  again the way it was the first time. */
     fun installPendingUpdate() {
+        if (!app.vela.core.nova.NovaLockdown.SELF_UPDATE) return // Nova build: no self-update
         val apk = _state.value.updateApkPending ?: return
         _state.update { it.copy(updateApkPending = null, updateInfo = null) }
         selfUpdater.install(apk)
@@ -3294,6 +3298,13 @@ class MapViewModel @Inject constructor(
         // included, so the link closes it.
         closeRouteDetail()
         if (link.streetView && openStreetViewLink(link)) return
+        // Nova build: Street View is removed. A Street View link opens its point as a plain location
+        // link; one that names only a panorama opens nothing.
+        if (link.streetView) {
+            if (link.lat == null || link.lng == null) return
+            openDeepLink(link.copy(streetView = false, panoId = null, heading = null))
+            return
+        }
         // The user's choice for links (LinkAction): a plain location link can open directions,
         // and either kind can start the drive once its route lands (the one-tap Start path, so
         // the precise-location and notification gates still apply).
@@ -3338,6 +3349,7 @@ class MapViewModel @Inject constructor(
      * the caller opens it as a plain point instead.
      */
     private fun openStreetViewLink(link: MapLink): Boolean {
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return false // Nova build: no Street View
         if (app.vela.ui.GoogleFree.on.value) return false
         val at = link.lat?.let { la -> link.lng?.let { ln -> LatLng(la, ln) } }
         val pano = link.panoId
@@ -4060,6 +4072,7 @@ class MapViewModel @Inject constructor(
      *  stitch its tiles into the equirect the GL viewer textures. No coverage → a brief toast, no
      *  viewer. Two-stage state so the viewer can show a spinner while tiles load. */
     fun openStreetView(place: Place) {
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return // Nova build: no Street View
         // COPY GOOGLE when we can: the search response's own SV thumbnail carries the exact pano id
         // + camera yaw the Google app opens (svPanoId/svYawDeg). Using them verbatim lands on the
         // same imagery, facing the same way - no picking, no aiming. The heuristics below are only
@@ -4108,6 +4121,7 @@ class MapViewModel @Inject constructor(
         nearLocation: app.vela.core.model.LatLng? = null,
         fetch: suspend () -> app.vela.core.model.StreetViewPano?,
     ) {
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return // Nova build: no Street View
         streetViewJob?.cancel()
         _state.value.streetViewBitmap?.recycle()
         _state.update {
@@ -4207,6 +4221,7 @@ class MapViewModel @Inject constructor(
     /** Go back (or forward) in time: load a historical capture's tiles by pano id, keeping the base
      *  pano's metadata (so the date picker + walk arrows return when you come back to the present). */
     fun timeTravelStreetView(time: app.vela.core.model.StreetViewTime) {
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW) return // Nova build: no Street View
         val base = _state.value.streetView ?: return
         // Back to the capture already on screen: nothing to load, just relabel (and keep
         // the bitmap - the shared path below recycles it before fetching).
@@ -4387,6 +4402,7 @@ class MapViewModel @Inject constructor(
      * thumbnail's own gates (photos on, not on tap, Google on, online).
      */
     private fun thumbPano(p: Place) {
+        if (!app.vela.core.nova.NovaLockdown.STREET_VIEW || !app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no Street View thumbnail
         val sel = _state.value.selected ?: return
         if (sel.id != p.id || sel.svPanoId != null || !sel.isListing() || sel.featureId?.contains(':') != true) return
         if (!app.vela.ui.LoadPhotos.on.value || app.vela.ui.PhotosOnTap.on.value || googleOff()) return
@@ -4453,6 +4469,7 @@ class MapViewModel @Inject constructor(
     /** "More photos": the next gallery page, one request of 50 (a limited session gets 10; 2026-09-23). When the first batch
      *  came from the page walk instead (the RPC gave nothing), it walks the whole gallery. */
     fun loadAllPhotos() {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no photos
         val st = _state.value
         val p = st.selected ?: return
         val fid = p.featureId ?: return
@@ -4501,6 +4518,7 @@ class MapViewModel @Inject constructor(
 
     /** The Photos tab's Menu chip: walk the gallery for its categories, on tap only. */
     fun loadPhotoCategories() {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no photos
         val p = _state.value.selected ?: return
         if (_state.value.photosLoading) return
         _state.update { it.copy(morePhotosFor = null, photoWalkedFor = p.featureId) }
@@ -4509,11 +4527,13 @@ class MapViewModel @Inject constructor(
 
     /** "Show photos" tapped ([app.vela.ui.PhotosOnTap]). */
     fun loadPhotosNow() {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no photos
         val p = _state.value.selected ?: return
         fetchPhotos(p, force = true)
     }
 
     private fun fetchPhotos(p: Place, full: Boolean = app.vela.ui.FullPlaceLoad.on.value, force: Boolean = false) {
+        if (!app.vela.core.nova.NovaLockdown.PHOTOS) return // Nova build: no photos
         // "Load photos" off: never start the gallery scrape (it's the heaviest per-place
         // request); the sheet also hides the photo strip, so no loading flag either.
         if (!app.vela.ui.LoadPhotos.on.value || googleOff()) return
@@ -4699,6 +4719,7 @@ class MapViewModel @Inject constructor(
 
     /** "More reviews": the next page of the native feed, appended. */
     fun loadMoreReviews() {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         val st = _state.value
         val p = st.selected ?: return
         val fid = p.featureId ?: return
@@ -4732,6 +4753,7 @@ class MapViewModel @Inject constructor(
      * Performance "Load all photos and reviews" ([app.vela.ui.FullPlaceLoad]) keeps the old eager load.
      */
     private fun requestReviews(p: Place) {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         val onTap = app.vela.ui.ReviewsOnTap.on.value
         if (app.vela.ui.FullPlaceLoad.on.value && !onTap) { reviewsPendingFor = null; fetchReviews(p); return }
         if (!app.vela.ui.ShowReviews.on.value || googleOff()) return
@@ -4744,6 +4766,7 @@ class MapViewModel @Inject constructor(
 
     /** "Show reviews" tapped ([app.vela.ui.ReviewsOnTap]). */
     fun loadReviewsNow() {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         _state.update { it.copy(reviewsAwaitingTapFor = null, reviewsLoading = true) }
         startPendingReviews()
     }
@@ -4751,6 +4774,7 @@ class MapViewModel @Inject constructor(
     /** The Reviews tab is on screen: start the reviews armed by [requestReviews] for the place still
      *  open. Idempotent; a place that changed in between is dropped. */
     fun ensureReviews() {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         // No hidden Google page while a drive is running: the sheet is behind the nav screen and
         // the page's WebView boot and script were on the drive's first seconds (Perfetto 2026-09-28).
         if (_state.value.navigating) return
@@ -4759,6 +4783,7 @@ class MapViewModel @Inject constructor(
     }
 
     private fun startPendingReviews() {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         val p = reviewsPendingFor ?: return
         val sel = _state.value.selected
         reviewsPendingFor = null
@@ -4769,6 +4794,7 @@ class MapViewModel @Inject constructor(
     private var reviewsPendingFor: Place? = null
 
     private fun fetchReviews(p: Place, force: Boolean = false) {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         // "Show reviews" off: no review section is rendered, so don't scrape either.
         if (!app.vela.ui.ShowReviews.on.value || googleOff()) return
         // BARE transit stops: never scrape reviews. A bus stop's content is its departure board, not
@@ -4894,6 +4920,7 @@ class MapViewModel @Inject constructor(
      *  the open place. (The reviews RPC flakes intermittently; the auto-retry covers a quick
      *  blip, this covers one that's stuck for longer than the place sheet's first try.) */
     fun retryReviews() {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: no reviews
         val p = _state.value.selected ?: return
         fetchReviews(p, force = true)
     }

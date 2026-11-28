@@ -104,6 +104,7 @@ fun GoogleReviewsPanel(
     // panel exists only as this full-screen view.
     fullScreen: Boolean = false,
 ) {
+    if (!app.vela.core.nova.NovaLockdown.REVIEWS) return // Nova build: the Google reviews page is never composed
     val cid = cidOf(featureId) ?: return
     // rememberUpdatedState: the WebView is built once (factory), but onPhotos may recompose — read
     // the latest through this so a tapped photo always reaches the current handler.

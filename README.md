@@ -1,3 +1,44 @@
+# Vela Maps (Nova build)
+
+A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** by PimpinPumpkin and the Vela contributors
+(upstream: <https://github.com/PimpinPumpkin/Vela>, tag `v0.5.2958`), made for D-pad flip phones such as the
+**Kyocera E4830** (AT&T DuraXE Epic, Android 10, 240x320, no touchscreen).
+
+This fork is licensed under the **GNU General Public License v3** (see [LICENSE](LICENSE)), the same as upstream, and comes with no warranty.
+All credit for Vela Maps goes to its upstream authors. This repository is not affiliated with or endorsed by them.
+
+## What is different from upstream 0.5.2958
+
+- **Business and place photos removed**: no photo fetching, gallery, or menu photos; no photo or review-photo loading.
+- **Google reviews removed**: no review text, review tab, or review fetching. (Star rating and review count remain as place metadata.)
+- **Street View removed**: no 360 button, peek window, or Street View links.
+- **In-app self-updater removed**: no update check, download, or Settings entries.
+- The Settings rows for these features are gone, and a network-level block returns an error for their Google endpoints.
+- **About > Source code** links to this repository (GPLv3 source offer).
+- Package name is `app.vela.nova` (installs next to upstream Vela). App name and version (0.5.2958) are unchanged.
+- The upstream GitHub Actions workflows and funding/dependabot files were removed from this fork.
+
+The full change is in [`nova.patch`](nova.patch) (a diff against upstream tag `v0.5.2958`) and in the git history of this repo
+(the upstream history is preserved; the Nova commits are on top). The main new file is
+`core/src/main/java/app/vela/core/nova/NovaLockdown.kt`.
+
+## Download
+
+See the [Releases](../../releases) page. **For the Kyocera E4830 (and other 32-bit ARM phones) use
+`vela-maps-nova-0.5.2958-armeabi-v7a.apk`.** For 64-bit phones use `vela-maps-nova-0.5.2958-arm64-v8a.apk`.
+Verify downloads against `SHA256SUMS`. Releases are signed with the Nova key (SHA-256 of the signing certificate:
+`25c6bf06cdd131e4a60f931c6c9b003f9ad66c396928d785dd50d91e6818f1d2`).
+
+## Building
+
+See the upstream build notes below. The runtime libraries that upstream CI downloads (`core/libs/*.jar`, `app/libs/*.aar`) are not in git; fetch them as upstream's `ci.yml` does.
+Example: `./gradlew :app:assembleRelease -PabiSplits -PappId=app.vela.nova -PappVersionName=0.5.2958 -PappVersionCode=49580`.
+Builds made without a MapTiler key fall back to keyless OpenFreeMap tiles.
+
+---
+
+# Upstream README (Vela Maps)
+
 <div align="center">
 
 <img src="docs/logo.svg" width="120" alt="Vela Maps logo">

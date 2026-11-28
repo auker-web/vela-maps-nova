@@ -36,6 +36,8 @@ class VelaApp : Application(), coil.ImageLoaderFactory {
         // The shared client (Google hosts go over Cronet and are counted), with Chrome's image
         // headers put on Google image requests first; Coil's own client said "okhttp/4.12.0".
         .okHttpClient { http.newBuilder().apply { interceptors().add(0, app.vela.core.net.GoogleTransport.imageHeaders) }.build() }
+        // Nova build: place, review and Street View images are refused before any request is made.
+        .components { add(NovaImageBlock) }
         .memoryCache {
             coil.memory.MemoryCache.Builder(this)
                 .maxSizeBytes(if (app.vela.ui.MemoryPressure.lowRam) 16 * 1024 * 1024 else 48 * 1024 * 1024)
@@ -251,5 +253,23 @@ class VelaApp : Application(), coil.ImageLoaderFactory {
         // Persist any fatal crash (stack trace + breadcrumbs) so it survives the
         // restart and can be exported from Settings → Diagnostics next launch.
         CrashCatcher.install(this) { diag.snapshot() }
+    }
+}
+
+
+/** Nova build: Coil refuses Google place, review and Street View image URLs (app.vela.core.nova.NovaLockdown). */
+private object NovaImageBlock : coil.intercept.Interceptor {
+    override suspend fun intercept(chain: coil.intercept.Interceptor.Chain): coil.request.ImageResult {
+        val data = chain.request.data
+        val url = when (data) {
+            is String -> data
+            is android.net.Uri -> data.toString()
+            is okhttp3.HttpUrl -> data.toString()
+            else -> null
+        }
+        if (app.vela.core.nova.NovaLockdown.blockedImageUrl(url)) {
+            return coil.request.ErrorResult(null, chain.request, IllegalStateException("Blocked in this build"))
+        }
+        return chain.proceed(chain.request)
     }
 }

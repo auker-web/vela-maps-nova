@@ -97,6 +97,7 @@ class WebReviewsFetcher @Inject constructor(
         cap: Int = 50,
         onHistogram: (List<Int>) -> Unit = {},
     ): List<Review> {
+        if (!app.vela.core.nova.NovaLockdown.REVIEWS) return emptyList() // Nova build: no reviews WebView, ever
         val cid = cidOf(featureId) ?: return emptyList()
         return session {
             var reqId = ""
