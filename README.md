@@ -1,6 +1,6 @@
 # Vela Maps (Nova build)
 
-A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** (this build: `0.5.2958-nova.2`) by PimpinPumpkin and the Vela contributors
+A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** (this build: `0.5.2958-nova.3`) by PimpinPumpkin and the Vela contributors
 (upstream: <https://github.com/PimpinPumpkin/Vela>, tag `v0.5.2958`), made for D-pad flip phones such as the
 **Kyocera E4830** (AT&T DuraXE Epic, Android 10, 240x320, no touchscreen).
 
@@ -13,7 +13,7 @@ All credit for Vela Maps goes to its upstream authors. This repository is not af
 - **Google reviews removed**: no review text, review tab, or review fetching. (Star rating and review count remain as place metadata.)
 - **Street View removed**: no 360 button, peek window, or Street View links.
 - **In-app self-updater removed**: no update check, download, or Settings entries.
-- **Adult venues and bars locked out (0.5.2958-nova.2)**, hard-coded with no setting to re-enable: the Bars chip is gone; bars, pubs, taverns, taprooms, nightclubs, lounges, beer gardens, breweries and brewpubs, wine/cocktail/sports bars, liquor/wine/bottle shops, strip clubs, adult entertainment, sex/erotic shops, adult cinemas/video, brothels, swingers clubs and escort services are filtered from search results, suggestions, voice search, nearby/ambient pins, offline search and the map's own POI layers. Opening one directly (a link, a saved place) shows "Not available". Matching uses Google place types and categories first (plus OSM/Overture categories); names are only checked for places with no category. Casinos, vape/tobacco/cannabis shops and wineries/distilleries are not blocked. See `core/src/main/java/app/vela/core/nova/NovaBlock.kt`.
+- **Adult venues, bars, gambling, wineries/distilleries and tobacco/vape/cannabis shops locked out (0.5.2958-nova.2, expanded in 0.5.2958-nova.3)**, hard-coded with no setting to re-enable: the Bars chip is gone; bars, pubs, taverns, taprooms, nightclubs, lounges, beer gardens, breweries and brewpubs, wine/cocktail/sports bars, liquor/wine/bottle shops, strip clubs, adult entertainment, sex/erotic shops, adult cinemas/video, brothels, swingers clubs and escort services, casinos, gambling halls, betting shops, bingo halls, lottery-only shops, slot parlors, wineries, vineyards, distilleries, tobacco/smoke shops, vape shops, cannabis dispensaries, CBD shops and head shops are filtered from search results, suggestions, voice search, nearby/ambient pins, offline search and the map's own POI layers. Opening one directly (a link, a saved place) shows "Not available". Matching uses Google place types and categories first (plus OSM/Overture categories); names are only checked for places with no category. Grocery stores, supermarkets and convenience stores stay visible even when they sell alcohol or tobacco. See `core/src/main/java/app/vela/core/nova/NovaBlock.kt`.
 - The Settings rows for these features are gone, and a network-level block returns an error for their Google endpoints.
 - **About > Source code** links to this repository (GPLv3 source offer).
 - Package name is `app.vela.nova` (installs next to upstream Vela). App name and version (0.5.2958) are unchanged.
@@ -33,7 +33,7 @@ Verify downloads against `SHA256SUMS`. Releases are signed with the Nova key (SH
 ## Building
 
 See the upstream build notes below. The runtime libraries that upstream CI downloads (`core/libs/*.jar`, `app/libs/*.aar`) are not in git; fetch them as upstream's `ci.yml` does.
-Example: `./gradlew :app:assembleRelease -PabiSplits -PappId=app.vela.nova -PappVersionName=0.5.2958-nova.2 -PappVersionCode=49590`.
+Example: `./gradlew :app:assembleRelease -PabiSplits -PappId=app.vela.nova -PappVersionName=0.5.2958-nova.3 -PappVersionCode=49600`.
 Builds made without a MapTiler key fall back to keyless OpenFreeMap tiles.
 
 ---

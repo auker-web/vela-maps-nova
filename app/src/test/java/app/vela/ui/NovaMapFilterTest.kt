@@ -17,7 +17,8 @@ class NovaMapFilterTest {
         assertEquals(3, sub.size)
         sub.forEach { m ->
             val v = m.groupValues[1]
-            listOf("bar", "pub", "nightclub", "biergarten", "stripclub", "brothel", "swingerclub", "alcohol").forEach {
+            listOf("bar", "pub", "nightclub", "biergarten", "stripclub", "brothel", "swingerclub", "alcohol",
+                "casino", "gambling", "tobacco", "winery", "distillery", "vineyard", "cannabis").forEach {
                 assertTrue("subclass list lacks $it", "\"$it\"" in v)
             }
         }
