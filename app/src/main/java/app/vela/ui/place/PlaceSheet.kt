@@ -1186,7 +1186,9 @@ fun PlaceSheet(
 
             // "People also search for": related places (Google-style). Filled by the
             // detail re-fetch (root [2][11][0]); a horizontal row of tappable cards.
-            if (place.similarPlaces.isNotEmpty()) {
+            // Nova build: the "People also search for" row is removed. Its cards carry only a name and a
+            // point, no category, so a bar or adult venue could not be told apart in it (NovaBlock).
+            if (app.vela.core.nova.NovaLockdown.SIMILAR_PLACES && place.similarPlaces.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
                 Text(stringResource(R.string.place_people_also_search), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = ink)
                 Row(

@@ -63,7 +63,9 @@ object CoreModule {
     fun mapDataSource(
         mock: MockMapDataSource,
         google: GoogleMapsDataSource,
-    ): MapDataSource = if (VelaConfig.USE_GOOGLE_SOURCE) google else mock
+    ): MapDataSource =
+        // Nova build: adult venues and bars are filtered out of every source (app.vela.core.nova.NovaBlock).
+        app.vela.core.nova.NovaFilteredDataSource(if (VelaConfig.USE_GOOGLE_SOURCE) google else mock)
 
     /**
      * The on-device routing engine: OsmAnd obf region files from **internal** storage

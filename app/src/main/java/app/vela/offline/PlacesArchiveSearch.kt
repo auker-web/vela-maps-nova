@@ -35,6 +35,7 @@ object PlacesArchiveSearch {
      *  one index fetch (cached after the first search) and a few range requests. */
     fun search(archive: PmtilesReader.Archive, near: LatLng, query: String, want: Int = 60, maxRings: Int = MAX_RINGS): List<Place> {
         val out = ArrayList<Place>()
+        if (app.vela.core.nova.NovaBlock.blockedQuery(query)) return out // Nova build: adult/bar category queries find nothing
         val z = archive.header?.maxZoom ?: return out
         val (cx, cy) = PmtilesReader.tileOf(near.lat, near.lng, z)
         val n = 1 shl z
@@ -54,7 +55,7 @@ object PlacesArchiveSearch {
             if (r > MIN_RINGS && out.size >= want) break
         }
         // A point near a tile edge is stored in the neighbor too (tippecanoe's buffer).
-        return out.distinctBy { it.id }
+        return app.vela.core.nova.NovaBlock.filter(out.distinctBy { it.id }) // Nova build: no adult venues or bars
     }
 
     /** The same Place a tap on the map builds from the feature (VelaMapView's open-places tap). */

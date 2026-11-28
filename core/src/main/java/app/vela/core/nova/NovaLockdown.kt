@@ -22,6 +22,7 @@ object NovaLockdown {
     /** GPLv3 source offer: the complete corresponding source of this modified build. */
     const val SOURCE_URL = "https://github.com/auker-web/vela-maps-nova"
 
+    const val SIMILAR_PLACES = false // "People also search for" cards have no category to filter on
     const val SELF_UPDATE = false
 
     /** Hosts that serve Google place photos, review photos, avatars and Street View imagery. */

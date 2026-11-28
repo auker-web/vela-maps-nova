@@ -56,7 +56,7 @@ object PhotonGeocoder {
                 .execute().use { if (it.isSuccessful) it.body?.string() else null }
         }.getOrNull() ?: return emptyList()
         val parsed = runCatching { json.decodeFromString<PhotonResp>(body) }.getOrNull() ?: return emptyList()
-        return parsed.features.mapNotNull { f ->
+        return app.vela.core.nova.NovaBlock.filter(parsed.features.mapNotNull { f ->
             val c = f.geometry?.coordinates ?: return@mapNotNull null
             if (c.size < 2) return@mapNotNull null
             val loc = LatLng(c[1], c[0])
@@ -83,7 +83,7 @@ object PhotonGeocoder {
                     .joinToString(", "),
                 distanceMeters = near?.distanceTo(loc),
             )
-        }
+        })
     }
 
     @Serializable

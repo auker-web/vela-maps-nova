@@ -740,7 +740,7 @@ class MapViewModel @Inject constructor(
         // the phone" signal (roaming-aware, no GPS wait, no permission), falling back to the
         // locale's region. Refreshed each launch. Fixes the US-shaped results a non-US user got
         // regardless of language (the gl half of issue #71); a US phone is byte-identical.
-        (dataSource as? app.vela.core.data.google.GoogleMapsDataSource)?.glRegion = runCatching {
+        (((dataSource as? app.vela.core.nova.NovaFilteredDataSource)?.inner ?: dataSource) as? app.vela.core.data.google.GoogleMapsDataSource)?.glRegion = runCatching {
             val tm = appContext.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
             tm?.networkCountryIso?.takeIf { it.isNotBlank() } ?: tm?.simCountryIso?.takeIf { it.isNotBlank() }
         }.getOrNull() ?: java.util.Locale.getDefault().country.takeIf { it.isNotBlank() }
@@ -1703,6 +1703,7 @@ class MapViewModel @Inject constructor(
      *  (assign-as-Home/Work, stop and endpoint pickers, a stop on a live drive), minus the
      *  search-by-name enrichment: searching "John Snow" near a house finds nothing useful. */
     private fun selectContactPlace(base: Place) {
+        if (app.vela.core.nova.NovaBlock.blocked(base)) { flashStatus(app.vela.core.nova.NovaBlock.NOT_AVAILABLE); return } // Nova build
         val sp = SavedPlace.of(base).copy(bare = true)
         if (consumeAssign(sp)) return
         if (_state.value.pickingStop) { addStop(base); return }
@@ -3621,6 +3622,8 @@ class MapViewModel @Inject constructor(
 
     /** Open [p]. [lookup] false opens it as it is, asking nothing about it (Home and Work). */
     fun selectPlace(p: Place, lookup: Boolean = true) {
+        // Nova build: an adult venue or a bar never opens; say so neutrally (NovaBlock).
+        if (app.vela.core.nova.NovaBlock.blocked(p)) { flashStatus(app.vela.core.nova.NovaBlock.NOT_AVAILABLE); return }
         // A custom map's planned route, picked from the list: its line's own sheet.
         if (p.id.startsWith(ROUTE_ROW_ID)) {
             shapeForRow(p)?.let { openShape(it, p.location); _state.update { s -> s.copy(center = p.location) } }
@@ -7899,6 +7902,43 @@ class MapViewModel @Inject constructor(
     // early caller reads it as null and the app dies on launch before the map ever draws. Any
     // future pref read that has to happen at construction belongs after this line too.
     init { refreshRouteBar(); scheduleAutoRegionPatches() }
+
+    // Nova build: adult venues and bars are locked out (app.vela.core.nova.NovaBlock). The data
+    // sources already drop them; this is the last line of defence for every path that sets a place
+    // on the UI state (a link, a saved/recent row, a cached listing, a late-arriving category): a
+    // blocked place never stays selected (a neutral "Not available" shows instead of the sheet) and
+    // never stays in a list.
+    init {
+        var lastResults: List<Place>? = null
+        var lastSuggestions: List<Place>? = null
+        var lastHere: List<Place>? = null
+        var lastSelected: Place? = null
+        viewModelScope.launch {
+            _state.collect { st ->
+                val sel = st.selected
+                val selBad = sel != null && sel !== lastSelected && app.vela.core.nova.NovaBlock.blocked(sel)
+                lastSelected = sel
+                val resBad = st.results !== lastResults && st.results.any(app.vela.core.nova.NovaBlock::blocked)
+                lastResults = st.results
+                val sugBad = st.suggestions !== lastSuggestions && st.suggestions.any(app.vela.core.nova.NovaBlock::blocked)
+                lastSuggestions = st.suggestions
+                val hereBad = st.placesHere !== lastHere && st.placesHere.any(app.vela.core.nova.NovaBlock::blocked)
+                lastHere = st.placesHere
+                if (selBad || resBad || sugBad || hereBad) {
+                    _state.update {
+                        it.copy(
+                            selected = if (selBad && it.selected?.id == sel?.id) null else it.selected,
+                            loadingDetails = if (selBad) false else it.loadingDetails,
+                            results = app.vela.core.nova.NovaBlock.filter(it.results),
+                            suggestions = app.vela.core.nova.NovaBlock.filter(it.suggestions),
+                            placesHere = app.vela.core.nova.NovaBlock.filter(it.placesHere),
+                        )
+                    }
+                    if (selBad) flashStatus(app.vela.core.nova.NovaBlock.NOT_AVAILABLE)
+                }
+            }
+        }
+    }
 
     /**
      * "Update downloaded regions" doing what it says (2026-09-22). The setting used to decide only

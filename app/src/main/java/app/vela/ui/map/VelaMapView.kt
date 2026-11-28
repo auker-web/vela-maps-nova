@@ -696,6 +696,25 @@ private var placesHideCivic = false
 private var placesNavHold = false
 private const val NAV_PLACES_HOLD_MS = 7000L
 
+/** Nova build: true for every map feature that is NOT an adult venue or a bar, given the tile
+ *  property it carries its category in ([prop]), matched against [values] (app.vela.core.nova.NovaBlock).
+ *  A missing property reads as "" (kept), so an uncategorised pin is never dropped by accident. */
+private fun novaNotBlocked(prop: String, values: List<String>): Expression = Expression.not(
+    Expression.match(
+        Expression.coalesce(Expression.get(prop), Expression.literal("")), Expression.literal(false),
+        *values.map { Expression.stop(it, true) }.toTypedArray(),
+    ),
+)
+
+/** The open places (Overture / archive) layers: `class` is the raw category. */
+internal fun novaOpenPlacesFilter(): Expression = novaNotBlocked("class", app.vela.core.nova.NovaBlock.MAP_PLACE_CLASSES)
+
+/** The OpenMapTiles basemap `poi` layers: bar-only classes and the bar / adult / alcohol subclasses. */
+internal fun novaBasemapPoiFilter(): Expression = Expression.all(
+    novaNotBlocked("class", app.vela.core.nova.NovaBlock.MAP_OSM_CLASSES),
+    novaNotBlocked("subclass", app.vela.core.nova.NovaBlock.MAP_OSM_SUBCLASSES),
+)
+
 /** Re-apply the id exclusions (and the drive-nav fuel-only rule) to the open places layers
  *  (icons + dots) without rebuilding them. */
 private fun applyOpenPlacesHidden(style: Style) {
@@ -704,7 +723,7 @@ private fun applyOpenPlacesHidden(style: Style) {
     else Expression.not(Expression.`in`(Expression.get("id"), Expression.literal(ids.toTypedArray<Any>())))
     val civic: Expression? = if (!placesHideCivic) null
     else Expression.not(Expression.`in`(Expression.coalesce(Expression.get("group"), Expression.literal("")), Expression.literal(MapViewModel.CIVIC_GROUPS.toTypedArray<Any>())))
-    val idFilter: Expression? = listOfNotNull(byId, civic).let { if (it.isEmpty()) null else if (it.size == 1) it[0] else Expression.all(*it.toTypedArray()) }
+    val idFilter: Expression? = listOfNotNull(byId, civic, novaOpenPlacesFilter()).let { if (it.isEmpty()) null else if (it.size == 1) it[0] else Expression.all(*it.toTypedArray()) }
     val fuel = Expression.eq(Expression.get("group"), Expression.literal("fuel"))
     val modeFilter = when {
         // In nav the same block budget is too generous: at speed every icon is placement work on a
@@ -2132,8 +2151,9 @@ fun VelaMapView(
         // is filtered out of both tiers the moment the tap resolved, and stays out across restarts.
         openHiddenIds = hiddenOpenPlaceIds
         openDisplacedIds = emptySet() // fresh sources/style: the dedupe recomputes on its next pass
-        val hiddenFilter = if (hiddenOpenPlaceIds.isEmpty()) null else Expression.not(
-            Expression.`in`(Expression.get("id"), Expression.literal(hiddenOpenPlaceIds.toTypedArray<Any>())),
+        val hiddenFilter: Expression? = if (hiddenOpenPlaceIds.isEmpty()) novaOpenPlacesFilter() else Expression.all(
+            Expression.not(Expression.`in`(Expression.get("id"), Expression.literal(hiddenOpenPlaceIds.toTypedArray<Any>()))),
+            novaOpenPlacesFilter(), // Nova build: no adult venues or bars on the map
         )
         runCatching { style.layers.filter { it.id.startsWith("vela-places-") }.forEach { style.removeLayer(it) } }
         runCatching { style.sources.filter { it.id.startsWith("vela-places-src-") }.forEach { style.removeSource(it) } }
@@ -7179,7 +7199,7 @@ internal fun applyPoiTierFilters(style: StyleLayers, fuelOnly: Boolean) {
         Expression.stop("grass", true), Expression.stop("wetland", true),
     )
     fun tier(id: String, lo: Int, hi: Int?) {
-        val parts = mutableListOf(isPoint, Expression.gte(Expression.get("rank"), Expression.literal(lo)), Expression.not(veg))
+        val parts = mutableListOf(isPoint, Expression.gte(Expression.get("rank"), Expression.literal(lo)), Expression.not(veg), novaBasemapPoiFilter())
         if (hi != null) parts += Expression.lt(Expression.get("rank"), Expression.literal(hi))
         if (osmHideBusiness) parts += Expression.not(Expression.`in`(Expression.get("class"), Expression.literal(OSM_BUSINESS_CLASSES)))
         if (osmPoiExclude.isNotEmpty()) parts += Expression.not(Expression.`in`(Expression.get("name"), Expression.literal(osmPoiExclude.toTypedArray<Any>())))

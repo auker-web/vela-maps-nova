@@ -89,7 +89,8 @@ class OfflinePoiStore @Inject constructor(
         }
         query(helper.readableDatabase)
         OfflinePacks.dbs.forEach(::query)
-        return rows.distinctBy { it.id }.sortedBy { it.distanceMeters }.take(limit)
+        // Nova build: adult venues and bars are never returned (app.vela.core.nova.NovaBlock).
+        return app.vela.core.nova.NovaBlock.filter(rows.distinctBy { it.id }).sortedBy { it.distanceMeters }.take(limit)
     }
 
     /** Name/category match, nearest first. Robust to a few things a plain LIKE misses:
@@ -103,6 +104,7 @@ class OfflinePoiStore @Inject constructor(
      *  the packs' own; on a same-name twin within a block the earlier row, an [extra] one, wins. */
     fun search(query: String, near: LatLng?, limit: Int = 30, extra: List<Place> = emptyList()): List<Place> {
         val term = query.trim()
+        if (app.vela.core.nova.NovaBlock.blockedQuery(term)) return emptyList() // Nova build
         // name/category LIKE targets: the whole query, plus each word ≥3 chars (multi-word only).
         // A query that IS a known category ("gas station") is not split: its words matched other
         // categories ("station" brought every charging station to the top, issue #657).
@@ -169,7 +171,7 @@ class OfflinePoiStore @Inject constructor(
         // same schema, same SQL. Dedupe by id (a POI can be in both once its area was also saved).
         query(helper.readableDatabase)
         OfflinePacks.dbs.forEach(::query)
-        return OfflineRank.rank(query, near, extra + rows, limit)
+        return OfflineRank.rank(query, near, app.vela.core.nova.NovaBlock.filter(extra + rows), limit) // Nova build: no adult/bar rows
     }
 
     companion object {

@@ -68,4 +68,6 @@ object AmbientDiskCache {
     /** Null on any parse failure (corrupt/old format) - the caller just starts cold. */
     fun decode(raw: String): List<AmbientCachedArea>? =
         runCatching { json.decodeFromString(ListSerializer(AmbientCachedArea.serializer()), raw) }.getOrNull()
+            // Nova build: a cache written by any build never brings back an adult venue or a bar.
+            ?.map { a -> a.copy(places = a.places.filterNot { app.vela.core.nova.NovaBlock.blocked(it.toPlace()) }) }
 }

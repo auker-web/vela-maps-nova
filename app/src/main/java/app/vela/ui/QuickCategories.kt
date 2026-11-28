@@ -35,14 +35,14 @@ object QuickCategories {
         return catalog().any { it.query.equals(q, ignoreCase = true) } || q.equals(FUEL_KEY, ignoreCase = true)
     }
 
-    fun catalog(): List<Chip> = listOfNotNull(
+    fun catalog(): List<Chip> = listOf(
         Chip(R.string.cat_restaurants, "Restaurants", Sym.Restaurant),
         Chip(R.string.cat_coffee, "Coffee", Sym.LocalCafe),
         Chip(R.string.cat_gas, CategoryQuery.fuel(), Sym.LocalGasStation, key = FUEL_KEY),
         Chip(R.string.cat_groceries, "Groceries", Sym.LocalGroceryStore),
         Chip(R.string.cat_things_to_do, "Things to do", Sym.Attractions),
         Chip(R.string.cat_hotels, "Hotels", Sym.Hotel),
-        if (HideAdult.on.value) null else Chip(R.string.cat_bars, "Bars", Sym.LocalBar),
+        // Nova build: the Bars chip is removed for good (app.vela.core.nova.NovaBlock); no setting brings it back.
         Chip(R.string.cat_ev, "EV charging station", Sym.EvStation),
         Chip(R.string.cat_parking, "Parking", Sym.LocalParking),
         Chip(R.string.cat_pharmacy, "Pharmacy", Sym.LocalPharmacy),
