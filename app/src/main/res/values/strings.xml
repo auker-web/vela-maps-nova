@@ -896,6 +896,7 @@
     <string name="mapvm_not_enough_space">Not enough free space for %1$s (%2$d MB)</string> <!-- format -->
     <string name="mapvm_voice_downloaded">%1$s downloaded</string> <!-- format -->
     <string name="mapvm_voice_download_failed">%1$s download failed</string> <!-- format -->
+    <string name="mapvm_voice_install_failed">%1$s did not install (%2$s). Try again; what downloaded is kept.</string> <!-- format -->
     <string name="mapvm_vela_voice_removed">Vela Voice removed</string>
     <string name="mapvm_opening_installer">Opening installer for %1$s…</string> <!-- format -->
     <string name="mapvm_pan_to_area_first">Open the map and pan to an area first</string>

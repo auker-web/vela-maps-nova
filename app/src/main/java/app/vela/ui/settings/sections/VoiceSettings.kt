@@ -122,9 +122,15 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
                 // "Installing…" with an indeterminate bar so it doesn't read as a stuck 100%
                 // download (upstream 75c9104d). The map card already does this; these Settings
                 // sites did not, so they read as a hang.
-                Text(stringResource(R.string.settings_voice_search_installing), style = MaterialTheme.typography.bodyMedium)
+                // Nova: a real bar (archive read so far) and Cancel, so a slow phone shows it moving
+                // and nobody is trapped on "Installing..." (an E4830 sat there with no way out).
+                Text(stringResource(R.string.settings_voice_search_installing) + " " + (pct * 100).toInt() + "%", style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(6.dp))
-                app.vela.ui.VelaProgressBar(null)
+                app.vela.ui.VelaProgressBar(pct)
+                androidx.compose.material3.TextButton(
+                    onClick = { vm.cancelVoiceDownload() },
+                    modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                ) { Text(stringResource(R.string.settings_cancel)) }
             } else {
                 Text(stringResource(R.string.settings_voice_downloading, nm, (pct * 100).toInt()), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(6.dp))
@@ -170,7 +176,7 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
                 SelectableRow(
                     label = e.label,
                     selected = state.selectedEngine?.packageName == e.packageName,
-                    onClick = { vm.setVoiceEngine(e) },
+                    onClick = { vm.pickVoiceEngine(e) },
                 )
             }
             GroupDivider()

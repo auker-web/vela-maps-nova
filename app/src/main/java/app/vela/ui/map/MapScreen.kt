@@ -5660,13 +5660,13 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() -> 
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (installing) stringResource(R.string.map_voice_installing)
+                    if (installing) stringResource(R.string.map_voice_installing) + " " + (pct * 100).toInt() + "%"
                     else stringResource(R.string.map_voice_downloading, (pct * 100).toInt()),
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                 )
-                // No cancel during the unpack: the bytes are already down, aborting there only wastes them.
-                if (!installing && onCancel != null) {
+                // Nova: Cancel during the unpack too (it can take minutes on a slow phone; the download is kept).
+                if (onCancel != null) {
                     IconButton(onClick = onCancel, modifier = Modifier.size(28.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                         Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), modifier = Modifier.size(18.dp))
                     }
@@ -5675,7 +5675,7 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() -> 
             Spacer(Modifier.height(8.dp))
             // Determinate while downloading; the unpack step can't report a meaningful %, so it goes
             // indeterminate under the "Installing…" label rather than crawling a frozen-looking bar.
-            app.vela.ui.VelaProgressBar(if (installing) null else pct)
+            app.vela.ui.VelaProgressBar(pct)
         }
     }
 }

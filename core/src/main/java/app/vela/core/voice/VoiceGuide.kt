@@ -294,7 +294,7 @@ class VoiceGuide @Inject constructor(
     /** Initialize, or **re-initialize** if [enginePackage] differs from the engine
      *  currently loaded — so picking a different engine in Settings actually takes
      *  effect (the old idempotent guard ignored later picks). */
-    fun init(enginePackage: String? = null) {
+    fun init(enginePackage: String? = null, warm: Boolean = true) {
         // One of Vela's own in-process neural voices (vela.piper) — no Android TextToSpeech
         // involved. The right synth is wired into [neural] by MapViewModel first. Do NOT shut the
         // system `tts` down here — it stays as the fallback for languages the neural voice can't
@@ -305,7 +305,8 @@ class VoiceGuide @Inject constructor(
             useNeural = true
             ready = true // the neural synth loads + queues internally
             working = neural != null
-            neural?.warmUp()
+            // Nova: not at app launch ([warm] false there): the model loads when a route opens.
+            if (warm) neural?.warmUp()
             drainPendingLatest()
             return
         }

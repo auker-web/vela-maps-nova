@@ -36,12 +36,47 @@ object VelaPiper {
     fun modelDirFor(context: Context, id: String): File = File(rootDir(context), id)
     fun onnxName(id: String): String = "$id.onnx"
 
-    /** A voice dir is complete iff it has `<id>.onnx` + `tokens.txt` + `espeak-ng-data/`. */
+    /** A voice dir is complete iff it has `<id>.onnx` + `tokens.txt` + `espeak-ng-data/`, AND the
+     *  installer's [MARKER] whose recorded sizes the model and tokens still match. Nova: a dir
+     *  without the marker (a killed or broken install, or an older build's unchecked one) is never
+     *  loaded: a cut-off model aborts the native runtime and took the whole app down at launch. */
     fun isVoiceReady(context: Context, id: String): Boolean {
         val d = modelDirFor(context, id)
         return File(d, onnxName(id)).exists() &&
             File(d, "tokens.txt").exists() &&
-            File(d, "espeak-ng-data").isDirectory
+            File(d, "espeak-ng-data").isDirectory &&
+            markerOk(d, full = false, only = setOf(onnxName(id), "tokens.txt"))
+    }
+
+    /** Written by the installer after every file in the archive unpacked to its full size. */
+    const val MARKER = ".vela-verified"
+
+    /** Record every file under [dir] (path relative to it, tab, size) in [MARKER]. */
+    fun writeMarker(dir: File) {
+        val lines = dir.walkTopDown().filter { it.isFile && it.name != MARKER }
+            .map { it.relativeTo(dir).path + "\t" + it.length() }.sorted().toList()
+        val tmp = File(dir, "$MARKER.tmp")
+        tmp.writeText(lines.joinToString("\n", postfix = "\n"))
+        tmp.renameTo(File(dir, MARKER))
+    }
+
+    /** The marker is there and the files it lists ([only] these when given) have their recorded
+     *  sizes. [full] checks every listed file (a few hundred stats, done once before a load). */
+    fun markerOk(dir: File, full: Boolean, only: Set<String>? = null): Boolean {
+        val m = File(dir, MARKER)
+        if (!m.isFile) return false
+        val text = try { m.readText() } catch (_: Exception) { return false }
+        var checked = 0
+        for (line in text.lineSequence()) {
+            val tab = line.lastIndexOf('\t')
+            if (tab <= 0) continue
+            val name = line.substring(0, tab)
+            if (!full && only != null && name !in only) continue
+            val size = line.substring(tab + 1).toLongOrNull() ?: return false
+            if (File(dir, name).length() != size) return false
+            checked++
+        }
+        return if (only != null && !full) checked == only.size else checked > 0
     }
 
     /** The filesystem IS the registry: scan subdirs, keep only complete ones, sorted. Self-heals. */

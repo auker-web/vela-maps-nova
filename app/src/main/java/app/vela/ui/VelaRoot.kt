@@ -239,7 +239,8 @@ private fun VoicePrompt(sizeMb: Int, onDownload: () -> Unit, onUseExisting: () -
         title = stringResource(R.string.root_voice_title),
         confirmText = stringResource(R.string.root_voice_download),
         onConfirm = onDownload,
-        dismissText = stringResource(R.string.root_voice_use_system),
+        // Nova: no "use the system voice" choice; the quiet button only puts the offer off.
+        dismissText = stringResource(R.string.root_not_now),
         onDismiss = onUseExisting,
         dismissLowEmphasis = true,
         text = {
@@ -247,7 +248,6 @@ private fun VoicePrompt(sizeMb: Int, onDownload: () -> Unit, onUseExisting: () -
             // line keeps the block from reading as one dense wall on a small screen.
             Text(
                 stringResource(R.string.root_voice_body_intro, sizeMb) + "\n\n" +
-                    stringResource(R.string.root_voice_body_system) + " " +
                     stringResource(R.string.root_voice_body_outro),
             )
         },

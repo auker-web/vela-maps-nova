@@ -73,7 +73,9 @@ class PiperSynth @Inject constructor(
         found
     }
 
-    override val unavailable: Boolean get() = !nativeRuntime || loadFailed
+    // Nova: no Vela voice installed yet (or mid-install) also counts, so guidance uses the
+    // fallback instead of staying silent while "Vela voice" stays the selected engine.
+    override val unavailable: Boolean get() = !nativeRuntime || loadFailed || !VelaPiper.isReady(context)
     @Volatile private var generation = 0
 
     init {
@@ -193,6 +195,34 @@ class PiperSynth @Inject constructor(
         val r = VelaPiper.resolved(context) ?: return null // nothing usable installed
         val cur = tts
         if (cur != null && loadedVoiceId == r.voiceId && !loadFailed) return cur // right voice already up
+        // Nova crash guard (an E4830 crashed at every launch after a broken voice install). A model
+        // the native runtime chokes on can abort the whole process, which no catch stops, so:
+        // 1) check every file against the installer's marker before handing it to the runtime;
+        // 2) note the load in a pref before it starts and clear it after. A note still there means
+        //    the process died inside the load; two in a row (one can be the system reclaiming memory)
+        //    remove that voice, so the app always starts.
+        val dir = java.io.File(r.model).parentFile
+        if (dir == null || !VelaPiper.markerOk(dir, full = true)) {
+            Log.e(TAG, "voice ${r.voiceId} failed its file check; removing it")
+            dir?.deleteRecursively()
+            loadFailed = true
+            return null
+        }
+        val guard = context.getSharedPreferences(GUARD_PREFS, Context.MODE_PRIVATE)
+        if (guard.getString(GUARD_LOADING, null) == r.voiceId) {
+            val strikes = guard.getInt(GUARD_STRIKES, 0) + 1
+            if (strikes >= 2) {
+                Log.e(TAG, "two loads of ${r.voiceId} never returned (native crash); removing it")
+                guard.edit().clear().commit()
+                dir.deleteRecursively()
+                loadFailed = true
+                return null
+            }
+            guard.edit().putInt(GUARD_STRIKES, strikes).commit()
+        } else {
+            guard.edit().putInt(GUARD_STRIKES, 0).commit()
+        }
+        guard.edit().putString(GUARD_LOADING, r.voiceId).commit() // synchronous: must be on disk before the load
         // A switch (or first load) → (re)build. Tear the old engine down first: we ARE the single worker
         // thread, so no generate() can be running concurrently → releasing here is safe (never a
         // use-after-free). loadFailed resets so a previously-bad voice doesn't block a new one.
@@ -226,6 +256,7 @@ class PiperSynth @Inject constructor(
                 poolTids = findPoolTids()
                 tts = engine
                 loadedVoiceId = r.voiceId
+                guard.edit().clear().commit()
                 Log.i(TAG, "loaded ${r.voiceId} in ${android.os.SystemClock.elapsedRealtime() - loadStart} ms: sampleRate=${engine.sampleRate()} speakers=$numSpeakers")
                 return engine
             } catch (t: Throwable) {
@@ -233,6 +264,7 @@ class PiperSynth @Inject constructor(
                 if (attempt == 0) runCatching { Thread.sleep(200) } // let a just-written model settle, then retry
             }
         }
+        guard.edit().clear().commit() // it failed cleanly (an exception), not a process death
         loadFailed = true
         loadedVoiceId = null
         return null
@@ -581,6 +613,9 @@ class PiperSynth @Inject constructor(
         /** Prepared lines kept at once: a drive's opener and its first turns' prompts (up to 7). */
         const val MAX_PREPARED = 8
         const val TAG = "PiperSynth"
+        const val GUARD_PREFS = "piper_load_guard"
+        const val GUARD_LOADING = "loading"
+        const val GUARD_STRIKES = "strikes"
         const val WORKER_NAME = "piper-tts"
         const val SPEED = 1.0f
         // Silence spliced between sentences (seconds) — a natural period beat for nav prompts.

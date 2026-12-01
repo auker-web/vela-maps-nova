@@ -240,6 +240,11 @@ android {
         // processes, and without the runtime the downloaded voice cannot play. The x86 copies
         // (about 41 MB each) stay out unless -PneuralX86 is set, for an emulator test.
         jniLibs {
+            // Nova: native libraries stay in the APK, stored uncompressed and page aligned, and the
+            // manifest gets extractNativeLibs="false". A /system/app install does not unpack them,
+            // so this is how sherpa-onnx and ONNX Runtime load on a system install
+            // (docs/system-app.md).
+            useLegacyPackaging = false
             // sherpa-onnx's C and C++ wrapper libraries are for native callers; the JNI library
             // that the Kotlin API loads links only libonnxruntime.so. Dropping them saves ~3.4 MB
             // per chip with no change to voice or speech input.

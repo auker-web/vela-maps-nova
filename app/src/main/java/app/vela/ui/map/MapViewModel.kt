@@ -781,14 +781,21 @@ class MapViewModel @Inject constructor(
         // Relocate any pre-browser flat Piper install (filesDir/piper/*.onnx) into the per-voice subdir
         // layout the voice browser expects — synchronous, rename-only (no re-download), crash-safe.
         VelaPiper.migrateFlatLayoutIfNeeded(appContext)
+        // Nova: clear what a killed voice install left behind (off the main thread; an unfinished
+        // voice dir already counts as not installed, so nothing below waits on this).
+        viewModelScope.launch(Dispatchers.IO) { kokoroInstaller.cleanupStale() }
         // Restore the saved voice; default to the downloaded Piper voice.
         val savedRaw = appContext.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
             .getString("voice_engine", null)
+        // Nova: Vela's own voice is the voice, installed or not (until it is, guidance falls back
+        // to the phone's engine internally as a safety net, without selecting it). A saved system
+        // engine counts only when the user picked it themselves while a Vela voice was installed;
+        // older builds saved one on their own (a removed voice, a voice not installed yet).
         val savedEngine = when {
-            // A stale neural id from a removed voice (vela.kokoro / vela.matcha) → our Piper voice.
-            savedRaw == null || savedRaw.startsWith("vela.") ->
-                if (VelaPiper.isReady(appContext)) VelaPiper.ENGINE_ID else null
-            else -> savedRaw // a system TTS engine the user picked
+            savedRaw == null || savedRaw.startsWith("vela.") -> VelaPiper.ENGINE_ID
+            !appContext.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
+                .getBoolean(PREF_SYSTEM_VOICE_PICKED, false) -> VelaPiper.ENGINE_ID
+            else -> savedRaw // a system TTS engine the user picked over an installed Vela voice
         }
         neuralSynthFor(savedEngine)?.let { voice.neural = it }
         // When guidance can't speak the app/system language (the neural voice is a different
@@ -817,7 +824,7 @@ class MapViewModel @Inject constructor(
                 }
             }
         }
-        voice.init(savedEngine) // null → default system TTS; also warms the engine list for Settings
+        voice.init(savedEngine, warm = false) // never load a voice model at launch (Nova crash fix); null → default system TTS; also warms the engine list for Settings
         if (savedEngine != null) {
             val label = velaLabel(savedEngine)
                 ?: voice.availableEngines().firstOrNull { it.packageName == savedEngine }?.label ?: savedEngine
@@ -1883,7 +1890,14 @@ class MapViewModel @Inject constructor(
     private val regionCancel = java.util.concurrent.atomic.AtomicBoolean(false)
     private val updateCancel = java.util.concurrent.atomic.AtomicBoolean(false)
 
-    fun cancelVoiceDownload() = voiceCancel.set(true)
+    /** Nova: a Cancel in the first moments of a download is the tail of the key press that started
+     *  it (the D-pad OK's key-up landing on the progress card's Cancel as the prompt closes), not a
+     *  choice. This is the likely reason emulator downloads started from the voice prompt stopped at 0 bytes. */
+    @Volatile private var voiceStartedAt = 0L
+    fun cancelVoiceDownload() {
+        if (android.os.SystemClock.elapsedRealtime() - voiceStartedAt < 1_500L) return
+        voiceCancel.set(true)
+    }
     fun cancelAsrDownload() = asrCancel.set(true)
     fun cancelRegionDownload() {
         regionQueue.clear()
@@ -8543,13 +8557,28 @@ class MapViewModel @Inject constructor(
     fun setStyle(style: MapStyle) =
         _state.update { it.copy(styleUri = style.uri, styleName = style.label) }
 
-    fun voiceEngines(): List<VoiceEngine> = voice.availableEngines()
+    /** Nova: "Vela voice" is always listed first, installed or not, so the picker can never be
+     *  left with only the phone's engine (picking it before an install starts the download). */
+    fun voiceEngines(): List<VoiceEngine> = voice.availableEngines().let { list ->
+        if (list.any { it.packageName == VelaPiper.ENGINE_ID }) list
+        else listOf(VoiceEngine(VelaPiper.ENGINE_ID, VelaPiper.LABEL)) + list
+    }
 
     /** The in-process synth backing a Vela neural engine id (else null for a system TTS engine). */
     private fun neuralSynthFor(engineId: String?): PiperSynth? =
         if (engineId == VelaPiper.ENGINE_ID) piperSynth else null
     private fun velaLabel(engineId: String): String? =
         if (engineId == VelaPiper.ENGINE_ID) VelaPiper.LABEL else null
+
+    /** A pick in Settings > Voice. Picking "Vela voice" before any is installed starts the default
+     *  voice's download; picking a system engine over an installed Vela voice is remembered as the
+     *  user's own choice, so a later install doesn't switch them back. */
+    fun pickVoiceEngine(e: VoiceEngine) {
+        val vela = e.packageName == VelaPiper.ENGINE_ID
+        settingsPrefs.edit().putBoolean(PREF_SYSTEM_VOICE_PICKED, !vela && VelaPiper.isReady(appContext)).apply()
+        setVoiceEngine(e)
+        if (vela && !VelaPiper.isReady(appContext) && _state.value.voiceDownloadingId == null) downloadPiper()
+    }
 
     fun setVoiceEngine(e: VoiceEngine) {
         neuralSynthFor(e.packageName)?.let { voice.neural = it; it.warmUp() } // point VoiceGuide at the right synth
@@ -8649,12 +8678,16 @@ class MapViewModel @Inject constructor(
         if (_state.value.voiceDownloadingId != null) return // serialize
         val v = PiperCatalog.byId(id) ?: return
         // Cheap disk pre-flight (models are 67–131 MB) — fail early with a clear message, not late.
-        if (appContext.filesDir.usableSpace < v.sizeBytes * 13 / 10) {
+        // The archive is kept until it installs (so a retry resumes), so room for it AND the
+        // unpacked voice, less whatever is already downloaded.
+        val kept = kokoroInstaller.keptBytes(PiperCatalog.downloadUrl(id))
+        if (appContext.filesDir.usableSpace < v.sizeBytes * 23 / 10 - kept) {
             showStatus(appContext.getString(R.string.mapvm_not_enough_space, v.displayName, v.sizeMb))
             return
         }
         val firstEver = VelaPiper.installedVoiceIds(appContext).isEmpty()
         voiceCancel.set(false)
+        voiceStartedAt = android.os.SystemClock.elapsedRealtime()
         _state.update { it.copy(voiceDownloadingId = id, voiceDownloadPct = 0f, voiceInstalling = false) }
         downloadLaunch(v.displayName) {
             val ok = kokoroInstaller.download(
@@ -8672,9 +8705,21 @@ class MapViewModel @Inject constructor(
                 )
             }
             if (ok && VelaPiper.isVoiceReady(appContext, id)) {
-                if (firstEver) selectVoice(id, audition = false) else flashStatus(appContext.getString(R.string.mapvm_voice_downloaded, v.displayName))
+                // Nova: the first Vela voice, or any voice while Vela's voice isn't actually
+                // speaking yet, becomes the voice, unless the user picked a system engine over a
+                // Vela voice themselves.
+                val velaSpeaking = _state.value.selectedEngine?.packageName == VelaPiper.ENGINE_ID &&
+                    VelaPiper.selectedVoiceId(appContext)?.let { VelaPiper.isVoiceReady(appContext, it) } == true &&
+                    VelaPiper.selectedVoiceId(appContext) != id
+                val userPickedSystem = settingsPrefs.getBoolean(PREF_SYSTEM_VOICE_PICKED, false)
+                if (firstEver || (!velaSpeaking && !userPickedSystem)) selectVoice(id, audition = false)
+                flashStatus(appContext.getString(R.string.mapvm_voice_downloaded, v.displayName))
             } else if (!voiceCancel.get()) { // a user cancel is not a failure - stay quiet
-                showStatus(appContext.getString(R.string.mapvm_voice_download_failed, v.displayName))
+                val why = kokoroInstaller.lastError
+                showStatus(
+                    if (why != null) appContext.getString(R.string.mapvm_voice_install_failed, v.displayName, why)
+                    else appContext.getString(R.string.mapvm_voice_download_failed, v.displayName)
+                )
             }
         }
     }
@@ -8865,8 +8910,8 @@ class MapViewModel @Inject constructor(
                 VelaPiper.clearSelectedVoice(appContext)
                 piperSynth.release() // no neural voice left → drop the engine
                 piperSynth.deleteModelDir(dir)
-                // Fall back to a system TTS engine if one is installed, else leave nav silent.
-                voiceEngines().firstOrNull { it.packageName != VelaPiper.ENGINE_ID }?.let { setVoiceEngine(it) }
+                // Nova: stay on Vela's voice (never switch to a system engine on our own); until
+                // another Vela voice is installed, guidance uses the internal fallback.
                 _state.update { it.copy(installedVoiceIds = it.installedVoiceIds - id, selectedVoiceId = null) }
                 flashStatus(appContext.getString(R.string.mapvm_vela_voice_removed))
             }
@@ -11311,6 +11356,8 @@ class MapViewModel @Inject constructor(
     }
 
     companion object {
+        /** Set only when the user picks a system engine in Settings while a Vela voice is installed. */
+        const val PREF_SYSTEM_VOICE_PICKED = "voice_engine_user_system"
         /** Offline this long during a drive and the arrival time goes white (MapUiState.trafficStale). */
         const val TRAFFIC_STALE_MS = 120_000L
         /** After a lost network, the offline check runs again this much later. */

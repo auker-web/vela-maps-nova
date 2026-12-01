@@ -234,7 +234,7 @@ private fun VoiceRow(
                 )
             }
             val sub = when {
-                installing -> stringResource(R.string.settings_voice_search_installing) // unpacking, not a stuck 100% (upstream 75c9104d)
+                installing -> stringResource(R.string.settings_voice_search_installing) + " " + (downloadPct * 100).toInt() + "%" // unpacking, not a stuck 100% (upstream 75c9104d)
                 downloading -> stringResource(R.string.settings_voice_row_downloading, (downloadPct * 100).toInt())
                 active -> stringResource(R.string.settings_voice_row_in_use, v.region, gender, v.sizeMb)
                 installed -> stringResource(R.string.settings_voice_row_downloaded, v.region, gender, v.sizeMb)
@@ -263,24 +263,13 @@ private fun VoiceRow(
         when {
             downloading -> {
                 DpadFocusHandoff(keeper)
-                if (installing) {
-                    // Unpacking: the bytes are already down, nothing meaningful to cancel.
-                    CircularProgressIndicator(
-                        Modifier
-                            .size(22.dp)
-                            .dpadFocusKept(keeper)
-                            .dpadHighlight(androidx.compose.foundation.shape.CircleShape)
-                            .focusable(),
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-                        TextButton(
-                            onClick = onCancel,
-                            modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-                        ) { Text(stringResource(R.string.settings_cancel)) }
-                    }
+                // Nova: the install shows Cancel too (it can take minutes on a slow phone).
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                    TextButton(
+                        onClick = onCancel,
+                        modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                    ) { Text(stringResource(R.string.settings_cancel)) }
                 }
             }
             active -> {
@@ -315,6 +304,6 @@ private fun VoiceRow(
     // The label above already reads "Installing…" during unpack; the bar must go indeterminate too,
     // or it sits frozen at 100% and reads as a hang (upstream 75c9104d, hunk f).
     if (downloading) {
-        app.vela.ui.VelaProgressBar(if (installing) null else downloadPct)
+        app.vela.ui.VelaProgressBar(downloadPct)
     }
 }
