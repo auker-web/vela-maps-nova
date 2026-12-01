@@ -52,7 +52,9 @@ python3 "$HERE/composite_glyphs.py" omt noto fonts_mid
 #    out under the "Roboto ..." folder names the composite script pairs with the Noto stacks.
 #    Needs: pip install fonttools; npm install fontnik (in $WORK).
 TTF="$HERE/../app/src/main/res/font/google_sans_flex.ttf"
-AX="wdth=100 opsz=14 GRAD=0 ROND=0"
+# The bundled copy already has wdth, GRAD and ROND pinned at their defaults (100, 0, 0) to keep
+# the APK small, so only opsz is set here.
+AX="opsz=14"
 fonttools varLib.instancer "$TTF" wght=400 slnt=0 $AX -o flex-regular.ttf
 fonttools varLib.instancer "$TTF" wght=700 slnt=0 $AX -o flex-bold.ttf
 fonttools varLib.instancer "$TTF" wght=400 slnt=-10 $AX -o flex-italic.ttf

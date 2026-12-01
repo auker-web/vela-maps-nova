@@ -6660,6 +6660,9 @@ reuses it.
   `res/font`, license in `assets/licenses`), the system font (pref `ui_font_system`), or a
   user file (`filesDir/fonts/ui.ttf`), through `velaTypography(family)`. Scripts Flex lacks
   fall through to the system font.
+  The bundled file has the wdth, GRAD and ROND axes pinned at their defaults (100, 0, 0),
+  which the app never changes; opsz, wght and slnt stay variable. That cuts it from 4.2 MB to
+  0.6 MB and draws the same pixels.
 
 #### Browse map
 
