@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Volwassen categorieën verbergen</string>
     <string name="settings_hide_adult_hint">Aan = verbergt bars, clubs, casino’s, slijterijen en andere volwassen- / uitgaanslocaties uit zoekresultaten en de kaart.</string>
     <string name="settings_hide_external_links">Website en externe links verbergen</string>
-    <string name="settings_hide_external_links_hint">Aan = plaatspagina’s tonen geen Website-, Street View- of Reserveren / Bestellen-knoppen (geen willekeurige externe sites geopend).</string>
     <string name="settings_offline">Offlinekaarten</string>
     <string name="settings_offline_hint">Twee manieren om Vela offline te gebruiken: bewaar het gebied waar je bent voor korte ritten, of hieronder een hele staat of een heel land voor langere.</string>
     <string name="settings_offline_map_area">Lokaal gebied</string>
@@ -116,7 +115,6 @@
     <string name="settings_data_privacy_hint">Vela praat rechtstreeks vanaf dit apparaat met Googles publieke endpoints: geen backend, geen account, geen API-sleutel. Google ziet je IP, zoekopdracht en kaartgebied, niet wie je bent.</string>
     <string name="settings_privacy_button">Welke gegevens Google ontvangt</string>
     <string name="settings_google_free">Vela zonder Google gebruiken</string>
-    <string name="settings_google_free_hint">Er wordt niets naar Google gestuurd. Zoeken gebruikt OpenStreetMap en je gedownloade regio\'s, plaatsen op de kaart komen uit Vela\'s eigen gegevens, en routes komen van de open routeplanner, zonder live verkeer. Je verliest recensies, foto\'s, Google\'s openingstijden, live aankomsttijden, Street View en de satellietbeelden van dichtbij. OV-aanwijzingen komen van de open planner. Gedownloade regio\'s werken nog steeds volledig offline.</string>
     <string name="settings_diagnostics">Diagnostiek</string>
     <string name="settings_diagnostics_hint">Standaard uit. Indien aan houdt Vela een kort lokaal logboek bij dat je kunt exporteren en aan een ontwikkelaar geven. Er wordt niets geüpload, en uitzetten wist het.</string>
     <string name="settings_share_diagnostics">Diagnostiek delen</string>
@@ -150,7 +148,6 @@
     <string name="settings_support_button">Vela steunen</string>
     <string name="settings_version">Versie</string>
     <string name="settings_version_line">Vela %1$s  (build %2$d)</string>
-    <string name="settings_installer_play">Geïnstalleerd door %1$s. Deze installatie is ingesteld voor Android Auto; een update vanuit de app zou dat ongedaan maken, dus werk bij via hetzelfde installatieprogramma.</string>
     <string name="settings_installer_none">Gesideload (geen installatieprogramma vastgelegd). Android Auto toont deze installatie niet.</string>
     <string name="settings_installer_other">Geïnstalleerd door %1$s. Android Auto toont deze installatie niet.</string>
     <string name="settings_version_copied">Versie gekopieerd</string>
@@ -839,9 +836,7 @@
     <string name="settings_places_source_more">Meer info</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Aangetikte plaatsen opzoeken bij Google</string>
-    <string name="settings_places_lookup_hint">Op een plaats tikken haalt de openingstijden, recensies en foto\'s bij Google op, en Vela onthoudt de koppeling zodat de volgende tik direct is. Uit = een aangetikte plaats toont alleen wat Vela\'s eigen gegevens hebben (naam, type, adres, telefoon, website) en er bereikt niets over die tik Google. Zoeken en routes gebruiken nog steeds Google.</string>
     <string name="settings_places_source_more_title">Waar Vela\'s plaatsgegevens vandaan komen</string>
-    <string name="settings_places_source_more_body">Vela\'s plaatsgegevens zijn Overture Maps, een open dataset van bedrijven die wordt onderhouden door Meta, Microsoft en anderen. Vela levert die vanuit zijn eigen GitHub-repository, dus er gaat niets over waar jij kijkt naar Meta of Google.\n\nDe gegevens komen binnen terwijl je de kaart bekijkt en worden met een regio gedownload voor offline gebruik. Waar Vela nog geen gegevens voor een gebied heeft, valt de kaart terug op Google.\n\nZoeken, plaatsdetails, openingstijden, recensies en foto\'s komen altijd van Google, welke optie je ook kiest.</string>
     <string name="settings_show_civic">Parken, scholen en openbare plaatsen</string>
     <string name="settings_show_civic_hint">De niet-zakelijke laag van plaatssymbolen. Uit toont alleen bedrijven.</string>
     <string name="settings_show_transit_stops">OV-haltes</string>
@@ -862,13 +857,9 @@
     <string name="settings_google_session">Google-sessie</string>
     <string name="settings_block_google_telemetry">Paginatelemetrie van Google blokkeren</string>
     <string name="settings_block_google_telemetry_hint">De pagina\'s van Google rapporteren over zichzelf: logpings en achtergrondverzoeken van de accountbalk. Niets wat Vela toont heeft ze nodig. Standaard gaan ze toch de deur uit, omdat een browser die ze nooit stuurt voor Google minder op een mens lijkt, en dat bepaalt mede of je sessie de beperkte weergave krijgt. Zet dit aan om ze in plaats daarvan op de telefoon zelf te beantwoorden.</string>
-    <string name="settings_google_session_limited">Google geeft deze telefoon op dit moment een beperkte weergave: minder foto\'s per pagina, bij sommige plaatsen geen drukke tijden, en Meer recensies laadt niets. Meestal gaat dat na een tijdje vanzelf over. Een gloednieuwe sessie begint ook beperkt, dus een nieuwe starten helpt zelden.</string>
-    <string name="place_limited_view">Google toont op dit moment een beperkte weergave, dus drukke tijden en meer recensies kunnen hier ontbreken.</string>
-    <string name="settings_google_session_hint">Google herkent deze telefoon aan een cookie, dus wat Vela opzoekt zolang die geldig is, kan aan elkaar worden gekoppeld, zonder naam of account. Een nieuwe starten beperkt dat. Een nieuwe sessie krijgt een tijdje een kortere weergave van Google (minder recensies, bij sommige plaatsen geen drukke tijden).</string>
     <string name="settings_google_session_week">Elke week een nieuwe starten (aanbevolen)</string>
     <string name="settings_google_session_day">Elke dag een nieuwe starten</string>
     <string name="settings_google_session_launch">Elke keer dat Vela opent een nieuwe starten (meest privé)</string>
-    <string name="settings_google_session_launch_hint">Wat dit kost: Google behandelt elke sessie als een nieuwe bezoeker, dus je krijgt meestal de kortere weergave (ongeveer vijf recensies, vaak geen drukke tijden). Plaatsen laden iets trager en gebruiken meer data, omdat de eerste antwoorden van een nieuwe sessie ingekort terugkomen en opnieuw worden opgevraagd. Android herstart apps op de achtergrond, dus dit kan meerdere nieuwe sessies per dag betekenen, en veel nieuwe bezoekers vanaf één verbinding kunnen meer botcontroles van Google opleveren. Google ziet nog steeds je IP-adres, dat sessies vanaf één verbinding over een korte tijd toch al aan elkaar koppelt.</string>
     <string name="settings_google_session_now">Nu een nieuwe sessie starten</string>
     <string name="settings_google_session_done">Nieuwe Google-sessie gestart</string>
     <string name="settings_clear_history">Geschiedenis wissen</string>
@@ -1251,7 +1242,6 @@
         <item quantity="other">%1$d camera\'s op deze route</item>
     </plurals>
     <string name="settings_offline_cached_places">Bekeken plaatsen bewaren voor offline</string>
-    <string name="settings_offline_cached_places_hint">Elke plaats die je online opent, wordt op deze telefoon bewaard met wat ervoor was geladen (details en de recensies en foto\'s die je hebt gezien), zodat hij ook zonder bereik opent. De nieuwste 400 blijven een maand bewaard. Geschiedenis wissen en Alle offlinegegevens verwijderen halen ze weg.</string>
     <string name="settings_offline_cached_places_clear">Bewaarde plaatsen wissen</string>
     <string name="settings_offline_cached_places_used">%1$s opgeslagen op deze telefoon</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s opgeslagen op deze telefoon</string>
@@ -1325,7 +1315,6 @@
     <string name="trip_shortcut_add">Toevoegen aan startscherm</string>
     <string name="trip_shortcut_unsupported">Dit startscherm kan geen snelkoppelingen vastzetten</string>
     <string name="trip_shortcut_themed">Zoals thematische symbolen</string>
-    <string name="settings_places_source_note">Zoeken of op een plaats tikken vraagt nog steeds openingstijden, recensies en foto\'s op bij Google, wat je ook kiest.</string>
     <string name="settings_directions_language">Taal van de aanwijzingen</string>
     <string name="settings_directions_same_as_app">Zelfde taal als app</string>
     <string name="settings_directions_language_hint">De aanwijzingen worden getoond en ingesproken. Kies een bijpassende stem uit de bibliotheek.</string>
@@ -1381,9 +1370,9 @@
     <string name="camera_badge_speed">Marketing voor snelheidscamera</string>
     <string name="welcome_cameras_avoid">Eromheen rijden</string>
     <string name="welcome_google_intro">U kunt dit later in de instellingen wijzigen, of slechts delen ervan uitschakelen.</string>
-    <string name="welcome_google_on_gives">Beoordelingen, foto’s, live verkeer en Street View.</string>
+    <string name="welcome_google_on_gives">Live verkeer, sterbeoordelingen en openingstijden.</string>
     <string name="welcome_google_on_sends">Zoekopdrachten en routes gaan naar Google, zonder account.</string>
-    <string name="welcome_google_off_gives">Alleen open data. Geen beoordelingen, foto\'s of actuele verkeersinformatie.</string>
+    <string name="welcome_google_off_gives">Alleen open data. Geen actuele verkeersinformatie of beoordelingen.</string>
     <string name="welcome_google_off_sends">Er wordt niets naar google verstuurd.</string>
     <string name="settings_voice_mode_on">Aan</string>
     <string name="settings_voice_mode_alerts">Alleen meldingen</string>

@@ -178,7 +178,6 @@
     <string name="settings_hide_adult">Yetişkinlere yönelik kategorileri gizle</string>
     <string name="settings_hide_adult_hint">Açıkken barları, kulüpleri, kumarhaneleri, içki dükkânlarını ve diğer yetişkinlere yönelik ya da gece hayatıyla ilgili yerleri aramadan ve haritadan gizler.</string>
     <string name="settings_hide_external_links">Web sitesi ve dış bağlantıları gizle</string>
-    <string name="settings_hide_external_links_hint">Açıkken yer sayfalarında Web sitesi, Street View veya Rezervasyon / Sipariş düğmeleri gösterilmez; dış siteler açılamaz.</string>
     <string name="settings_offline">Çevrimdışı haritalar</string>
     <string name="settings_offline_hint">Genellikle çevrenizdeki alanı kaydetmek yeterlidir: tam harita, yakındaki adresler ve yerler, ayrıca rota hesaplama. Eyalet ve ülkelerin tamamı sinyal olmayan uzun yolculuklar içindir ve büyük yer kaplar.</string>
     <string name="settings_offline_map_area">Bu alan (tam harita)</string>
@@ -190,7 +189,6 @@
     <string name="settings_offline_places_with_downloads">İndirmelere yerleri de ekle</string>
     <string name="settings_offline_places_with_downloads_hint">Bölge indirilirken Vela\'nın o bölgedeki yer verileri de indirilir; böylece haritadaki işletmeler sinyal yokken de görünür. Büyük bir eyalet için yaklaşık yarım gigabayt gerekir. Kapalıysa yerler yalnızca çevrimiçiyken alınır.</string>
     <string name="settings_offline_cached_places">Görüntülenen yerleri çevrimdışı kullanım için sakla</string>
-    <string name="settings_offline_cached_places_hint">Çevrimiçiyken açtığınız her yer, yüklenen ayrıntıları ve gördüğünüz yorumlarla fotoğraflarıyla bu telefonda tutulur; sinyal yokken de açılır. Son 400 yer bir ay saklanır. Geçmişi temizle ve Tüm çevrimdışı verileri sil işlemleri bunları kaldırır.</string>
     <string name="settings_offline_cached_places_clear">Önbellekteki yerleri temizle</string>
     <string name="settings_offline_cached_places_used">Bu telefonda %1$s saklanıyor</string>
     <string name="settings_offline_cached_sv_used">Street View: bu telefonda %1$s saklanıyor</string>
@@ -325,13 +323,10 @@
     <string name="settings_places_source_open_hint">Simgeler Vela\'nın kendi verilerinden gelir. Haritayı kaydırmak Google\'a bağlanmaz ve çevrimdışı da çalışır.</string>
     <string name="settings_places_source_google_hint">Simgeler Google\'dan gelir. Her kaydırma harita konumunuzu Google\'a gönderir; çevrimdışıyken simge çizilmez.</string>
     <string name="settings_places_source_both_hint">Vela simgelerine, kaydırmayı bıraktığınızda Google\'daki ek yerler de katılır.</string>
-    <string name="settings_places_source_note">Hangisini seçerseniz seçin, arama yapmak veya bir yere dokunmak saatler, yorumlar ve fotoğraflar için Google\'a başvurur.</string>
     <string name="settings_places_source_more">Daha fazla bilgi</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Dokunulan yerleri Google\'da ara</string>
-    <string name="settings_places_lookup_hint">Bir yere dokununca saatleri, yorumları ve fotoğrafları Google\'dan getirilir. Vela eşleşmeyi hatırladığı için sonraki dokunuşta hemen açılır. Kapalıysa yalnızca Vela verilerindeki ad, tür, adres, telefon ve web sitesi gösterilir; dokunuş Google\'a iletilmez. Arama ve yol tarifi Google\'ı kullanmaya devam eder.</string>
     <string name="settings_places_source_more_title">Vela\'nın yer verilerinin kaynağı</string>
-    <string name="settings_places_source_more_body">Vela\'nın yer verileri, Meta, Microsoft ve diğer kuruluşların sürdürdüğü açık işletme veri kümesi Overture Maps ile zincirlerin kendi mağaza bulucularından veri toplayan AllThePlaces\'ten gelir. OpenStreetMap ise her dükkânın konumunu düzeltir. Vela bu üç kaynağı harita parçalarına dönüştürüp kendi GitHub deposundan sunar; baktığınız yerler Meta\'ya veya Google\'a gönderilmez.\n\nVeriler siz gezinirken alınır ve çevrimdışı kullanım için bölgeyle birlikte indirilir. Vela\'nın henüz veri sağlamadığı alanlarda harita Google\'a döner.\n\nHangi seçeneği seçerseniz seçin arama, yer ayrıntıları, saatler, yorumlar ve fotoğraflar daima Google\'dan gelir.</string>
     <string name="settings_show_civic">Parklar, okullar ve kamusal yerler</string>
     <string name="settings_show_civic_hint">İşletme olmayan yerlerin simgeleri. Kapalıysa yalnızca işletmeler gösterilir.</string>
     <string name="settings_show_transit_stops">Toplu taşıma durakları</string>
@@ -376,13 +371,9 @@
     <string name="google_usage_kind_page">Google sayfaları (%1$s)</string>
     <string name="google_usage_kind_other">Diğer</string>
     <string name="settings_block_google_telemetry_hint">Google sayfaları kendileriyle ilgili rapor gönderir: günlük sinyalleri ve hesap çubuğunun arka plan çağrıları. Vela\'nın gösterdiği hiçbir şey bunlara ihtiyaç duymaz. Bunları hiç göndermeyen tarayıcı Google\'a daha az insan gibi göründüğünden varsayılan olarak gönderilirler; bu da oturumunuza kısıtlı görünüm sunulup sunulmayacağını etkiler. İstekleri telefonda yanıtlamak için bu seçeneği açın.</string>
-    <string name="settings_google_session_limited">Google şu anda bu telefona kısıtlı görünüm sunuyor: sayfa başına daha az fotoğraf, bazı yerlerde popüler saatler yok ve Daha fazla yorum düğmesi bir şey yüklemiyor. Bu durum genellikle bir süre sonra kendiliğinden kalkar. Yeni oturumlar da kısıtlı başladığından yeni oturum açmak nadiren işe yarar.</string>
-    <string name="place_limited_view">Google şu anda kısıtlı görünüm sunuyor; burada popüler saatler ve daha fazla yorum eksik olabilir.</string>
-    <string name="settings_google_session_hint">Google bu telefonu bir çerezle hatırlar. Oturum sürerken Vela sorguları, ad veya hesap olmadan birbiriyle ilişkilendirilebilir. Yeni oturum başlatmak bu süreyi sınırlar. Yeni oturumlarda Google bir süre daha dar görünüm sunar: daha az yorum ve bazı yerlerde eksik popüler saatler.</string>
     <string name="settings_google_session_week">Her hafta yeni oturum başlat (önerilen)</string>
     <string name="settings_google_session_day">Her gün yeni oturum başlat</string>
     <string name="settings_google_session_launch">Vela her açıldığında yeni oturum başlat (en gizli)</string>
-    <string name="settings_google_session_launch_hint">Bunun bedeli: Google her oturumu yeni ziyaretçi sayar; çoğunlukla daha dar görünüm sunulur (yaklaşık beş yorum, sıkça eksik popüler saatler). Yeni oturumun ilk yanıtları kısaltılmış geldiğinden yeniden istenir; yerler biraz yavaş yüklenir ve daha çok veri kullanır. Android uygulamaları arka planda yeniden başlatır; bu günde birkaç yeni oturum anlamına gelebilir. Aynı bağlantıdan çok yeni ziyaretçi Google\'ın daha fazla bot kontrolüne yol açabilir. Google yine IP adresinizi görür ve aynı bağlantıdaki oturumları kısa süreliğine ilişkilendirebilir.</string>
     <string name="settings_google_session_now">Şimdi yeni oturum başlat</string>
     <string name="settings_google_session_done">Yeni Google oturumu başlatıldı</string>
     <string name="settings_clear_history">Geçmişi temizle</string>
@@ -393,7 +384,6 @@
     <string name="settings_clear_history_done">Geçmiş temizlendi</string>
     <string name="settings_privacy_button">Google\'ın aldığı veriler</string>
     <string name="settings_google_free">Vela\'yı Google olmadan kullan</string>
-    <string name="settings_google_free_hint">Google\'a hiçbir şey gönderilmez. Arama OpenStreetMap ve indirdiğiniz bölgeleri, haritadaki yerler Vela\'nın kendi verilerini kullanır. Rotalar canlı trafik olmadan açık rota sağlayıcısından gelir. Yorumlar, fotoğraflar, Google çalışma saatleri, canlı varış zamanları, Street View ve yakından uydu görüntüleri kullanılamaz. Toplu taşıma tarifleri açık planlayıcıdan gelir. İndirilen bölgeler tamamen çevrimdışı çalışmaya devam eder.</string>
     <string name="settings_diagnostics">Tanılama</string>
     <string name="settings_diagnostics_hint">Varsayılan olarak kapalıdır. Açıkken Vela, dışa aktarıp geliştiriciye verebileceğiniz kısa bir yerel günlük tutar. Hiçbir şey yüklenmez ve kapatılınca günlük silinir.</string>
     <string name="settings_share_diagnostics">Tanılama verilerini paylaş</string>
@@ -462,7 +452,6 @@
     <string name="donate_no_browser">Bağış sayfasını açacak tarayıcı yüklü değil</string>
     <string name="settings_version">Sürüm</string>
     <string name="settings_version_line">Vela %1$s (derleme %2$d)</string>
-    <string name="settings_installer_play">%1$s tarafından yüklendi. Bu kurulum Android Auto için ayarlı; uygulama içi güncelleme bunu bozacağından aynı yükleyici üzerinden güncelleyin.</string>
     <string name="settings_installer_started_by">Kurulumu %1$s başlattı; yeni Android Auto sürümleri bunu kontrol eder.</string>
     <string name="settings_installer_none">Haricen yüklendi (yükleyici kaydı yok). Android Auto bu kurulumu listelemez.</string>
     <string name="settings_installer_other">%1$s tarafından yüklendi. Android Auto bu kurulumu listelemez.</string>
@@ -744,10 +733,10 @@
     <string name="welcome_google_title">Google kullanılsın mı?</string>
     <string name="welcome_google_intro">Bunu daha sonra Ayarlar\'dan değiştirebilir veya yalnızca bazı kısımlarını kapatabilirsiniz.</string>
     <string name="welcome_google_on_title">Google kullan</string>
-    <string name="welcome_google_on_gives">Yorumlar, fotoğraflar, canlı trafik ve Street View.</string>
+    <string name="welcome_google_on_gives">Canlı trafik, yıldız puanları ve çalışma saatleri.</string>
     <string name="welcome_google_on_sends">Aramalar ve rotalar, hesap olmadan Google\'a gönderilir.</string>
     <string name="welcome_google_off_title">Google kullanma</string>
-    <string name="welcome_google_off_gives">Yalnızca açık veriler. Yorum, fotoğraf veya canlı trafik yok.</string>
+    <string name="welcome_google_off_gives">Yalnızca açık veriler. Canlı trafik veya puan yok.</string>
     <string name="welcome_google_off_sends">Google\'a hiçbir şey gönderilmez.</string>
     <string name="whatsnew_title">%1$s sürümündeki yenilikler</string>
     <string name="whatsnew_got_it">Anladım</string>

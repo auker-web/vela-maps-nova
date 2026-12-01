@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Приховати дорослі категорії</string>
     <string name="settings_hide_adult_hint">Увімк. = приховує бари, клуби, казино, магазини алкоголю та інші дорослі / нічні місця з пошуку та карти.</string>
     <string name="settings_hide_external_links">Приховати вебсайт і зовнішні посилання</string>
-    <string name="settings_hide_external_links_hint">Увімк. = на сторінках місць немає кнопок «Сайт», Street View та «Забронювати / Замовити» (довільні зовнішні сайти не відкриваються).</string>
     <string name="settings_offline">Офлайн-карти</string>
     <string name="settings_offline_hint">Два способи користуватися Vela офлайн: збережіть область, де ви є, для коротких поїздок, або цілий регіон чи країну нижче для дальших.</string>
     <string name="settings_offline_map_area">Місцева область</string>
@@ -765,7 +764,6 @@
     <string name="settings_places_source_more">Докладніше</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_source_more_title">Звідки беруться дані Vela про місця</string>
-    <string name="settings_places_source_more_body">Дані Vela про місця, це Overture Maps, відкритий набір даних про заклади, який підтримують Meta, Microsoft та інші. Vela роздає його з власного репозиторію на GitHub, тож ніщо про те, куди ви дивитеся, не потрапляє ні до Meta, ні до Google.\n\nВони завантажуються під час перегляду, а разом із регіоном зберігаються для офлайн-використання. Там, де в Vela ще немає даних для області, карта повертається до Google.\n\nПошук, деталі місць, години роботи, відгуки та фото завжди надходять від Google, хоч який варіант ви оберете.</string>
     <string name="settings_show_civic">Парки, школи та громадські місця</string>
     <string name="settings_show_civic_hint">Рівень значків для некомерційних місць. Вимк. = лише заклади.</string>
     <string name="settings_show_transit_stops">Зупинки транспорту</string>
@@ -912,7 +910,6 @@
     <string name="settings_speeding_alert_hint">Промовляє «Ви перевищуєте швидкість», коли ви кілька секунд їдете понад дозволену швидкість, і ще раз, якщо після сповільнення знову її перевищите. Лише там, де відома дозволена швидкість, та сама, що показує значок швидкості. Вимкнено, доки ви не ввімкнете.</string>
     <string name="nav_speeding_alert">Ви перевищуєте швидкість</string>
     <string name="settings_places_lookup">Шукати в Google місця, яких ви торкаєтеся</string>
-    <string name="settings_places_lookup_hint">Дотик до місця завантажує з Google його години роботи, відгуки та фото, і Vela запам\'ятовує збіг, тож наступний дотик буде миттєвим. Вимк. = місце показує лише те, що є в даних Vela (назва, тип, адреса, телефон, сайт), і жодних відомостей про дотик Google не отримує. Пошук і маршрути все одно працюють через Google.</string>
     <string name="routing_offer_title">Офлайн-маршрути для регіону %1$s?</string>
     <string name="routing_offer_download">Завантажити</string>
     <string name="routing_offer_body">Завантажує дороги, місця й карту регіону, близько %1$s. Перебудова маршруту швидша, а навігація працює без зв\'язку. Завантаження є в Налаштуваннях, у розділі офлайн-карт.</string>
@@ -974,17 +971,12 @@
     <string name="settings_google_session">Сеанс Google</string>
     <string name="settings_block_google_telemetry">Блокувати телеметрію сторінок Google</string>
     <string name="settings_block_google_telemetry_hint">Сторінки Google самі звітують про себе: пінги журналювання та фонові запити панелі акаунта. Нічому з того, що показує Vela, вони не потрібні. Типово вони надсилаються, бо браузер, який їх ніколи не надсилає, для Google менше схожий на людину, а від цього частково залежить, чи отримає ваш сеанс обмежену версію. Увімкніть, щоб відповідати на них прямо на телефоні.</string>
-    <string name="settings_google_session_limited">Зараз Google показує цьому телефону обмежену версію: менше фото на сторінці, у деяких місць немає годин відвідуваності, а «Більше відгуків» нічого не завантажує. Зазвичай це з часом минає само. Новий сеанс теж спершу обмежений, тож починати його рідко допомагає.</string>
-    <string name="place_limited_view">Google зараз показує обмежену версію, тому годин відвідуваності й додаткових відгуків тут може не бути.</string>
-    <string name="settings_google_session_hint">Google впізнає цей телефон за cookie, тож усе, що Vela шукає, поки він діє, можна пов\'язати між собою, хоч і без імені чи акаунта. Новий сеанс це обмежує. Новий сеанс якийсь час отримує від Google скорочену версію (менше відгуків, у деяких місць немає годин відвідуваності).</string>
     <string name="settings_google_session_week">Починати новий щотижня (рекомендовано)</string>
     <string name="settings_google_session_day">Починати новий щодня</string>
     <string name="settings_google_session_launch">Починати новий щоразу, коли відкривається Vela (найприватніше)</string>
-    <string name="settings_google_session_launch_hint">Чого це коштує: Google вважає кожен сеанс новим відвідувачем, тож ви здебільшого отримуєте скорочену версію (близько п\'яти відгуків, годин відвідуваності часто немає). Місця завантажуються трохи повільніше й витрачають більше даних, бо перші відповіді нового сеансу приходять урізаними й запитуються повторно. Android перезапускає застосунки у фоні, тож нових сеансів може набратися кілька на день, а багато нових відвідувачів з одного підключення можуть частіше викликати перевірки Google на ботів. Google однаково бачить вашу IP-адресу, яка й так пов\'язує сеанси з одного підключення за короткий час.</string>
     <string name="settings_google_session_now">Почати новий сеанс зараз</string>
     <string name="settings_google_session_done">Новий сеанс Google розпочато</string>
     <string name="settings_google_free">Користуватися Vela без Google</string>
-    <string name="settings_google_free_hint">До Google нічого не надсилається. Пошук працює за OpenStreetMap і завантаженими регіонами, місця на карті беруться з власних даних Vela, а маршрути будує відкритий маршрутизатор без заторів у реальному часі. Ви втрачаєте відгуки, фото, години роботи, час прибуття транспорту наживо, Street View, маршрути громадським транспортом і докладні супутникові знімки; завантажені регіони й далі повністю працюють офлайн.</string>
     <string name="settings_diag_redact">Приховувати місця в експорті</string>
     <string name="settings_diag_redact_trips_hint">Прибирає пошуки, пункти призначення, посилання й назви місць з експорту діагностики та округлює його координати приблизно до 10 км. Час, лічильники й помилки залишаються. Для поїздок, якими ви ділитеся, спершу вибрано найбільшу відстань обрізання.</string>
     <string name="settings_trip_more">Інші дії з поїздкою</string>
@@ -996,7 +988,6 @@
     <!-- format -->
     <string name="settings_trip_batch_none">Усі вибрані поїздки коротші за відстань обрізання, тож ділитися нічим. Спробуйте меншу.</string>
     <string name="settings_trip_batch_confirm">Поділитися архівом</string>
-    <string name="settings_installer_play">Встановлено через %1$s. Це встановлення налаштоване для Android Auto; оновлення всередині застосунку це скасує, тож оновлюйтеся через той самий інсталятор.</string>
     <!-- format -->
     <string name="settings_installer_none">Встановлено вручну (інсталятор не записано). Android Auto не показуватиме це встановлення.</string>
     <string name="settings_installer_other">Встановлено через %1$s. Android Auto не показуватиме це встановлення.</string>
@@ -1290,7 +1281,6 @@
         <item quantity="other">%1$d камери на цьому маршруті</item>
     </plurals>
     <string name="settings_offline_cached_places">Зберігати переглянуті місця для офлайн</string>
-    <string name="settings_offline_cached_places_hint">Кожне місце, яке ви відкриваєте онлайн, зберігається на цьому телефоні разом із тим, що для нього завантажилося (деталі, переглянуті відгуки й фото), тож воно відкриється й без сигналу. Зберігаються 400 найновіших, протягом місяця. «Очистити історію» та «Видалити всі офлайн-дані» їх прибирають.</string>
     <string name="settings_offline_cached_places_clear">Очистити збережені місця</string>
     <string name="settings_offline_cached_places_used">%1$s збережено на цьому телефоні</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s збережено на цьому телефоні</string>
@@ -1364,5 +1354,4 @@
     <string name="trip_shortcut_add">Додати на головний екран</string>
     <string name="trip_shortcut_unsupported">Цей головний екран не підтримує закріплення ярликів</string>
     <string name="trip_shortcut_themed">Як тематичні значки</string>
-    <string name="settings_places_source_note">Пошук чи дотик до місця все одно йде в Google по години роботи, відгуки та фото, хоч би що ви вибрали.</string>
 </resources>

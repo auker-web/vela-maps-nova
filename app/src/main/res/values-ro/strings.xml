@@ -177,7 +177,6 @@
     <string name="settings_hide_adult">Ascunde categoriile pentru adulți</string>
     <string name="settings_hide_adult_hint">Activat = ascunde baruri, cluburi, cazinouri, magazine de băuturi alcoolice și alte locuri pentru adulți din căutare și de pe hartă.</string>
     <string name="settings_hide_external_links">Ascunde paginile web și linkurile externe</string>
-    <string name="settings_hide_external_links_hint">Activat = paginile locației nu afișează butoanele Site web, Street View sau Rezervare / Comandă (nu se lansează site-uri externe arbitrare).</string>
     <string name="settings_offline">Hărți off-line</string>
     <string name="settings_offline_hint">De obicei, tot ce ai nevoie este să salvezi zona din jurul tău: harta completă, adresele și locurile din apropiere, plus rutarea. State și țări întregi sunt pentru călătorii lungi fără semnal și sunt mari.</string>
     <string name="settings_offline_map_area">Această zonă (hartă completă)</string>
@@ -189,7 +188,6 @@
     <string name="settings_offline_places_with_downloads">Descarcă locațiile împreună cu regiunea</string>
     <string name="settings_offline_places_with_downloads_hint">O descărcare a regiunii aduce și datele despre locațiile Vela, astfel încât afacerile de pe hartă sunt afișate fără semnal. Aproximativ o jumătate de gigabyte pentru un stat mare. Dezactivat = locațiile sunt transmise în flux doar când sunt online.</string>
     <string name="settings_offline_cached_places">Păstrează locațiile vizualizate pentru off-line</string>
-    <string name="settings_offline_cached_places_hint">Fiecare loc pe care îl deschizi în timp ce ești online este păstrat pe acest telefon cu ceea ce a fost încărcat pentru el (detalii, recenzii și fotografii pe care le-ai văzut), așa că se deschide în continuare fără semnal. Cele mai noi 400 sunt păstrate timp de o lună. Ștergerea istoricului și Ștergerea tuturor datelor off-line le elimină.</string>
     <string name="settings_offline_cached_places_clear">Șterge locațiile salvate</string>
     <string name="settings_offline_cached_places_used">%1$s stocat pe acest telefon</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s stocat pe acest telefon</string>
@@ -311,16 +309,13 @@
     <string name="settings_places_source_open_hint">Pictogramele provin din datele proprii ale Vela. Panoramarea nu contactează niciodată Google și funcționează off-line.</string>
     <string name="settings_places_source_google_hint">Pictogramele provin de la Google. Fiecare panoramare trimite poziția ta pe hartă către Google și nimic nu se afișează off-line.</string>
     <string name="settings_places_source_both_hint">Pictogramele Vela, plus orice altceva are Google după ce oprești panoramarea.</string>
-    <string name="settings_places_source_note">Când cauți sau dai clic pe o locație, programul de lucru, recenziile și fotografiile provin în continuare de la Google, indiferent de ce alegi.</string>
     <string name="settings_places_source_more">Află mai multe</string>
     <string name="settings_places_source_more_credit">Hărți Overture</string>
     <string name="settings_places_lookup">Caută locurile atinse în Google</string>
-    <string name="settings_places_lookup_hint">Atingerea unui loc îi preia programul de lucru, recenziile și fotografiile de pe Google, iar Vela memorizează potrivirea, astfel încât următoarea atingere este instantanee. Dezactivat = un loc atins afișează doar datele din Vela (nume, tip, adresă, telefon, site web) și nimic despre atingere nu ajunge la Google. Căutarea și indicațiile de orientare folosesc în continuare Google.</string>
     <string name="settings_places_source_more_title">De unde provin datele despre locațiile Vela</string>
     <string name="settings_directions_language">Limba indicațiilor de orientare</string>
     <string name="settings_directions_same_as_app">La fel ca limba aplicației</string>
     <string name="settings_directions_language_hint">Indicațiile de orientare vocale sunt afișate și rostite. Alege o voce potrivită din biblioteca de voci.</string>
-    <string name="settings_places_source_more_body">Datele despre locațiile Vela provin de la Overture Maps, un set de date deschis al organizațiilor, gestionat de Meta, Microsoft și alții. Vela le oferă din propriul depozit GitHub, așa că nimic despre locul căutat nu ajunge la Meta sau Google.\n\nSe încarcă pe măsură ce navighezi și se descarcă împreună cu regiunea pentru utilizare off-line. În cazul în care Vela nu are încă date pentru o anumită zonă, harta revine la Google.\n\nCăutarea, informațiile despre locații, orele de lucru, recenziile și fotografiile provin întotdeauna de la Google, indiferent de opțiunea aleasă.</string>
     <string name="settings_show_civic">Parcuri, școli și locuri publice</string>
     <string name="settings_show_civic_hint">Strat de locuri necomerciale. Dezactivat = se afișează doar companiile.</string>
     <string name="settings_show_transit_stops">Stații de transport</string>
@@ -360,13 +355,9 @@
     <string name="google_usage_kind_page">Pagini Google (%1$s)</string>
     <string name="google_usage_kind_other">Altele</string>
     <string name="settings_block_google_telemetry_hint">Paginile Google își raportează propriul comportament: înregistrează ping-urile și solicitările din tabloul de bord al contului în fundal. Nimic din ceea ce afișează Vela nu le necesită. Sunt trimise în mod implicit, deoarece un browser care nu le trimite niciodată este mai puțin uman pentru Google, iar acest lucru determină parțial dacă sesiunea ta primește versiunea limitată. Activează această opțiune pentru a răspunde direct pe telefon.</string>
-    <string name="settings_google_session_limited">Google afișează în prezent pentru acest telefon o versiune limitată: mai puține fotografii pe pagină, unele locuri nu au ore de popularitate, iar funcția „Mai multe recenzii” nu încarcă nimic. De obicei, problema se rezolvă singură după un timp. Sesiunile noi sunt, de asemenea, limitate la început, așa că începerea uneia noi rareori ajută.</string>
-    <string name="place_limited_view">Google afișează o vizualizare limitată în acest moment, așa că este posibil să lipsească orele de popularitate și mai multe recenzii.</string>
-    <string name="settings_google_session_hint">Google recunoaște acest dispozitiv prin intermediul cookie, așadar tot ceea ce caută Vela cât timp este activă pot fi legat între ele, deși fără un nume sau un cont. Acest lucru limitează noua sesiune. Pentru o perioadă, o nouă sesiune primește o versiune prescurtată de la Google (mai puține recenzii, unele locațiile nu au ore de popularitate).</string>
     <string name="settings_google_session_week">Începe una nouă în fiecare săptămână (recomandat)</string>
     <string name="settings_google_session_day">Începe una nouă în fiecare zi</string>
     <string name="settings_google_session_launch">Începe una nouă de fiecare dată când se deschide Vela (cea mai privată)</string>
-    <string name="settings_google_session_launch_hint">Cât valorează asta: Google consideră fiecare sesiune un vizitator nou, așa că de obicei primești o versiune trunchiată (aproximativ cinci recenzii, adesea fără ore de popularitate). Site-urile se încarcă puțin mai lent și utilizează mai multe date, deoarece primele răspunsuri ale unei noi sesiuni sunt trunchiate și solicitate din nou. Android repornește aplicațiile în fundal, așa că pot exista mai multe sesiuni noi pe zi, iar mulți vizitatori noi dintr-o singură conexiune pot declanșa mai frecvent verificările anti-bot ale Google. Google vede în continuare adresa ta IP, care deja asociază sesiuni dintr-o singură conexiune pe o perioadă scurtă de timp.</string>
     <string name="settings_google_session_now">Începe o sesiune nouă acum</string>
     <string name="settings_google_session_done">O nouă sesiune Google a început</string>
     <string name="settings_clear_history">Curăță istoricul</string>
@@ -377,7 +368,6 @@
     <string name="settings_clear_history_done">Istoricul a fost șters</string>
     <string name="settings_privacy_button">Ce date primește Google</string>
     <string name="settings_google_free">Folosește Vela fără Google</string>
-    <string name="settings_google_free_hint">Nu se trimite nimic către Google. Funcția de căutare utilizează OpenStreetMap și regiunile descărcate de tine, locațiile de pe hartă provin din datele proprii ale aplicației Vela, iar traseele sunt generate de OpenRouter, fără informații în timp real despre trafic. Nu ai acces la recenzii, fotografii, programul de funcționare de la Google, timpii de sosire în timp real, Street View și imaginile detaliate din satelit. Itinerariile de transport în comun provin din planificatorul deschis. Regiunile descărcate funcționează în continuare complet off-line.</string>
     <string name="settings_diagnostics">Diagnosticare</string>
     <string name="settings_diagnostics_hint">Opțiunea este dezactivată în mod implicit. Când este activată, Vela păstrează un jurnal local succint pe care îl poți exporta și transmite unui dezvoltator. Nu se încarcă nimic, iar dezactivarea opțiunii șterge jurnalul.</string>
     <string name="settings_share_diagnostics">Partajare rezultate de diagnosticare</string>
@@ -444,7 +434,6 @@
     <string name="donate_no_browser">Nu ai instalat niciun browser pentru a deschide pagina de donații</string>
     <string name="settings_version">Versiune</string>
     <string name="settings_version_line">Vela %1$s (asamblare %2$d)</string>
-    <string name="settings_installer_play">Aplicația a fost instalată de %1$s. Această instalare este configurată pentru Android Auto; o actualizare din aplicație ar anula această configurare, așa că actualizează folosind același program de instalare.</string>
     <string name="settings_installer_started_by">Instalarea a fost inițiată de %1$s, iar acesta este elementul verificat de versiunile mai recente ale Android Auto.</string>
     <string name="settings_installer_none">Instalare manuală (nu există program de instalare înregistrat). Android Auto nu va afișa această instalare.</string>
     <string name="settings_installer_other">Instalat de %1$s. Android Auto nu va afișa această instalare.</string>
@@ -739,10 +728,10 @@
     <string name="welcome_google_title">Folosești Google?</string>
     <string name="welcome_google_intro">Poți modifica această setare ulterior în „Setări” sau poți dezactiva doar anumite părți ale acesteia.</string>
     <string name="welcome_google_on_title">Folosește Google</string>
-    <string name="welcome_google_on_gives">Recenzii, fotografii, informații în timp real despre trafic și Street View.</string>
+    <string name="welcome_google_on_gives">Informații în timp real despre trafic, evaluări cu stele și program de funcționare.</string>
     <string name="welcome_google_on_sends">Căutările și traseele sunt redirecționate către Google, fără a fi necesar un cont.</string>
     <string name="welcome_google_off_title">Fără Google</string>
-    <string name="welcome_google_off_gives">Doar date deschise. Fără recenzii, fotografii sau informații în timp real despre trafic.</string>
+    <string name="welcome_google_off_gives">Doar date deschise. Fără informații în timp real despre trafic sau evaluări.</string>
     <string name="welcome_google_off_sends">Nu se transmite nimic către Google.</string>
     <string name="whatsnew_title">Noutăți în %1$s</string>
     <string name="whatsnew_got_it">Am înțeles</string>

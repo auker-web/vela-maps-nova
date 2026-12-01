@@ -176,7 +176,6 @@
     <string name="settings_hide_adult">Sembunyikan kategori dewasa</string>
     <string name="settings_hide_adult_hint">Aktif = menyembunyikan bar, klub, kasino, toko minuman keras, dan tempat dewasa/kehidupan malam lainnya dari penelusuran dan peta.</string>
     <string name="settings_hide_external_links">Sembunyikan situs web &amp; tautan eksternal</string>
-    <string name="settings_hide_external_links_hint">Aktif = halaman tempat tidak menampilkan tombol Situs Web, Street View, atau Pesan / Reservasi (tidak meluncurkan situs eksternal sembarangan).</string>
     <string name="settings_offline">Peta offline</string>
     <string name="settings_offline_hint">Menyimpan area di sekitar Anda biasanya sudah lebih dari cukup: peta lengkap, alamat dan tempat terdekat, serta rute. Seluruh negara bagian dan negara ditujukan untuk perjalanan jauh tanpa sinyal, dan ukurannya besar.</string>
     <string name="settings_offline_map_area">Area ini (peta lengkap)</string>
@@ -188,7 +187,6 @@
     <string name="settings_offline_places_with_downloads">Sertakan tempat dengan unduhan</string>
     <string name="settings_offline_places_with_downloads_hint">Unduhan wilayah juga menyertakan data tempat Vela di dalamnya, sehingga bisnis di peta tetap muncul tanpa sinyal. Sekitar setengah gigabyte untuk negara bagian yang besar. Nonaktif = tempat hanya melakukan streaming saat online.</string>
     <string name="settings_offline_cached_places">Simpan tempat yang dilihat untuk offline</string>
-    <string name="settings_offline_cached_places_hint">Setiap tempat yang Anda buka saat online disimpan di ponsel ini beserta apa yang dimuat untuknya (detail, ulasan, dan foto yang Anda lihat), sehingga tetap dapat dibuka tanpa sinyal. 400 tempat terbaru disimpan selama sebulan. Hapus riwayat dan Hapus semua data offline akan menghapusnya.</string>
     <string name="settings_offline_cached_places_clear">Hapus tembolok tempat</string>
     <string name="settings_offline_cached_places_used">%1$s disimpan di ponsel ini</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s disimpan di ponsel ini</string>
@@ -320,13 +318,10 @@
     <string name="settings_places_source_open_hint">Ikon berasal dari data Vela sendiri. Menggeser peta tidak pernah menghubungi Google, dan berfungsi secara offline.</string>
     <string name="settings_places_source_google_hint">Ikon berasal dari Google. Setiap pergeseran peta mengirimkan posisi peta Anda ke Google, dan tidak ada yang dimuat secara offline.</string>
     <string name="settings_places_source_both_hint">Ikon Vela, ditambah informasi tambahan dari Google setelah Anda berhenti menggeser peta.</string>
-    <string name="settings_places_source_note">Menelusuri atau mengetuk tempat akan tetap meminta jam buka, ulasan, and foto dari Google, apa pun opsi yang Anda pilih.</string>
     <string name="settings_places_source_more">Pelajari lebih lanjut</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Cari tempat yang diketuk di Google</string>
-    <string name="settings_places_lookup_hint">Mengetuk tempat akan mengambil jam buka, ulasan, dan fotonya dari Google, dan Vela mengingat kecocokan tersebut sehingga ketukan berikutnya bersifat instan. Nonaktif = tempat yang diketuk hanya menampilkan data yang dimiliki Vela (nama, jenis, alamat, telepon, situs web) dan tidak ada informasi ketukan yang dikirim ke Google. Penelusuran dan petunjuk arah tetap menggunakan Google.</string>
     <string name="settings_places_source_more_title">Dari mana data tempat Vela berasal</string>
-    <string name="settings_places_source_more_body">Data tempat Vela berasal dari Overture Maps, dataset bisnis terbuka yang dikelola oleh Meta, Microsoft, dan pihak lain, serta AllThePlaces, yang mengumpulkan data jaringan toko dari penemunya masing-masing, dengan OpenStreetMap mengoreksi letak persis toko tersebut. Vela menggabungkan ketiganya ke dalam tile peta dan menyajikannya dari repositori GitHub miliknya sendiri, sehingga tidak ada informasi tentang apa yang Anda lihat yang dikirim ke Meta atau Google.\n\nData ini melakukan streaming saat Anda menjelajah dan diunduh bersama wilayah untuk penggunaan offline. Jika Vela belum memiliki data untuk suatu area, peta akan beralih kembali ke Google.\n\nPenelusuran, detail tempat, jam buka, ulasan, dan foto selalu berasal dari Google, apa pun opsi yang Anda pilih.</string>
     <string name="settings_show_civic">Taman, sekolah, dan fasilitas umum</string>
     <string name="settings_show_civic_hint">Tingkat ikon tempat non-bisnis. Nonaktif berarti hanya menampilkan bisnis saja.</string>
     <string name="settings_show_transit_stops">Perhentian transportasi umum</string>
@@ -371,13 +366,9 @@
     <string name="google_usage_kind_page">Halaman Google (%1$s)</string>
     <string name="google_usage_kind_other">Lainnya</string>
     <string name="settings_block_google_telemetry_hint">Halaman Google melaporkan dirinya sendiri: mencatat ping dan panggilan latar belakang bar akun. Tidak ada yang ditampilkan Vela yang memerlukannya. Panggilan ini dikirim secara default karena browser yang tidak pernah mengirimkannya akan terlihat kurang seperti manusia bagi Google, dan itu adalah bagian dari penentu apakah sesi Anda mendapatkan tampilan terbatas. Aktifkan ini untuk menjawabnya langsung di ponsel.</string>
-    <string name="settings_google_session_limited">Saat ini Google memberikan tampilan terbatas pada ponsel ini: lebih sedikit foto per halaman, tidak ada waktu populer di beberapa tempat, dan Baca ulasan selengkapnya tidak memuat apa pun. Biasanya pembatasan ini akan pulih sendiri setelah beberapa waktu. Sesi baru juga dimulai dengan tampilan terbatas, jadi memulai sesi baru jarang membantu.</string>
-    <string name="place_limited_view">Google sedang menampilkan tampilan terbatas saat ini, sehingga waktu populer dan ulasan tambahan mungkin tidak tersedia di sini.</string>
-    <string name="settings_google_session_hint">Google mengenali ponsel ini melalui cookie, sehingga apa yang dicari Vela selama sesi berlangsung dapat dihubungkan bersama tanpa nama atau akun apa pun. Memulai sesi baru akan membatasi hal tersebut. Sesi baru akan mendapatkan tampilan yang lebih ringkas dari Google untuk sementara waktu (lebih sedikit ulasan, waktu populer hilang di beberapa tempat).</string>
     <string name="settings_google_session_week">Mulai sesi baru setiap minggu (disarankan)</string>
     <string name="settings_google_session_day">Mulai sesi baru setiap hari</string>
     <string name="settings_google_session_launch">Mulai sesi baru setiap kali Vela dibuka (paling pribadi)</string>
-    <string name="settings_google_session_launch_hint">Konsekuensinya: Google memperlakukan setiap sesi sebagai pengunjung baru, sehingga Anda umumnya mendapatkan tampilan yang lebih ringkas (sekitar lima ulasan, waktu populer sering kali hilang). Tempat dimuat sedikit lebih lambat dan menggunakan lebih banyak data karena hasil pertama dari sesi baru dikembalikan dalam keadaan dipangkas dan ditanyakan ulang. Android memulai ulang aplikasi di latar belakang, sehingga ini bisa berarti beberapa sesi baru sehari, dan banyak pengunjung baru dari satu koneksi dapat memicu pemeriksaan bot Google. Google tetap melihat alamat IP Anda, yang tetap menghubungkan sesi dari satu koneksi dalam waktu singkat.</string>
     <string name="settings_google_session_now">Mulai sesi baru sekarang</string>
     <string name="settings_google_session_done">Sesi Google baru dimulai</string>
     <string name="settings_clear_history">Hapus riwayat</string>
@@ -388,7 +379,6 @@
     <string name="settings_clear_history_done">Riwayat dihapus</string>
     <string name="settings_privacy_button">Data apa yang diterima Google</string>
     <string name="settings_google_free">Gunakan Vela tanpa Google</string>
-    <string name="settings_google_free_hint">Tidak ada yang dikirim ke Google. Penelusuran menggunakan OpenStreetMap dan wilayah yang Anda unduh, tempat di peta berasal dari data Vela sendiri, dan rute berasal dari router terbuka tanpa lalu lintas langsung. Anda akan kehilangan ulasan, foto, jam buka Google, perkiraan waktu kedatangan langsung, Street View, dan tampilan dekat satelit. Petunjuk arah transportasi umum berasal dari perencana terbuka. Wilayah yang diunduh tetap berfungsi sepenuhnya secara offline.</string>
     <string name="settings_diagnostics">Diagnostik</string>
     <string name="settings_diagnostics_hint">Nonaktif secara default. Saat aktif, Vela menyimpan log lokal singkat yang dapat Anda ekspor dan berikan kepada pengembang. Tidak ada yang diunggah, dan menonaktifkannya akan menghapus log tersebut.</string>
     <string name="settings_share_diagnostics">Bagikan diagnostik</string>
@@ -457,7 +447,6 @@
     <string name="donate_no_browser">Tidak ada browser yang terinstal untuk membuka halaman donasi</string>
     <string name="settings_version">Versi</string>
     <string name="settings_version_line">Vela %1$s (build %2$d)</string>
-    <string name="settings_installer_play">Dipasang oleh %1$s. Pemasangan ini disiapkan untuk Android Auto; pembaruan dalam aplikasi akan membatalkannya, jadi perbarui melalui pemasangan yang sama.</string>
     <string name="settings_installer_started_by">Pemasangan dimulai oleh %1$s, yang diperiksa oleh versi Android Auto yang lebih baru.</string>
     <string name="settings_installer_none">Sideload (tidak ada penginstal yang tercatat). Android Auto tidak akan mencantumkan pemasangan ini.</string>
     <string name="settings_installer_other">Dipasang oleh %1$s. Android Auto tidak akan mencantumkan pemasangan ini.</string>
@@ -737,10 +726,10 @@
     <string name="welcome_google_title">Gunakan Google?</string>
     <string name="welcome_google_intro">Anda dapat mengubahnya nanti di Setelan, atau menonaktifkan sebagian fiturnya saja.</string>
     <string name="welcome_google_on_title">Gunakan Google</string>
-    <string name="welcome_google_on_gives">Ulasan, foto, lalu lintas langsung, dan Street View.</string>
+    <string name="welcome_google_on_gives">Lalu lintas langsung, rating bintang, dan jam buka.</string>
     <string name="welcome_google_on_sends">Penelusuran dan rute dikirim ke Google, tanpa akun.</string>
     <string name="welcome_google_off_title">Tanpa Google</string>
-    <string name="welcome_google_off_gives">Hanya data terbuka. Tanpa ulasan, foto, atau lalu lintas langsung.</string>
+    <string name="welcome_google_off_gives">Hanya data terbuka. Tanpa lalu lintas langsung atau rating.</string>
     <string name="welcome_google_off_sends">Tidak ada yang dikirim ke Google.</string>
     <string name="whatsnew_title">Yang baru di %1$s</string>
     <string name="whatsnew_got_it">Mengerti</string>

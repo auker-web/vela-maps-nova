@@ -197,11 +197,9 @@
     <string name="settings_places_source_open_hint">L-ikoni jiġu mid-dejta ta\' Vela stess. Google qatt ma jkun ikkuntattjat meta tmexxi l-mappa, u jaħdmu bla internet.</string>
     <string name="settings_places_source_google_hint">L-ikoni jiġu minn Google. Kull darba li tmexxi l-mappa l-lokazzjoni tagħha tintbagħat lil Google, u xejn ma jidher bla internet.</string>
     <string name="settings_places_source_both_hint">L-ikoni minn Vela, u kwalunkwe dejta nieqsa li għandu Google biss meta tieqaf tmexxi l-mappa.</string>
-    <string name="settings_places_source_note">Google xorta jiġi mistaqsi għas-sigħat, riċensjonijiet u ritratti jekk tfittex għal jew tagħfas fuq post, skont x\'għażilt int.</string>
     <string name="settings_places_source_more">Ara iktar</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Fittex il-postijiet li tagħfas fuq fuq Google</string>
-    <string name="settings_places_lookup_hint">Meta tagħfas fuq post, is-sigħat, riċensjonijiet u ritratti jintġabu minn Google, u Vela tiftakar il-qabla ħalli l-agħfsa li jmiss ssir mill-ewwel. Mitfija = post magħfus juri biss id-dejta li għanda Vela (isem, tip, indirizz, telefon, sit elettroniku) u xejn dwar l-agħfsa ma tilħaq lil Google. It-tfittxija u d-direzzjonijiet xorta jużaw lil Google.</string>
     <string name="settings_places_source_more_title">Minn fejn id-dejta tal-postijiet ta\' Vela tiġi minn</string>
     <string name="settings_show_civic">Parkijiet, skejjel u postijiet ċiviċi</string>
     <string name="settings_show_civic_hint">Il-livell mhux tan-negozji tal-ikoni tal-postijiet. Jekk mitfija turi biss in-negozji.</string>
@@ -281,7 +279,6 @@
     <string name="donate_no_browser">L-ebda browser ma nstab sabiex tinfetaħ il-paġna tad-donazzjoni</string>
     <string name="settings_version">Verżjoni</string>
     <string name="settings_version_line">Vela %1$s (bini %2$d)</string>
-    <string name="settings_installer_play">Installata minn %1$s. Din l-installazjoni hija mibnija għal Android Auto; aġġornament minn ġo l-app tista tagħmel dan, allura aġġorna minn ġo l-istess installatur.</string>
     <string name="settings_installer_started_by">L-installazjoni kienet mibdija minn %1$s, li huwa dak li verżjonijiet ġodda ta\' Android Auto jiċċekjaw.</string>
     <string name="settings_installer_none">Installata minn fajl direttament (l-ebda installatur ma ġie rrikordjat). Android Auto mhijiex se tagħti kas din l-installazjoni minħabba dan.</string>
     <string name="settings_installer_other">Installata minn %1$s. Android Auto mhijiex se tagħti kas din l-installazjoni minħabba dan.</string>
@@ -569,10 +566,8 @@
     <string name="welcome_google_title">Uża lil Google?</string>
     <string name="welcome_google_intro">Tista\' tbiddel dan kollu iktar tard fil-Preferenzi, jew titfi biss partijiet tiegħu.</string>
     <string name="welcome_google_on_title">Uża lil Google</string>
-    <string name="welcome_google_on_gives">Riċensjonijiet, ritratti, traffiku kurrenti u Veduti mit-Toroq.</string>
     <string name="welcome_google_on_sends">Tfitrxijiet u rotot jintbgħatu s\'għand Google, mingħajr kont.</string>
     <string name="welcome_google_off_title">Bla Google</string>
-    <string name="welcome_google_off_gives">Dejta pubblika biss. Mkngħajr riċensjonijiet, ritratti jew traffiku kurrenti.</string>
     <string name="welcome_google_off_sends">Xejn ma jintbagħat lil Google.</string>
     <string name="whatsnew_title">X\'inhu ġdid f\'%1$s</string>
     <string name="whatsnew_got_it">Fhimt</string>

@@ -186,7 +186,6 @@
     <string name="settings_hide_adult">إخفاء فئات البالغين</string>
     <string name="settings_hide_adult_hint">تشغيل = إخفاء البارات والنوادي والكازينوهات ومتاجر المشروبات وغيرها من أماكن البالغين والسهر من البحث ومن الخريطة.</string>
     <string name="settings_hide_external_links">إخفاء المواقع والروابط الخارجية</string>
-    <string name="settings_hide_external_links_hint">تشغيل = لا تعرض صفحات الأماكن أزرار الموقع الإلكتروني أو Street View أو الحجز / الطلب (فلا يُفتح أي موقع خارجي عشوائي).</string>
     <string name="settings_offline">الخرائط دون اتصال</string>
     <string name="settings_offline_hint">يكفي عادةً حفظ المنطقة حولك: الخريطة كاملة والعناوين والأماكن القريبة، إضافة إلى التوجيه. أما الولايات والدول كاملةً فهي للرحلات الطويلة دون إشارة، وحجمها كبير.</string>
     <string name="settings_offline_map_area">هذه المنطقة (الخريطة كاملة)</string>
@@ -198,7 +197,6 @@
     <string name="settings_offline_places_with_downloads">تضمين الأماكن مع التنزيلات</string>
     <string name="settings_offline_places_with_downloads_hint">يجلب تنزيل المنطقة بيانات الأماكن الخاصة بـ Vela لها أيضاً، فتظهر الأنشطة التجارية على الخريطة دون إشارة. نحو نصف غيغابايت لولاية كبيرة. إيقاف = تُبثّ الأماكن أثناء الاتصال فقط.</string>
     <string name="settings_offline_cached_places">الاحتفاظ بالأماكن التي عرضتها للاستخدام دون اتصال</string>
-    <string name="settings_offline_cached_places_hint">كل مكان تفتحه أثناء الاتصال يُحفظ على هذا الهاتف مع ما حُمّل له (التفاصيل والمراجعات والصور التي رأيتها)، فيُفتح حتى دون إشارة. يُحتفظ بأحدث 400 مكان لمدة شهر. يؤدي «مسح السجل» و«حذف كل البيانات دون اتصال» إلى إزالتها.</string>
     <string name="settings_offline_cached_places_clear">مسح الأماكن المخزّنة مؤقتاً</string>
     <string name="settings_offline_cached_places_used">%1$s مخزّنة على هذا الهاتف</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s مخزّنة على هذا الهاتف</string>
@@ -345,13 +343,10 @@
     <string name="settings_places_source_open_hint">الأيقونات من بيانات Vela الخاصة. لا يتصل التحريك بـ Google أبداً، ويعمل دون اتصال.</string>
     <string name="settings_places_source_google_hint">الأيقونات من Google. كل تحريك يرسل موضع خريطتك إلى Google، ولا يُرسم شيء دون اتصال.</string>
     <string name="settings_places_source_both_hint">أيقونات Vela، إضافة إلى أي شيء إضافي لدى Google بعد أن تتوقف عن التحريك.</string>
-    <string name="settings_places_source_note">يظل البحث أو الضغط على مكان يسأل Google عن الساعات والمراجعات والصور أياً كان اختيارك.</string>
     <string name="settings_places_source_more">معرفة المزيد</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">البحث عن الأماكن المضغوطة في Google</string>
-    <string name="settings_places_lookup_hint">الضغط على مكان يجلب ساعاته ومراجعاته وصوره من Google، ويتذكّر Vela المطابقة لتكون الضغطة التالية فورية. إيقاف = يعرض المكان المضغوط ما لدى بيانات Vela فقط (الاسم والنوع والعنوان والهاتف والموقع) ولا يصل أي شيء عن الضغطة إلى Google. ما زال البحث والاتجاهات يستخدمان Google.</string>
     <string name="settings_places_source_more_title">مصدر بيانات الأماكن في Vela</string>
-    <string name="settings_places_source_more_body">بيانات الأماكن في Vela هي Overture Maps، وهي مجموعة بيانات مفتوحة للأنشطة التجارية تشارك في صيانتها Meta وMicrosoft وجهات أخرى، إضافة إلى AllThePlaces الذي يجمع السلاسل التجارية من محدّدات مواقع متاجرها، مع تصحيح OpenStreetMap لموضع كل متجر فعلياً. يدمج Vela المصادر الثلاثة في بلاط الخريطة ويقدّمها من مستودعه على GitHub، فلا يصل شيء مما تتصفحه إلى Meta أو Google.\n\nتُبثّ البيانات أثناء التصفح وتُنزَّل مع المنطقة للاستخدام دون اتصال. وحيث لا تتوفر لدى Vela بيانات لمنطقة ما، تعود الخريطة إلى Google.\n\nيأتي البحث وتفاصيل الأماكن والساعات والمراجعات والصور دائماً من Google، أياً كان الخيار الذي تختاره.</string>
     <string name="settings_show_civic">الحدائق والمدارس والأماكن العامة</string>
     <string name="settings_show_civic_hint">الطبقة غير التجارية من أيقونات الأماكن. إيقافه يعرض الأنشطة التجارية فقط.</string>
     <string name="settings_show_transit_stops">محطات النقل العام</string>
@@ -396,13 +391,9 @@
     <string name="google_usage_kind_page">صفحات Google (%1$s)</string>
     <string name="google_usage_kind_other">أخرى</string>
     <string name="settings_block_google_telemetry_hint">تُبلّغ صفحات Google عن نفسها: نبضات تسجيل واستدعاءات خلفية من شريط الحساب. لا شيء مما يعرضه Vela يحتاج إليها. تُرسل افتراضياً لأن المتصفح الذي لا يرسلها يبدو أقل شبهاً بالبشر في نظر Google، وهذا جزء مما يحدد ما إذا كانت جلستك ستحصل على العرض المحدود. شغّل هذا الخيار للرد عليها على الهاتف بدلاً من ذلك.</string>
-    <string name="settings_google_session_limited">تمنح Google هذا الهاتف حالياً عرضاً محدوداً: صور أقل في كل صفحة، وغياب أوقات الذروة في بعض الأماكن، و«مزيد من المراجعات» لا يحمّل شيئاً. يزول ذلك عادةً من تلقاء نفسه بعد فترة. والجلسة الجديدة تبدأ محدودة أيضاً، لذا نادراً ما يفيد بدء جلسة جديدة.</string>
-    <string name="place_limited_view">تعرض Google عرضاً محدوداً الآن، لذا قد تغيب أوقات الذروة ومزيد من المراجعات هنا.</string>
-    <string name="settings_google_session_hint">تتذكّر Google هذا الهاتف عبر ملف تعريف ارتباط، فيمكن ربط ما يبحث عنه Vela طوال بقائه، دون أي اسم أو حساب. بدء جلسة جديدة يحدّ من ذلك. والجلسة الجديدة تحصل على عرض أقصر من Google لفترة (مراجعات أقل، وغياب أوقات الذروة في بعض الأماكن).</string>
     <string name="settings_google_session_week">بدء جلسة جديدة كل أسبوع (موصى به)</string>
     <string name="settings_google_session_day">بدء جلسة جديدة كل يوم</string>
     <string name="settings_google_session_launch">بدء جلسة جديدة عند كل فتح لـ Vela (الأكثر خصوصية)</string>
-    <string name="settings_google_session_launch_hint">كلفة هذا الخيار: تعامل Google كل جلسة كزائر جديد، فتحصل غالباً على عرضها الأقصر (نحو خمس مراجعات، وغياب أوقات الذروة كثيراً). تُحمَّل الأماكن أبطأ قليلاً وتستهلك بيانات أكثر، لأن أولى إجابات الجلسة الجديدة تأتي مقتطعة فيُعاد طلبها. يعيد Android تشغيل التطبيقات في الخلفية، فقد يعني هذا عدة جلسات جديدة في اليوم، وقد يستدعي كثرة الزوار الجدد من اتصال واحد مزيداً من فحوص الروبوتات لدى Google. وتظل Google ترى عنوان IP لديك، وهو يربط الجلسات من اتصال واحد خلال فترة قصيرة على أي حال.</string>
     <string name="settings_google_session_now">بدء جلسة جديدة الآن</string>
     <string name="settings_google_session_done">بدأت جلسة Google جديدة</string>
     <string name="settings_clear_history">مسح السجل</string>
@@ -413,7 +404,6 @@
     <string name="settings_clear_history_done">تم مسح السجل</string>
     <string name="settings_privacy_button">البيانات التي تتلقاها Google</string>
     <string name="settings_google_free">استخدام Vela دون Google</string>
-    <string name="settings_google_free_hint">لا يُرسل شيء إلى Google. يستخدم البحث OpenStreetMap ومناطقك المنزّلة، وتأتي الأماكن على الخريطة من بيانات Vela الخاصة، وتأتي المسارات من الموجّه المفتوح دون حركة مرور مباشرة. ستفقد المراجعات والصور وساعات عمل Google وأوقات الوصول المباشرة وStreet View واللقطات القريبة بالأقمار الصناعية. تأتي اتجاهات النقل العام من المخطِّط المفتوح. تظل المناطق المنزّلة تعمل بالكامل دون اتصال.</string>
     <string name="settings_diagnostics">التشخيص</string>
     <string name="settings_diagnostics_hint">معطّل افتراضياً. عند تشغيله يحتفظ Vela بسجل محلي قصير يمكنك تصديره وتسليمه لمطوّر. لا يُرفع شيء، وإيقافه يمحو السجل.</string>
     <string name="settings_share_diagnostics">مشاركة التشخيص</string>
@@ -482,7 +472,6 @@
     <string name="donate_no_browser">لا يوجد متصفح مثبّت لفتح صفحة التبرع</string>
     <string name="settings_version">الإصدار</string>
     <string name="settings_version_line">Vela %1$s (الإصدار الداخلي %2$d)</string>
-    <string name="settings_installer_play">ثُبّت بواسطة %1$s. هذا التثبيت مهيّأ لـ Android Auto؛ وسيؤدي التحديث من داخل التطبيق إلى إبطال ذلك، لذا حدّث عبر أداة التثبيت نفسها.</string>
     <string name="settings_installer_started_by">بدأ التثبيتَ %1$s، وهذا ما تتحقق منه إصدارات Android Auto الأحدث.</string>
     <string name="settings_installer_none">تثبيت يدوي (لا يوجد مثبّت مسجّل). لن يعرض Android Auto هذا التثبيت.</string>
     <string name="settings_installer_other">ثُبّت بواسطة %1$s. لن يعرض Android Auto هذا التثبيت.</string>
@@ -772,10 +761,10 @@
     <string name="welcome_google_title">استخدام Google؟</string>
     <string name="welcome_google_intro">يمكنك تغيير هذا لاحقاً من الإعدادات، أو إيقاف أجزاء منه فقط.</string>
     <string name="welcome_google_on_title">استخدام Google</string>
-    <string name="welcome_google_on_gives">المراجعات والصور وحركة المرور المباشرة وStreet View.</string>
+    <string name="welcome_google_on_gives">حركة المرور المباشرة والتقييمات بالنجوم وساعات العمل.</string>
     <string name="welcome_google_on_sends">تُرسل عمليات البحث والمسارات إلى Google، دون حساب.</string>
     <string name="welcome_google_off_title">دون Google</string>
-    <string name="welcome_google_off_gives">بيانات مفتوحة فقط. دون مراجعات أو صور أو حركة مرور مباشرة.</string>
+    <string name="welcome_google_off_gives">بيانات مفتوحة فقط. دون حركة مرور مباشرة أو تقييمات.</string>
     <string name="welcome_google_off_sends">لا يُرسل شيء إلى Google.</string>
     <string name="whatsnew_title">ما الجديد في %1$s</string>
     <string name="whatsnew_got_it">حسناً</string>

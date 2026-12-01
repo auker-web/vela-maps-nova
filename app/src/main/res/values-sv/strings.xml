@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Dölj vuxenkategorier</string>
     <string name="settings_hide_adult_hint">På = döljer barer, klubbar, kasinon, spritbutiker och andra vuxen- / nöjeslivsplatser från sökning och karta.</string>
     <string name="settings_hide_external_links">Dölj webbplats och externa länkar</string>
-    <string name="settings_hide_external_links_hint">På = platssidor visar inte knapparna Webbplats, Street View eller Boka / Beställ (inga godtyckliga externa webbplatser öppnas).</string>
     <string name="settings_offline">Offlinekartor</string>
     <string name="settings_offline_hint">Två sätt att använda Vela offline: spara området där du är för korta resor, eller en hel delstat eller ett helt land nedan för längre.</string>
     <string name="settings_offline_map_area">Lokalt område</string>
@@ -757,9 +756,7 @@
     <string name="settings_places_source_more">Läs mer</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Slå upp platser du trycker på hos Google</string>
-    <string name="settings_places_lookup_hint">Att trycka på en plats hämtar dess öppettider, recensioner och foton från Google, och Vela kommer ihåg matchningen så att nästa tryck går direkt. Av = en plats du trycker på visar bara det som finns i Velas data (namn, typ, adress, telefon, webbplats) och inget om trycket når Google. Sökning och vägbeskrivningar använder fortfarande Google.</string>
     <string name="settings_places_source_more_title">Varifrån Velas platsdata kommer</string>
-    <string name="settings_places_source_more_body">Velas platsdata är Overture Maps, ett öppet dataset över företag som underhålls av Meta, Microsoft och andra. Vela levererar det från sitt eget GitHub-arkiv, så inget om var du tittar går till Meta eller Google.\n\nDet strömmas in medan du bläddrar och hämtas med en region för offlinebruk. Där Vela ännu inte har data för ett område faller kartan tillbaka på Google.\n\nSökning, platsdetaljer, öppettider, recensioner och foton kommer alltid från Google, oavsett vilket alternativ du väljer.</string>
     <string name="settings_show_civic">Parker, skolor och samhällsplatser</string>
     <string name="settings_show_civic_hint">Nivån med platsikoner som inte är företag. Av visar bara företag.</string>
     <string name="settings_show_transit_stops">Hållplatser</string>
@@ -966,17 +963,12 @@
     <string name="settings_google_session">Google-session</string>
     <string name="settings_block_google_telemetry">Blockera telemetri från Googles sidor</string>
     <string name="settings_block_google_telemetry_hint">Googles sidor rapporterar om sig själva: loggningspingar och kontofältets bakgrundsanrop. Inget som Vela visar behöver dem. De skickas som standard, eftersom en webbläsare som aldrig skickar dem ser mindre ut som en människa för Google, och det är en del av det som avgör om din session får den begränsade vyn. Slå på detta för att besvara dem på telefonen i stället.</string>
-    <string name="settings_google_session_limited">Just nu ger Google den här telefonen en begränsad vy: färre foton per sida, inga populära tider för vissa platser, och Fler recensioner laddar ingenting. Det brukar släppa av sig självt efter ett tag. En helt ny session börjar också begränsad, så att starta en hjälper sällan.</string>
-    <string name="place_limited_view">Google visar en begränsad vy just nu, så populära tider och fler recensioner kan saknas här.</string>
-    <string name="settings_google_session_hint">Google känner igen den här telefonen med en cookie, så det Vela slår upp medan den gäller kan kopplas ihop, utan namn eller konto. Att starta en ny sätter en gräns för det. En ny session får en kortare vy från Google ett tag (färre recensioner, populära tider saknas för vissa platser).</string>
     <string name="settings_google_session_week">Starta en ny varje vecka (rekommenderas)</string>
     <string name="settings_google_session_day">Starta en ny varje dag</string>
     <string name="settings_google_session_launch">Starta en ny varje gång Vela öppnas (mest privat)</string>
-    <string name="settings_google_session_launch_hint">Vad det kostar: Google behandlar varje session som en ny besökare, så du får oftast den kortare vyn (runt fem recensioner, populära tider saknas ofta). Platser laddas lite långsammare och drar mer data, eftersom en ny sessions första svar kommer tillbaka beskurna och frågas om. Android startar om appar i bakgrunden, så det kan bli flera nya sessioner om dagen, och många nya besökare från en anslutning kan dra på sig fler robotkontroller från Google. Google ser fortfarande din IP-adress, som ändå kopplar ihop sessioner från en anslutning under en kort tid.</string>
     <string name="settings_google_session_now">Starta en ny session nu</string>
     <string name="settings_google_session_done">Ny Google-session startad</string>
     <string name="settings_google_free">Använd Vela utan Google</string>
-    <string name="settings_google_free_hint">Inget skickas till Google. Sökningen använder OpenStreetMap och dina hämtade regioner, platserna på kartan kommer från Velas egna data och rutterna från den öppna ruttjänsten utan realtidstrafik. Du förlorar recensioner, foton, öppettider, ankomsttider i realtid, Street View, vägbeskrivningar med kollektivtrafik och satellitbilder på nära håll; hämtade regioner fungerar fortfarande helt offline.</string>
     <string name="settings_diag_redact_trips_hint">Döljer sökningar, mål, länkar och platsnamn i diagnostikexporten och avrundar dess koordinater till ungefär 10 km. Tider, antal och fel behålls. Delade resor börjar på det största beskärningsavståndet.</string>
     <string name="settings_trip_more">Mer för den här resan</string>
     <string name="settings_trip_batch_title">Dela valda resor</string>
@@ -987,7 +979,6 @@
     <!-- format -->
     <string name="settings_trip_batch_none">Alla valda resor är kortare än beskärningsavståndet, så det finns inget kvar att dela. Prova ett mindre.</string>
     <string name="settings_trip_batch_confirm">Dela zip-fil</string>
-    <string name="settings_installer_play">Installerad av %1$s. Den här installationen är förberedd för Android Auto; en uppdatering inifrån appen skulle ångra det, så uppdatera via samma installationsprogram.</string>
     <!-- format -->
     <string name="settings_installer_none">Sidladdad (inget installationsprogram registrerat). Android Auto visar inte den här installationen.</string>
     <string name="settings_installer_other">Installerad av %1$s. Android Auto visar inte den här installationen.</string>
@@ -1264,7 +1255,6 @@
         <item quantity="other">%1$d kameror längs den här rutten</item>
     </plurals>
     <string name="settings_offline_cached_places">Behåll visade platser för offlinebruk</string>
-    <string name="settings_offline_cached_places_hint">Varje plats du öppnar medan du är online sparas på den här telefonen med det som laddades för den (detaljer samt de recensioner och foton du såg), så att den går att öppna även utan täckning. De 400 senaste behålls, i en månad. Rensa historik och Ta bort all offlinedata tar bort dem.</string>
     <string name="settings_offline_cached_places_clear">Rensa sparade platser</string>
     <string name="settings_offline_cached_places_used">%1$s lagrat på den här telefonen</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s lagrat på den här telefonen</string>
@@ -1338,5 +1328,4 @@
     <string name="trip_shortcut_add">Lägg till på startskärmen</string>
     <string name="trip_shortcut_unsupported">Den här startskärmen kan inte fästa genvägar</string>
     <string name="trip_shortcut_themed">Som ikoner med tema</string>
-    <string name="settings_places_source_note">Att söka eller trycka på en plats frågar fortfarande Google om öppettider, recensioner och foton, vilket du än väljer.</string>
 </resources>

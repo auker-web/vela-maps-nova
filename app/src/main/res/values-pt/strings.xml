@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Ocultar categorias adultas</string>
     <string name="settings_hide_adult_hint">Ativado = oculta bares, casas noturnas, casinos, lojas de bebidas e outros locais adultos / noturnos da pesquisa e do mapa.</string>
     <string name="settings_hide_external_links">Ocultar site e links externos</string>
-    <string name="settings_hide_external_links_hint">Ativado = as páginas de locais não mostram os botões Site, Street View ou Reservar / Pedir (não abre sites externos arbitrários).</string>
     <string name="settings_offline">Mapas offline</string>
     <string name="settings_offline_hint">Duas formas de usar a Vela offline: guarda a zona onde estás para trajetos curtos, ou um estado ou país inteiro abaixo para os longos.</string>
     <string name="settings_offline_map_area">Área local</string>
@@ -116,7 +115,6 @@
     <string name="settings_data_privacy_hint">A Vela fala com os endpoints públicos do Google diretamente deste aparelho: sem backend, sem conta, sem chave de API. O Google vê o teu IP, a pesquisa e a área do mapa, não quem és.</string>
     <string name="settings_privacy_button">Que dados a Google recebe</string>
     <string name="settings_google_free">Usar a Vela sem a Google</string>
-    <string name="settings_google_free_hint">Nada é enviado para a Google. A pesquisa utiliza o OpenStreetMap e as suas regiões descarregadas, os locais no mapa provêm dos dados do próprio Vela e as rotas provêm do router aberto, sem tráfego em tempo real. Perde avaliações, fotos, horário de funcionamento do Google, previsão de chegada em tempo real, Street View e as imagens de satélite ampliadas. As rotas de transporte público vêm do planeador aberto. As regiões descarregadas continuam a funcionar totalmente offline.</string>
     <string name="settings_diagnostics">Diagnóstico</string>
     <string name="settings_diagnostics_hint">Desligado por predefinição. Ligado, a Vela mantém um pequeno registo local que podes exportar e entregar a um programador. Nada é enviado, e desligar apaga-o.</string>
     <string name="settings_share_diagnostics">Partilhar diagnóstico</string>
@@ -150,7 +148,6 @@
     <string name="settings_support_button">Apoiar o Vela</string>
     <string name="settings_version">Versão</string>
     <string name="settings_version_line">Vela %1$s  (compilação %2$d)</string>
-    <string name="settings_installer_play">Instalado por %1$s. Esta instalação está preparada para o Android Auto; uma atualização dentro da aplicação desfaria isso, por isso atualize com o mesmo instalador.</string>
     <string name="settings_installer_none">Instalado manualmente (sem instalador registado). O Android Auto não vai listar esta instalação.</string>
     <string name="settings_installer_other">Instalado por %1$s. O Android Auto não vai listar esta instalação.</string>
     <string name="settings_version_copied">Versão copiada</string>
@@ -843,7 +840,6 @@
     <string name="settings_places_source_more">Saber mais</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_source_more_title">De onde vêm os dados de locais da Vela</string>
-    <string name="settings_places_source_more_body">Os dados de locais da Vela são do Overture Maps, um conjunto de dados aberto de estabelecimentos mantido pela Meta, pela Microsoft e por outros. A Vela serve-os a partir do seu próprio repositório no GitHub, por isso nada sobre onde olha chega à Meta ou à Google.\n\nChegam à medida que explora e são transferidos com uma região para uso offline. Onde a Vela ainda não tem dados para uma área, o mapa recorre à Google.\n\nA pesquisa, os detalhes dos locais, os horários, as avaliações e as fotos vêm sempre da Google, seja qual for a opção que escolher.</string>
     <string name="settings_show_civic">Parques, escolas e locais públicos</string>
     <string name="settings_show_civic_hint">O nível de ícones que não são estabelecimentos. Desligado mostra apenas estabelecimentos.</string>
     <string name="settings_show_transit_stops">Paragens de transportes</string>
@@ -864,13 +860,9 @@
     <string name="settings_google_session">Sessão da Google</string>
     <string name="settings_block_google_telemetry">Bloquear a telemetria das páginas da Google</string>
     <string name="settings_block_google_telemetry_hint">As páginas da Google reportam sobre si mesmas: pings de registo e pedidos em segundo plano da barra da conta. Nada do que a Vela mostra precisa deles. São enviados por predefinição porque, para a Google, um navegador que nunca os envia parece-se menos com uma pessoa, e isso conta para decidir se a sua sessão recebe a vista limitada. Ative isto para lhes responder no próprio telemóvel.</string>
-    <string name="settings_google_session_limited">Neste momento a Google está a dar a este telemóvel uma vista limitada: menos fotos por página, sem horas de maior movimento em alguns locais, e Mais avaliações não carrega nada. Normalmente passa sozinho ao fim de algum tempo. Uma sessão nova também começa limitada, por isso iniciar uma raramente ajuda.</string>
-    <string name="place_limited_view">A Google está a mostrar uma vista limitada neste momento, por isso podem faltar aqui as horas de maior movimento e mais avaliações.</string>
-    <string name="settings_google_session_hint">A Google reconhece este telemóvel por um cookie, por isso o que a Vela pesquisa enquanto ele dura pode ser ligado entre si, sem nenhum nome nem conta. Iniciar uma nova sessão limita isso. Uma sessão nova recebe da Google uma vista mais curta durante algum tempo (menos avaliações, sem horas de maior movimento em alguns locais).</string>
     <string name="settings_google_session_week">Iniciar uma nova todas as semanas (recomendado)</string>
     <string name="settings_google_session_day">Iniciar uma nova todos os dias</string>
     <string name="settings_google_session_launch">Iniciar uma nova sempre que a Vela abre (mais privado)</string>
-    <string name="settings_google_session_launch_hint">O que isto custa: a Google trata cada sessão como um visitante novo, por isso recebe sobretudo a vista mais curta (cerca de cinco avaliações, muitas vezes sem horas de maior movimento). Os locais carregam um pouco mais devagar e gastam mais dados, porque as primeiras respostas de uma sessão nova chegam cortadas e são pedidas outra vez. O Android reinicia as aplicações em segundo plano, por isso isto pode significar várias sessões novas por dia, e muitos visitantes novos a partir da mesma ligação podem atrair mais verificações anti-bot da Google. A Google continua a ver o seu endereço IP, que de qualquer forma liga as sessões da mesma ligação durante pouco tempo.</string>
     <string name="settings_google_session_now">Iniciar uma nova sessão agora</string>
     <string name="settings_google_session_done">Nova sessão da Google iniciada</string>
     <string name="settings_clear_history">Limpar histórico</string>
@@ -1024,7 +1016,6 @@
     <string name="settings_speeding_alert_hint">Diz “Está acima do limite de velocidade” quando passa alguns segundos acima do limite indicado, e outra vez depois de abrandar e voltar a ultrapassá-lo. Só onde o limite indicado é conhecido, o mesmo que o emblema de velocidade mostra. Desligado até o ligar.</string>
     <string name="nav_speeding_alert">Está acima do limite de velocidade</string>
     <string name="settings_places_lookup">Procurar no Google os locais tocados</string>
-    <string name="settings_places_lookup_hint">Ao tocar num local, o Vela obtém do Google os horários, as avaliações e as fotos, e memoriza a correspondência para que o toque seguinte seja imediato. Desligado = um local tocado mostra apenas o que os dados do Vela têm (nome, tipo, morada, telefone, site) e nada sobre o toque chega ao Google. A pesquisa e as direções continuam a usar o Google.</string>
     <string name="routing_offer_title">Rotas offline para %1$s?</string>
     <string name="routing_offer_download">Transferir</string>
     <string name="routing_offer_body">Obtém as estradas, os locais e o mapa desta região, cerca de %1$s. Os recálculos ficam mais rápidos e as indicações funcionam sem rede. As transferências estão em Definições, Mapas offline.</string>
@@ -1262,7 +1253,6 @@
         <item quantity="other">%1$d câmaras nesta rota</item>
     </plurals>
     <string name="settings_offline_cached_places">Guardar os locais vistos para offline</string>
-    <string name="settings_offline_cached_places_hint">Cada local que abre com ligação fica guardado neste telemóvel com o que foi carregado (os detalhes, as avaliações e as fotos que viu), para continuar a abrir sem rede. São mantidos os 400 mais recentes, durante um mês. Limpar histórico e Eliminar todos os dados offline removem-nos.</string>
     <string name="settings_offline_cached_places_clear">Limpar locais em cache</string>
     <string name="settings_offline_cached_places_used">%1$s guardados neste telemóvel</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s guardados neste telemóvel</string>
@@ -1336,7 +1326,6 @@
     <string name="trip_shortcut_add">Adicionar ao ecrã inicial</string>
     <string name="trip_shortcut_unsupported">Este ecrã inicial não permite fixar atalhos</string>
     <string name="trip_shortcut_themed">Como os ícones temáticos</string>
-    <string name="settings_places_source_note">Pesquisar ou tocar num local continua a consultar a Google para horários, avaliações e fotos, seja qual for a opção escolhida.</string>
     <string name="settings_directions_language">Linguagem direções</string>
     <string name="settings_directions_same_as_app">O mesmo que a linguagem</string>
     <string name="settings_directions_language_hint">As direções são apresentadas e reproduzidas em áudio. Escolha uma voz correspondente na biblioteca de vozes.</string>
@@ -1373,10 +1362,10 @@
     <string name="welcome_google_title">Usar Google?</string>
     <string name="welcome_google_intro">Pode alterar isto mais tarde nas Preferências, ou desligar apenas partes.</string>
     <string name="welcome_google_on_title">Usar Google</string>
-    <string name="welcome_google_on_gives">Avaliações, fotos, trafego em direto e Street View.</string>
+    <string name="welcome_google_on_gives">Tráfego em direto, classificações por estrelas e horários.</string>
     <string name="welcome_google_on_sends">Pesquisas e rotas enviadas para a Google, sem conta.</string>
     <string name="welcome_google_off_title">Sem Google</string>
-    <string name="welcome_google_off_gives">Apenas dados abertos. Sem avaliações, fotos ou trafego em direto.</string>
+    <string name="welcome_google_off_gives">Apenas dados abertos. Sem tráfego em direto nem classificações.</string>
     <string name="welcome_google_off_sends">Nada é enviado para a Google.</string>
     <string name="settings_voice_mode_on">Ativo</string>
     <string name="settings_voice_mode_alerts">Apenas Alertas</string>

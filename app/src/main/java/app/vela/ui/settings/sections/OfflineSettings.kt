@@ -158,8 +158,9 @@ internal fun OfflineSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onClose
             clear = app.vela.core.data.PlaceCache::clear,
             onCleared = { placeCacheTick++ },
         )
-        // Viewed panoramas kept for offline Street View (one equirect per pano).
-        CacheRow(
+        // Viewed panoramas kept for offline Street View (one equirect per pano). Nova build: no
+        // Street View, so nothing is ever stored there and the row is hidden.
+        if (app.vela.core.nova.NovaLockdown.STREET_VIEW) CacheRow(
             tick = placeCacheTick,
             dir = remember { java.io.File(context.filesDir, "svcache") },
             size = app.vela.core.data.StreetViewCache::dirSizeBytes,

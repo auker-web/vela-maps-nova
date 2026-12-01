@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Ocultar categorías para adultos</string>
     <string name="settings_hide_adult_hint">Activado = oculta bares, discotecas, casinos, licorerías y otros lugares para adultos / de ocio nocturno de la búsqueda y el mapa.</string>
     <string name="settings_hide_external_links">Ocultar sitio web y enlaces externos</string>
-    <string name="settings_hide_external_links_hint">Activado = las páginas de lugar no muestran los botones Sitio web, Street View ni Reservar / Pedir (no se abren sitios externos arbitrarios).</string>
     <string name="settings_offline">Mapas sin conexión</string>
     <string name="settings_offline_hint">Dos formas de usar Vela sin conexión: guarda la zona en la que estás para trayectos cortos, o un estado o país entero más abajo para los largos.</string>
     <string name="settings_offline_map_area">Zona local</string>
@@ -757,9 +756,7 @@
     <string name="settings_places_source_more">Más información</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Buscar en Google los lugares que tocas</string>
-    <string name="settings_places_lookup_hint">Al tocar un lugar se obtienen su horario, sus reseñas y sus fotos de Google, y Vela recuerda la coincidencia para que el siguiente toque sea instantáneo. Desactivado = un lugar que toques muestra solo lo que tienen los datos de Vela (nombre, tipo, dirección, teléfono, sitio web) y nada de ese toque llega a Google. La búsqueda y las indicaciones siguen usando Google.</string>
     <string name="settings_places_source_more_title">De dónde vienen los datos de lugares de Vela</string>
-    <string name="settings_places_source_more_body">Los datos de lugares de Vela son de Overture Maps, un conjunto de datos abierto de negocios mantenido por Meta, Microsoft y otros. Vela los sirve desde su propio repositorio de GitHub, así que nada sobre dónde miras llega a Meta ni a Google.\n\nSe cargan a medida que exploras y se descargan junto con una región para usarlos sin conexión. Donde Vela aún no tiene datos de una zona, el mapa recurre a Google.\n\nLa búsqueda, los detalles de los lugares, el horario, las reseñas y las fotos siempre vienen de Google, elijas la opción que elijas.</string>
     <string name="settings_show_civic">Parques, escuelas y lugares públicos</string>
     <string name="settings_show_civic_hint">La capa de iconos de lugares que no son negocios. Desactivado = solo negocios.</string>
     <string name="settings_show_transit_stops">Paradas de transporte</string>
@@ -957,17 +954,12 @@
     <string name="settings_google_session">Sesión de Google</string>
     <string name="settings_block_google_telemetry">Bloquear la telemetría de las páginas de Google</string>
     <string name="settings_block_google_telemetry_hint">Las páginas de Google informan sobre sí mismas: pings de registro y llamadas en segundo plano de la barra de la cuenta. Nada de lo que muestra Vela las necesita. Se envían por defecto porque un navegador que nunca las manda se parece menos a una persona para Google, y eso influye en si tu sesión recibe la vista limitada. Actívalo para responderlas en el propio teléfono.</string>
-    <string name="settings_google_session_limited">Ahora mismo Google le da a este teléfono una vista limitada: menos fotos por página, sin horas populares en algunos lugares, y «Más reseñas» no carga nada. Suele pasarse sola al cabo de un rato. Una sesión nueva también empieza limitada, así que iniciar una rara vez ayuda.</string>
-    <string name="place_limited_view">Ahora mismo Google muestra una vista limitada, así que aquí pueden faltar las horas populares y más reseñas.</string>
-    <string name="settings_google_session_hint">Google reconoce este teléfono por una cookie, así que lo que Vela consulta mientras dura puede vincularse, sin nombre ni cuenta. Iniciar una nueva lo limita. Una sesión nueva recibe de Google una vista reducida durante un tiempo (menos reseñas, sin horas populares en algunos lugares).</string>
     <string name="settings_google_session_week">Iniciar una nueva cada semana (recomendado)</string>
     <string name="settings_google_session_day">Iniciar una nueva cada día</string>
     <string name="settings_google_session_launch">Iniciar una nueva cada vez que se abre Vela (más privado)</string>
-    <string name="settings_google_session_launch_hint">Lo que cuesta: Google trata cada sesión como un visitante nuevo, así que casi siempre recibes su vista reducida (unas cinco reseñas, a menudo sin horas populares). Los lugares cargan algo más lento y gastan más datos, porque las primeras respuestas de una sesión nueva llegan recortadas y se vuelven a pedir. Android reinicia las apps en segundo plano, así que esto puede suponer varias sesiones nuevas al día, y muchos visitantes nuevos desde una misma conexión pueden provocar más comprobaciones antibots de Google. Google sigue viendo tu dirección IP, que de todos modos vincula las sesiones de una misma conexión durante un tiempo corto.</string>
     <string name="settings_google_session_now">Iniciar una sesión nueva ahora</string>
     <string name="settings_google_session_done">Nueva sesión de Google iniciada</string>
     <string name="settings_google_free">Usar Vela sin Google</string>
-    <string name="settings_google_free_hint">No se envía nada a Google. La búsqueda usa OpenStreetMap y tus regiones descargadas, los lugares del mapa vienen de los datos propios de Vela y las rutas vienen del servicio de rutas abierto, sin tráfico en directo. Pierdes las reseñas, las fotos, los horarios, las horas de llegada en directo, Street View, las indicaciones en transporte público y los primeros planos por satélite; las regiones descargadas siguen funcionando por completo sin conexión.</string>
     <string name="settings_diag_redact_trips_hint">Oculta búsquedas, destinos, enlaces y nombres de lugares en la exportación de diagnóstico y redondea sus coordenadas a unos 10 km. Los tiempos, recuentos y errores se mantienen. Los trayectos compartidos empiezan con la distancia de recorte más grande.</string>
     <string name="settings_trip_more">Más opciones del trayecto</string>
     <string name="settings_trip_batch_title">Compartir los trayectos seleccionados</string>
@@ -976,7 +968,6 @@
     <string name="settings_trip_batch_left_out">Excluidos por ser más cortos que la distancia de recorte: %1$d. Con una distancia menor podrían incluirse.</string>
     <string name="settings_trip_batch_none">Todos los trayectos seleccionados son más cortos que la distancia de recorte, así que no queda nada que compartir. Prueba con una distancia menor.</string>
     <string name="settings_trip_batch_confirm">Compartir zip</string>
-    <string name="settings_installer_play">Instalada por %1$s. Esta instalación está preparada para Android Auto; una actualización desde la app lo desharía, así que actualiza con el mismo instalador.</string>
     <string name="settings_installer_none">Instalada manualmente (no consta ningún instalador). Android Auto no mostrará esta instalación.</string>
     <string name="settings_installer_other">Instalada por %1$s. Android Auto no mostrará esta instalación.</string>
     <string name="place_source_overture">Overture</string>
@@ -1251,7 +1242,6 @@
         <item quantity="other">%1$d cámaras en esta ruta</item>
     </plurals>
     <string name="settings_offline_cached_places">Conservar los lugares vistos para usarlos sin conexión</string>
-    <string name="settings_offline_cached_places_hint">Cada lugar que abres con conexión se guarda en este teléfono con lo que se cargó (los detalles y las reseñas y fotos que viste), así que se sigue abriendo sin señal. Se conservan los 400 más recientes, durante un mes. Borrar historial y Eliminar todos los datos sin conexión los quitan.</string>
     <string name="settings_offline_cached_places_clear">Borrar los lugares en caché</string>
     <string name="settings_offline_cached_places_used">%1$s guardados en este teléfono</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s guardados en este teléfono</string>
@@ -1325,5 +1315,4 @@
     <string name="trip_shortcut_add">Añadir a la pantalla de inicio</string>
     <string name="trip_shortcut_unsupported">Esta pantalla de inicio no permite fijar accesos directos</string>
     <string name="trip_shortcut_themed">Como los iconos con tema</string>
-    <string name="settings_places_source_note">Al buscar o tocar un lugar se sigue consultando a Google el horario, las reseñas y las fotos, elijas lo que elijas.</string>
 </resources>

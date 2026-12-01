@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">הסתר קטגוריות למבוגרים</string>
     <string name="settings_hide_adult_hint">דלוק = הסתר ברים, מועדונים, קזינו, חנויות אלכוהול ומקומות בילוי/מבוגרים אחרים מהחיפוש ומהמפה.</string>
     <string name="settings_hide_external_links">הסתר אתר וקישורים חיצוניים</string>
-    <string name="settings_hide_external_links_hint">דלוק = עמודי מקומות לא מציגים את הכפתורים אתר, תצוגת רחוב, או הזמנה/שריון-מקום/הזמנת-אוכל (בלי לפתוח אתרים חיצוניים שרירותיים).</string>
     <string name="settings_offline">מפות לא מקוונות</string>
     <string name="settings_offline_hint">שמירת הסביבה היא לרוב כל מה שצריכים: המפה המלאה, הכתובות והמקומות הקרובים, וגם המסלולים. מחוזות ומדינות שלמים נועדו למסעות ארוכים יותר מבלי קליטה, והם תופסים הרבה מקום.</string>
     <string name="settings_offline_map_area">אזור מקומי</string>
@@ -114,7 +113,6 @@
     <string name="settings_data_privacy_hint">היישום Vela יוצר קשר עם נקודות הקצה הציבוריות של Google ישירות מהמכשיר הזה: בלי שרת, בלי חשבון, בלי מפתח API. ל־Google יש גישה לכתובת ה־IP, לשאילתה ולאזור המפה המוצג, אך לא לזהותך.</string>
     <string name="settings_privacy_button">אילו נתונים Google מקבל</string>
     <string name="settings_google_free">שימוש ב־Vela בלי Google</string>
-    <string name="settings_google_free_hint">שום דבר לא נשלח אל Google. החיפוש משתמש ב־OpenStreetMap ובאזורים שהורדת, המקומות במפה מגיעים מהנתונים של Vela עצמו, והמסלולים מגיעים מהנתב הפתוח ללא תנועה בזמן אמת. נדרש ממך לוותר על הביקורות, התמונות, שעות הפתיחה, זמני ההגעה בזמן אמת, Street View, ותקריבי הלוויין. הוראות ההגעה בתחבורה ציבורית מגיעים מהספק הפתוח. אזורים שהורדו עדיין עובדים במלואם ללא חיבור.</string>
     <string name="settings_diagnostics">אבחון</string>
     <string name="settings_diagnostics_hint">כבוי כברירת מחדל. כשדלוק, Vela שומר יומן מקומי קצר שאפשר לייצא ולמסור למפתח. שום דבר לא מועלה, וכיבוי מוחק את היומן.</string>
     <string name="settings_share_diagnostics">שתף אבחון</string>
@@ -148,7 +146,6 @@
     <string name="settings_support_button">תמוך ב-Vela</string>
     <string name="settings_version">גרסה</string>
     <string name="settings_version_line">Vela %1$s  (בנייה %2$d)</string>
-    <string name="settings_installer_play">הותקן על ידי %1$s. ההתקנה הזו מוגדרת ל-Android Auto; עדכון מתוך האפליקציה יבטל את זה, לכן עדכן דרך אותו מתקין.</string>
     <string name="settings_installer_none">הותקן ידנית (לא נרשם מתקין). Android Auto לא יציג את ההתקנה הזו.</string>
     <string name="settings_installer_other">הותקן על ידי %1$s. Android Auto לא יציג את ההתקנה הזו.</string>
     <string name="settings_collapse">כווץ</string>
@@ -819,9 +816,7 @@
     <string name="settings_places_source_more">מידע נוסף</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">בדוק ב-Google מקומות שהקשת עליהם</string>
-    <string name="settings_places_lookup_hint">הקשה על מקום מביאה את השעות, הביקורות והתמונות שלו מ-Google, ו-Vela זוכר את ההתאמה כך שההקשה הבאה מיידית. כבוי = מקום שהקשת עליו מציג רק את מה שיש בנתונים של Vela (שם, סוג, כתובת, טלפון, אתר) ושום דבר על ההקשה לא מגיע ל-Google. חיפוש ומסלולים עדיין משתמשים ב-Google.</string>
     <string name="settings_places_source_more_title">מאיפה מגיעים נתוני המקומות של Vela</string>
-    <string name="settings_places_source_more_body">נתוני המקומות של Vela לקוחים ממיזם Overture Maps, מאגר עסקים פתוח המתוחזק על ידי Meta,‏ Microsoft ועוד חברות אחרות, לרבות AllThePlaces, שאוסף רשתות מנתוני כתובות הסניפים שלהן, כאשר נעשה שימוש ב־OpenStreetMap לתיקון הכתובת המדויקת של כל סניף. היישום Vela משלב את שלושת המקורות לכדי מקומות במפה ומספק אותם מתוך מאגר ה־GitHub שלו, כך ששום מידע על המקומות שהסתכלת עליהם לא מגיע אל Meta או Google.\n\nהנתונים נטענים תוך כדי עיון וניתן להוריד אזורים כדי להציג אותם ללא חיבור לרשת. היכן שליישום Vela עדיין אין נתונים על האזור, תתבצע נסיגה להצגת נתוני המפה מתוך Google.\n\nנתוני החיפוש, פרטי המקומות, שעות הפתיחה, הביקורות והתמונות תמיד מגיעים מתוך Google, לא משנה באיזו אפשרות בוחרים.</string>
     <string name="settings_show_civic">פארקים, בתי ספר ומקומות ציבוריים</string>
     <string name="settings_show_civic_hint">שכבת האייקונים שאינה עסקית. כבוי מציג עסקים בלבד.</string>
     <string name="settings_show_transit_stops">תחנות תחבורה ציבורית</string>
@@ -842,13 +837,9 @@
     <string name="settings_google_session">הפעלת Google</string>
     <string name="settings_block_google_telemetry">חסימת איסוף הנתונים מעמודי Google</string>
     <string name="settings_block_google_telemetry_hint">הדפים של Google מדווחים על עצמם: פינגים של רישום וקריאות רקע של סרגל החשבון. שום דבר ש-Vela מציג לא צריך אותם. כברירת מחדל הם נשלחים, כי דפדפן שאף פעם לא שולח אותם נראה פחות כמו אדם בעיני Google, וזה חלק ממה שקובע אם ההפעלה שלך תקבל את התצוגה המוגבלת. הפעל את זה כדי שהטלפון יענה להם במקום.</string>
-    <string name="settings_google_session_limited">כרגע Google נותנת לטלפון הזה תצוגה מוגבלת: פחות תמונות בכל עמוד, אין שעות עומס בחלק מהמקומות, ו\"ביקורות נוספות\" לא טוען כלום. בדרך כלל זה חולף מעצמו אחרי זמן מה. גם הפעלה חדשה לגמרי מתחילה מוגבלת, כך שהתחלת הפעלה חדשה כמעט אף פעם לא עוזרת.</string>
-    <string name="place_limited_view">Google מציגה כרגע תצוגה מוגבלת, ולכן ייתכן ששעות עומס וביקורות נוספות יחסרו כאן.</string>
-    <string name="settings_google_session_hint">Google מזהה את הטלפון הזה לפי עוגייה, כך שמה ש-Vela מחפש כל עוד היא בתוקף יכול להיות מקושר יחד, בלי שם או חשבון. התחלת הפעלה חדשה מגבילה את זה. הפעלה חדשה מקבלת מ-Google תצוגה מקוצרת למשך זמן מה (פחות ביקורות, שעות עומס חסרות בחלק מהמקומות).</string>
     <string name="settings_google_session_week">התחל הפעלה חדשה כל שבוע (מומלץ)</string>
     <string name="settings_google_session_day">התחל הפעלה חדשה כל יום</string>
     <string name="settings_google_session_launch">התחל הפעלה חדשה בכל פתיחה של Vela (הכי פרטי)</string>
-    <string name="settings_google_session_launch_hint">המחיר: Google מתייחסת לכל הפעלה כאל מבקר חדש, כך שבדרך כלל תקבל את התצוגה המקוצרת שלה (כחמש ביקורות, שעות עומס חסרות לעתים קרובות). מקומות נטענים מעט לאט יותר וצורכים יותר נתונים, כי התשובות הראשונות של הפעלה חדשה מגיעות מקוצצות ומתבקשות שוב. Android מפעיל מחדש אפליקציות ברקע, כך שזה יכול להיות כמה הפעלות חדשות ביום, והרבה מבקרים חדשים מחיבור אחד עלולים לגרור יותר בדיקות בוטים של Google. Google עדיין רואה את כתובת ה-IP שלך, שממילא מקשרת הפעלות מחיבור אחד לאורך זמן קצר.</string>
     <string name="settings_google_session_now">התחל הפעלה חדשה עכשיו</string>
     <string name="settings_google_session_done">התחילה הפעלת Google חדשה</string>
     <string name="settings_clear_history">ניקוי ההיסטוריה</string>
@@ -1240,7 +1231,6 @@
         <item quantity="other">יש %1$d מצלמות במסלול זה</item>
     </plurals>
     <string name="settings_offline_cached_places">שמור מקומות שצפית בהם לשימוש לא מקוון</string>
-    <string name="settings_offline_cached_places_hint">כל מקום שפותחים כשיש חיבור נשמר בטלפון הזה עם מה שנטען עבורו (פרטים, הביקורות והתמונות שראית), כך שהוא נפתח גם ללא קליטה. נשמרים 400 החדשים ביותר, למשך חודש. „ניקוי ההיסטוריה” ו„מחיקת כל הנתונים הלא מקוונים” מסירים אותם.</string>
     <string name="settings_offline_cached_places_clear">ניקוי מקומות שמורים במטמון</string>
     <string name="settings_offline_cached_places_used">%1$s שמורים בטלפון הזה</string>
     <string name="settings_offline_cached_sv_used">תצוגת רחוב: %1$s שמורים בטלפון הזה</string>
@@ -1314,7 +1304,6 @@
     <string name="trip_shortcut_add">הוסף למסך הבית</string>
     <string name="trip_shortcut_unsupported">מסך הבית הזה לא תומך בהצמדת קיצורי דרך</string>
     <string name="trip_shortcut_themed">כמו סמלים מעוצבים</string>
-    <string name="settings_places_source_note">חיפוש או הקשה על מקום עדיין יוצרים קשר עם Google לקבלת מידע על שעות, ביקורות ותמונות לפי דרישה.</string>
     <string name="settings_start_view_here">מיקומך הנוכחי</string>
     <string name="settings_start_view_last">מיקומך האחרון</string>
     <string name="settings_start_view_place">מקום לבחירתך</string>
@@ -1383,7 +1372,7 @@
     </plurals>
     <string name="settings_zoom_key_none">לא הוגדר</string>
     <string name="settings_zoom_key_clear">ניקוי</string>
-    <string name="welcome_google_on_gives">ביקורות, תמונות, תנועה בזמן אמת ו־Street View.</string>
+    <string name="welcome_google_on_gives">תנועה בזמן אמת, דירוג כוכבים ושעות פתיחה.</string>
     <string name="car_setting_traffic">תחבורה</string>
     <string name="settings_google_uses_traffic">תחבורה ומסלולים</string>
 </resources>

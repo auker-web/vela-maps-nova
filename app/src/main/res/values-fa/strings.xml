@@ -137,7 +137,6 @@
     <string name="place_hours_not_listed">ساعات کاری ثبت نشده</string>
     <string name="place_in_typical_traffic">در ترافیک معمول</string>
     <string name="place_leave_now">اکنون حرکت کنید</string>
-    <string name="place_limited_view">گوگل در حال حاضر نمای محدودی ارائه می‌دهد؛ بنابراین ممکن است زمان‌های شلوغی و برخی نظرات نمایش داده نشوند.</string>
     <string name="place_link_copied">پیوند کپی شد</string>
     <string name="place_live_traffic">ترافیک زنده</string>
     <string name="place_mode_bike">دوچرخه</string>
@@ -297,7 +296,6 @@
     <string name="settings_hide_adult">پنهان کردن دسته‌های بزرگسالان</string>
     <string name="settings_hide_adult_hint">بارها، کلوب‌ها، کازینوها، فروشگاه‌های مشروبات و مکان‌های شبانه را از جست‌وجو و نقشه پنهان می‌کند.</string>
     <string name="settings_hide_external_links">پنهان کردن وب‌سایت و پیوندهای خارجی</string>
-    <string name="settings_hide_external_links_hint">دکمه‌های وب‌سایت، نمای خیابان و رزرو یا سفارش را از صفحه مکان‌ها حذف می‌کند.</string>
     <string name="settings_keep_screen_on">روشن ماندن صفحه هنگام مسیریابی</string>
     <string name="settings_keep_screen_on_hint">هنگام راهنمای گام‌به‌گام، صفحه را روشن نگه می‌دارد.</string>
     <string name="settings_language">زبان</string>
@@ -587,7 +585,6 @@
     <string name="settings_offline_places_with_downloads">دریافت داده‌های مکان‌ها همراه نقشه</string>
     <string name="settings_offline_places_with_downloads_hint">با دریافت هر منطقه، داده‌های مکان‌های Vela نیز ذخیره می‌شوند تا کسب‌وکارهای روی نقشه بدون اینترنت نمایش داده شوند. دریافت نقشهٔ یک استان بزرگ حدود نیم گیگابایت فضا نیاز دارد. در حالت خاموش، داده‌های مکان‌ها فقط هنگام اتصال به اینترنت بارگیری می‌شوند.</string>
     <string name="settings_offline_cached_places">ذخیرهٔ مکان‌های مشاهده‌شده برای استفادهٔ آفلاین</string>
-    <string name="settings_offline_cached_places_hint">هر مکانی را که هنگام اتصال به اینترنت باز می‌کنید، همراه اطلاعات بارگیری‌شدهٔ آن (جزئیات، نظرها و عکس‌ها) روی این تلفن نگه می‌دارد تا بعداً بدون اینترنت نیز باز شود. ۴۰۰ مکانِ اخیر به مدت یک ماه نگه‌داری می‌شوند. پاک‌کردن تاریخچه یا حذف همهٔ داده‌های آفلاین، این موارد را نیز حذف می‌کند.</string>
     <string name="settings_offline_cached_places_clear">پاک‌کردن مکان‌های ذخیره‌شده</string>
     <string name="settings_offline_cached_places_used">‏%1$s در این تلفن ذخیره شده است</string>
     <string name="settings_offline_cached_sv_used">نمای خیابان: ‏%1$s در این تلفن ذخیره شده است</string>
@@ -701,13 +698,10 @@
     <string name="settings_places_source_open_hint">نمادها از داده‌های خود Vela می‌آیند. جابه‌جایی نقشه هیچ درخواستی به Google نمی‌فرستد و این قابلیت به‌صورت آفلاین نیز کار می‌کند.</string>
     <string name="settings_places_source_google_hint">نمادها از Google دریافت می‌شوند. با هر بار جابه‌جایی نقشه، موقعیت آن برای Google فرستاده می‌شود و نمایش آفلاین انجام نمی‌شود.</string>
     <string name="settings_places_source_both_hint">نمادهای Vela به‌علاوهٔ مکان‌های بیشتری که Google پس از توقف جابه‌جایی نقشه ارائه می‌کند.</string>
-    <string name="settings_places_source_note">صرف‌نظر از انتخاب شما، جست‌وجو یا لمس یک مکان همچنان برای دریافت ساعت کاری، نظرها و عکس‌ها از Google درخواست می‌فرستد.</string>
     <string name="settings_places_source_more">اطلاعات بیشتر</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">جست‌وجوی مکان لمس‌شده در Google</string>
-    <string name="settings_places_lookup_hint">با لمس یک مکان، ساعت کاری، نظرها و عکس‌های آن از Google دریافت می‌شود و Vela نتیجه را به خاطر می‌سپارد تا لمس بعدی فوری باشد. در حالت خاموش، فقط اطلاعات موجود در داده‌های Vela (نام، نوع، نشانی، تلفن و وب‌سایت) نمایش داده می‌شود و اطلاعات مربوط به لمس مکان به Google ارسال نمی‌شود. جست‌وجو و مسیریابی همچنان از Google استفاده می‌کنند.</string>
     <string name="settings_places_source_more_title">منبع داده‌های مکان Vela</string>
-    <string name="settings_places_source_more_body">داده‌های مکان Vela از سه منبع تأمین می‌شوند: Overture Maps، مجموعه‌دادهٔ باز کسب‌وکارها که Meta، Microsoft و دیگران نگهداری می‌کنند؛ AllThePlaces، که مکان فروشگاه‌های زنجیره‌ای را از سامانه‌های مکان‌یاب خود فروشگاه‌ها گردآوری می‌کند؛ و OpenStreetMap، که برای اصلاح موقعیت واقعی هر فروشگاه به کار می‌رود. Vela این منابع را در کاشی‌های نقشه ترکیب می‌کند و از مخزن GitHub خود ارائه می‌دهد؛ بنابراین اطلاعات محدوده‌ای که جست‌وجو می‌کنید به Meta یا Google ارسال نمی‌شود.\n\nداده‌ها هنگام مرور نقشه به‌تدریج بارگیری و همراه با منطقه برای استفادهٔ آفلاین ذخیره می‌شوند. اگر Vela هنوز برای محدوده‌ای داده نداشته باشد، نقشه از Google استفاده می‌کند.\n\nصرف‌نظر از گزینهٔ انتخابی، جست‌وجو، جزئیات مکان، ساعت کاری، نظرها و عکس‌ها همچنان از Google دریافت می‌شوند.</string>
     <string name="settings_show_civic">پارک‌ها، مدرسه‌ها و مکان‌های عمومی</string>
     <string name="settings_show_civic_hint">دستهٔ مکان‌های غیرتجاری. با خاموش‌کردن آن فقط کسب‌وکارها نمایش داده می‌شوند.</string>
     <string name="settings_show_transit_stops">ایستگاه‌های حمل‌ونقل عمومی</string>
@@ -751,12 +745,9 @@
     <string name="google_usage_kind_page">صفحات Google (%1$s)</string>
     <string name="google_usage_kind_other">سایر</string>
     <string name="settings_block_google_telemetry_hint">صفحات Google گزارش‌های داخلی خود را ارسال می‌کنند: درخواست‌های ثبت رویداد و تماس‌های پس‌زمینهٔ نوار حساب. هیچ‌کدام برای قابلیت‌هایی که Vela نمایش می‌دهد لازم نیستند. این درخواست‌ها به‌طور پیش‌فرض ارسال می‌شوند، چون مرورگری که آن‌ها را نفرستد برای Google کمتر شبیه یک کاربر واقعی به نظر می‌رسد و این موضوع در تعیین دسترسی نشست به نمای محدود نقش دارد. با فعال‌کردن این گزینه، پاسخ این درخواست‌ها روی خود تلفن داده می‌شود.</string>
-    <string name="settings_google_session_limited">در حال حاضر Google نمای محدودی به این تلفن می‌دهد: عکس‌های کمتر در هر صفحه، نبود زمان‌های شلوغی برای بعضی مکان‌ها و خالی‌بودن بخش بارگیری نظرهای بیشتر. این محدودیت معمولاً پس از مدتی خودبه‌خود برداشته می‌شود. نشست تازه نیز ابتدا محدود است؛ بنابراین شروع نشست جدید به‌ندرت کمک می‌کند.</string>
-    <string name="settings_google_session_hint">Google این تلفن را با یک کوکی به خاطر می‌سپارد؛ بنابراین جست‌وجوهای Vela تا زمانی که کوکی معتبر است، بدون نام یا حساب کاربری به یکدیگر پیوند می‌خورند. شروع نشست تازه این پیوند را محدود می‌کند. نشست جدید برای مدتی نمای کوتاه‌تری از Google می‌گیرد؛ از جمله نظرهای کمتر و نبود زمان‌های شلوغی برای برخی مکان‌ها.</string>
     <string name="settings_google_session_week">هر هفته یک نشست تازه آغاز شود (پیشنهادی)</string>
     <string name="settings_google_session_day">هر روز یک نشست تازه آغاز شود</string>
     <string name="settings_google_session_launch">با هر بار بازشدن Vela نشست تازه آغاز شود (خصوصی‌ترین حالت)</string>
-    <string name="settings_google_session_launch_hint">هزینهٔ این انتخاب: Google هر نشست را بازدیدکننده‌ای تازه در نظر می‌گیرد؛ بنابراین بیشتر اوقات نمای کوتاه‌تری دریافت می‌کنید (حدود پنج نظر و اغلب بدون زمان‌های شلوغی). بارگیری مکان‌ها کمی کندتر و مصرف داده بیشتر می‌شود، چون پاسخ‌های نخست نشست جدید ناقص‌اند و دوباره درخواست می‌شوند. Android ممکن است برنامه‌ها را در پس‌زمینه راه‌اندازی مجدد کند؛ بنابراین ممکن است روزانه چند نشست تازه ایجاد شود و بازدیدکنندگان زیاد از یک اتصال، بررسی‌های ضدربات Google را بیشتر فعال کنند. Google همچنان نشانی IP شما را می‌بیند و می‌تواند نشست‌های یک اتصال را در بازه‌ای کوتاه به هم مرتبط کند.</string>
     <string name="settings_google_session_now">شروع نشست تازه اکنون</string>
     <string name="settings_google_session_done">نشست تازهٔ Google آغاز شد</string>
     <string name="settings_clear_history">پاک‌کردن تاریخچه</string>
@@ -767,7 +758,6 @@
     <string name="settings_clear_history_done">تاریخچه پاک شد</string>
     <string name="settings_privacy_button">Google چه داده‌هایی دریافت می‌کند؟</string>
     <string name="settings_google_free">استفاده از Vela بدون Google</string>
-    <string name="settings_google_free_hint">هیچ داده‌ای به Google ارسال نمی‌شود. جست‌وجو از OpenStreetMap و مناطق دریافت‌شدهٔ شما استفاده می‌کند، مکان‌های روی نقشه از داده‌های خود Vela می‌آیند و مسیرها از مسیریاب آزاد و بدون ترافیک زنده دریافت می‌شوند. در این حالت نظرها، عکس‌ها، ساعت کاری Google، زمان زندهٔ رسیدن، نمای خیابان و بزرگ‌نمایی تصاویر ماهواره‌ای را نخواهید داشت. راهنمای حمل‌ونقل عمومی از برنامه‌ریز آزاد دریافت می‌شود. مناطق دریافت‌شده همچنان کاملاً آفلاین کار می‌کنند.</string>
     <string name="settings_diagnostics">گزارش‌های عیب‌یابی</string>
     <string name="settings_diagnostics_hint">به‌طور پیش‌فرض خاموش است. با فعال‌کردن آن، Vela گزارش کوتاهی را به‌صورت محلی نگه می‌دارد که می‌توانید صادر و برای توسعه‌دهنده ارسال کنید. هیچ داده‌ای بارگذاری نمی‌شود و با خاموش‌کردن گزینه، گزارش پاک می‌شود.</string>
     <string name="settings_share_diagnostics">اشتراک‌گذاری گزارش عیب‌یابی</string>
@@ -840,7 +830,6 @@
     <string name="donate_no_browser">هیچ مرورگری برای باز کردن صفحه حمایت مالی نصب نیست</string>
     <string name="settings_version">نسخه</string>
     <string name="settings_version_line">Vela %1$s (بیلد %2$d)</string>
-    <string name="settings_installer_play">نصب‌شده توسط %1$s. این نصب برای Android Auto پیکربندی شده است؛ به‌روزرسانی درون‌برنامه‌ای آن را لغو می‌کند، بنابراین از طریق همان نصب‌کننده به‌روزرسانی کنید.</string>
     <string name="settings_installer_started_by">نصب توسط %1$s آغاز شده است که نسخه‌های جدیدتر Android Auto آن را بررسی می‌کنند.</string>
     <string name="settings_installer_none">نصب جانبی (نصب‌کننده‌ای ثبت نشده است). Android Auto این نصب را فهرست نخواهد کرد.</string>
     <string name="settings_installer_other">نصب‌شده توسط %1$s. Android Auto این نصب را فهرست نخواهد کرد.</string>
@@ -1003,10 +992,10 @@
     <string name="welcome_google_title">از گوگل استفاده شود؟</string>
     <string name="welcome_google_intro">می‌توانید این مورد را بعداً در تنظیمات تغییر دهید یا فقط بخش‌هایی از آن را خاموش کنید.</string>
     <string name="welcome_google_on_title">استفاده از گوگل</string>
-    <string name="welcome_google_on_gives">نظرات، عکس‌ها، ترافیک زنده و Street View.</string>
+    <string name="welcome_google_on_gives">ترافیک زنده، امتیاز ستاره‌ای و ساعت کاری.</string>
     <string name="welcome_google_on_sends">جستجوها و مسیرها بدون حساب کاربری به گوگل ارسال می‌شوند.</string>
     <string name="welcome_google_off_title">بدون گوگل</string>
-    <string name="welcome_google_off_gives">فقط داده‌های باز. بدون نظرات، عکس‌ها یا ترافیک زنده.</string>
+    <string name="welcome_google_off_gives">فقط داده‌های باز. بدون ترافیک زنده یا امتیاز.</string>
     <string name="welcome_google_off_sends">هیچ اطلاعاتی به گوگل ارسال نمی‌شود.</string>
     <string name="whatsnew_title">تازه‌های نسخه %1$s</string>
     <string name="whatsnew_got_it">متوجه شدم</string>

@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Erwachsenen-Kategorien ausblenden</string>
     <string name="settings_hide_adult_hint">An = Bars, Clubs, Casinos, Spirituosengeschäfte und andere Erwachsenen- / Nachtleben-Orte werden aus Suche und Karte ausgeblendet.</string>
     <string name="settings_hide_external_links">Website &amp; externe Links ausblenden</string>
-    <string name="settings_hide_external_links_hint">An = Ortsseiten zeigen keine Website-, Street-View- oder Buchen / Bestellen-Schaltflächen (keine beliebigen externen Seiten geöffnet).</string>
     <string name="settings_offline">Offline-Karten</string>
     <string name="settings_offline_hint">Zwei Wege, Vela offline zu nutzen: Speichere den Bereich, in dem du bist, für kurze Wege, oder unten ein ganzes Bundesland oder Land für längere.</string>
     <string name="settings_offline_map_area">Lokales Gebiet</string>
@@ -757,9 +756,7 @@
     <string name="settings_places_source_more">Mehr erfahren</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Angetippte Orte bei Google nachschlagen</string>
-    <string name="settings_places_lookup_hint">Beim Antippen eines Ortes werden Öffnungszeiten, Rezensionen und Fotos von Google geladen, und Vela merkt sich die Zuordnung, sodass das nächste Antippen sofort geht. Aus = ein angetippter Ort zeigt nur das, was Velas Daten hergeben (Name, Art, Adresse, Telefon, Website), und nichts über das Antippen erreicht Google. Suche und Routen nutzen weiterhin Google.</string>
     <string name="settings_places_source_more_title">Woher Velas Ortsdaten stammen</string>
-    <string name="settings_places_source_more_body">Velas Ortsdaten sind Overture Maps, ein offener Datensatz von Geschäften, der von Meta, Microsoft und anderen gepflegt wird. Vela liefert ihn aus seinem eigenen GitHub-Repository aus, sodass nichts darüber, wo Sie hinschauen, an Meta oder Google geht.\n\nSie werden beim Stöbern nachgeladen und lassen sich mit einer Region für die Offline-Nutzung herunterladen. Wo Vela für ein Gebiet noch keine Daten hat, greift die Karte auf Google zurück.\n\nSuche, Ortsdetails, Öffnungszeiten, Rezensionen und Fotos kommen immer von Google, egal welche Option Sie wählen.</string>
     <string name="settings_show_civic">Parks, Schulen und öffentliche Einrichtungen</string>
     <string name="settings_show_civic_hint">Die Ebene der Ortssymbole ohne Geschäfte. Aus = nur Geschäfte.</string>
     <string name="settings_show_transit_stops">ÖPNV-Haltestellen</string>
@@ -957,17 +954,12 @@
     <string name="settings_google_session">Google-Sitzung</string>
     <string name="settings_block_google_telemetry">Googles Seiten-Telemetrie blockieren</string>
     <string name="settings_block_google_telemetry_hint">Googles Seiten melden Daten über sich selbst: Protokoll-Pings und Hintergrundaufrufe der Kontoleiste. Nichts, was Vela anzeigt, braucht sie. Standardmäßig werden sie gesendet, weil ein Browser, der sie nie sendet, für Google weniger nach einem Menschen aussieht, und das entscheidet mit darüber, ob Ihre Sitzung die eingeschränkte Ansicht bekommt. Schalten Sie dies ein, um sie stattdessen auf dem Telefon zu beantworten.</string>
-    <string name="settings_google_session_limited">Google zeigt diesem Telefon gerade eine eingeschränkte Ansicht: weniger Fotos pro Seite, bei manchen Orten keine Stoßzeiten, und „Weitere Rezensionen“ lädt nichts. Das legt sich meist nach einer Weile von selbst. Auch eine brandneue Sitzung startet eingeschränkt, eine neue zu starten hilft also selten.</string>
-    <string name="place_limited_view">Google zeigt gerade eine eingeschränkte Ansicht, daher können Stoßzeiten und weitere Rezensionen hier fehlen.</string>
-    <string name="settings_google_session_hint">Google erkennt dieses Telefon an einem Cookie wieder, sodass alles, was Vela in dieser Zeit nachschlägt, verknüpft werden kann, ohne Namen oder Konto. Eine neue Sitzung begrenzt das. Eine neue Sitzung bekommt von Google eine Weile eine kürzere Ansicht (weniger Rezensionen, bei manchen Orten fehlen Stoßzeiten).</string>
     <string name="settings_google_session_week">Jede Woche eine neue starten (empfohlen)</string>
     <string name="settings_google_session_day">Jeden Tag eine neue starten</string>
     <string name="settings_google_session_launch">Bei jedem Öffnen von Vela eine neue starten (am privatesten)</string>
-    <string name="settings_google_session_launch_hint">Was das kostet: Google behandelt jede Sitzung als neuen Besucher, Sie bekommen also meist die kürzere Ansicht (etwa fünf Rezensionen, Stoßzeiten fehlen oft). Orte laden etwas langsamer und verbrauchen mehr Daten, weil die ersten Antworten einer neuen Sitzung gekürzt ankommen und erneut abgefragt werden. Android startet Apps im Hintergrund neu, das können also mehrere neue Sitzungen am Tag sein, und viele neue Besucher über eine Verbindung können mehr Bot-Prüfungen von Google auslösen. Google sieht weiterhin Ihre IP-Adresse, die Sitzungen über eine Verbindung ohnehin für kurze Zeit verknüpft.</string>
     <string name="settings_google_session_now">Jetzt neue Sitzung starten</string>
     <string name="settings_google_session_done">Neue Google-Sitzung gestartet</string>
     <string name="settings_google_free">Vela ohne Google nutzen</string>
-    <string name="settings_google_free_hint">Es werden keine Daten an Google übermittelt. Die Suche nutzt OpenStreetMap und Ihre heruntergeladenen Regionen, die Orte auf der Karte stammen aus Velas eigenen Daten, und die Routen werden vom Open Router ohne Live-Verkehrsdaten bereitgestellt. Sie verzichten dabei auf Bewertungen, Fotos, Googles Öffnungszeiten, Live-Ankunftszeiten, Street View und die Satelliten-Nahaufnahmen. Die Wegbeschreibungen für den öffentlichen Nahverkehr stammen vom Open Planner. Heruntergeladene Regionen funktionieren weiterhin vollständig offline.</string>
     <string name="settings_diag_redact_trips_hint">Blendet Suchanfragen, Ziele, Links und Ortsnamen im Diagnose-Export aus und rundet seine Koordinaten auf etwa 10 km. Zeiten, Zählungen und Fehler bleiben. Geteilte Fahrten starten mit dem größten Kürzungsabstand.</string>
     <string name="settings_trip_more">Mehr zu dieser Fahrt</string>
     <string name="settings_trip_batch_title">Ausgewählte Fahrten teilen</string>
@@ -976,7 +968,6 @@
     <string name="settings_trip_batch_left_out">Ausgelassen, weil kürzer als der Kürzungsabstand: %1$d. Mit einem kleineren Abstand bleiben sie eventuell erhalten.</string>
     <string name="settings_trip_batch_none">Jede ausgewählte Fahrt ist kürzer als der Kürzungsabstand, es bleibt also nichts zum Teilen. Versuchen Sie es mit einem kleineren Abstand.</string>
     <string name="settings_trip_batch_confirm">ZIP teilen</string>
-    <string name="settings_installer_play">Installiert von %1$s. Diese Installation ist für Android Auto eingerichtet; ein In-App-Update würde das rückgängig machen, aktualisieren Sie daher über dasselbe Installationsprogramm.</string>
     <string name="settings_installer_none">Manuell installiert (kein Installationsprogramm erfasst). Android Auto listet diese Installation nicht.</string>
     <string name="settings_installer_other">Installiert von %1$s. Android Auto listet diese Installation nicht.</string>
     <string name="place_source_overture">Overture</string>
@@ -1251,7 +1242,6 @@
         <item quantity="other">%1$d Kameras auf dieser Route</item>
     </plurals>
     <string name="settings_offline_cached_places">Angesehene Orte offline behalten</string>
-    <string name="settings_offline_cached_places_hint">Jeder Ort, den Sie online öffnen, wird mit dem, was dafür geladen wurde (Details sowie die Rezensionen und Fotos, die Sie gesehen haben), auf diesem Telefon behalten und lässt sich so auch ohne Empfang öffnen. Die neuesten 400 bleiben einen Monat lang gespeichert. „Verlauf löschen“ und „Alle Offline-Daten löschen“ entfernen sie.</string>
     <string name="settings_offline_cached_places_clear">Zwischengespeicherte Orte löschen</string>
     <string name="settings_offline_cached_places_used">%1$s auf diesem Telefon gespeichert</string>
     <string name="settings_offline_cached_sv_used">Street View: %1$s auf diesem Telefon gespeichert</string>
@@ -1325,7 +1315,6 @@
     <string name="trip_shortcut_add">Zum Startbildschirm hinzufügen</string>
     <string name="trip_shortcut_unsupported">Dieser Startbildschirm kann keine Verknüpfungen anheften</string>
     <string name="trip_shortcut_themed">Wie designte Symbole</string>
-    <string name="settings_places_source_note">Eine Suche oder das Antippen eines Ortes fragt bei jeder Auswahl weiterhin Google nach Öffnungszeiten, Rezensionen und Fotos.</string>
     <string name="settings_directions_language">Anweisungssprache</string>
     <string name="settings_directions_same_as_app">Entspricht der Sprache der App</string>
     <string name="settings_directions_language_hint">Die Sprachausgaben werden in dieser Sprache angezeigt und gesprochen. Wählen Sie eine passende Stimme aus der Stimmenbibliothek aus.</string>
@@ -1357,10 +1346,10 @@
     <string name="welcome_google_title">Google nutzen?</string>
     <string name="welcome_google_intro">Du kannst dies später in den Einstellungen ändern oder nur bestimmte Funktionen deaktivieren.</string>
     <string name="welcome_google_on_title">Google nutzen</string>
-    <string name="welcome_google_on_gives">Bewertungen, Fotos, Verkehrsinformationen in Echtzeit und Street View.</string>
+    <string name="welcome_google_on_gives">Verkehrsinformationen in Echtzeit, Sternebewertungen und Öffnungszeiten.</string>
     <string name="welcome_google_on_sends">Suchanfragen und Routen werden an Google weitergeleitet, ohne dass ein Konto erforderlich ist.</string>
     <string name="welcome_google_off_title">Kein Google</string>
-    <string name="welcome_google_off_gives">Nur Open Daten. Keine Bewertungen, Fotos oder Live-Verkehrsinformationen.</string>
+    <string name="welcome_google_off_gives">Nur Open Daten. Keine Live-Verkehrsinformationen oder Bewertungen.</string>
     <string name="welcome_google_off_sends">Es werden keine Daten an Google übermittelt.</string>
     <string name="settings_google_uses">Wofür Google genutzt wird</string>
     <string name="settings_google_uses_hint">Schalten Sie einen davon aus, und Vela hört auf, Google danach zu fragen. Jeder Schalter befindet sich zudem auf einer eigenen Seite.</string>

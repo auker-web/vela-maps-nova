@@ -179,7 +179,6 @@
     <string name="settings_hide_adult">ซ่อนหมวดหมู่สำหรับผู้ใหญ่</string>
     <string name="settings_hide_adult_hint">เปิด = ซ่อนบาร์ คลับ คาสิโน ร้านขายสุรา และสถานที่สำหรับผู้ใหญ่หรือสถานบันเทิงยามค่ำคืนอื่นๆ จากการค้นหาและแผนที่</string>
     <string name="settings_hide_external_links">ซ่อนเว็บไซต์และลิงก์ภายนอก</string>
-    <string name="settings_hide_external_links_hint">เปิด = หน้าสถานที่จะไม่แสดงปุ่มเว็บไซต์ Street View หรือปุ่มจอง / สำรองที่ / สั่งซื้อ (ไม่เปิดเว็บไซต์ภายนอกใดๆ)</string>
     <string name="settings_offline">แผนที่ออฟไลน์</string>
     <string name="settings_offline_hint">โดยทั่วไปการบันทึกพื้นที่รอบตัวคุณก็เพียงพอแล้ว: ได้ทั้งแผนที่ฉบับเต็ม ที่อยู่ และสถานที่ใกล้เคียง พร้อมการหาเส้นทาง การดาวน์โหลดทั้งรัฐหรือทั้งประเทศเหมาะสำหรับการเดินทางไกลที่ไม่มีสัญญาณ และมีขนาดใหญ่</string>
     <string name="settings_offline_map_area">พื้นที่นี้ (แผนที่ฉบับเต็ม)</string>
@@ -191,7 +190,6 @@
     <string name="settings_offline_places_with_downloads">รวมสถานที่ไปกับการดาวน์โหลด</string>
     <string name="settings_offline_places_with_downloads_hint">การดาวน์โหลดภูมิภาคจะดาวน์โหลดข้อมูลสถานที่ของ Vela สำหรับภูมิภาคนั้นด้วย ร้านค้าบนแผนที่จึงแสดงได้แม้ไม่มีสัญญาณ รัฐขนาดใหญ่ใช้พื้นที่ประมาณครึ่งกิกะไบต์ ปิด = โหลดสถานที่เฉพาะขณะออนไลน์</string>
     <string name="settings_offline_cached_places">เก็บสถานที่ที่เคยดูไว้ใช้ออฟไลน์</string>
-    <string name="settings_offline_cached_places_hint">ทุกสถานที่ที่คุณเปิดขณะออนไลน์จะถูกเก็บไว้ในโทรศัพท์เครื่องนี้ พร้อมข้อมูลที่โหลดมา (รายละเอียด รีวิว และรูปภาพที่คุณเห็น) จึงเปิดได้แม้ไม่มีสัญญาณ เก็บรายการล่าสุด 400 รายการไว้หนึ่งเดือน ล้างประวัติและลบข้อมูลออฟไลน์ทั้งหมดจะลบรายการเหล่านี้</string>
     <string name="settings_offline_cached_places_clear">ล้างสถานที่ที่แคชไว้</string>
     <string name="settings_offline_cached_places_used">จัดเก็บ %1$s ไว้ในโทรศัพท์เครื่องนี้</string>
     <string name="settings_offline_cached_sv_used">Street View: จัดเก็บ %1$s ไว้ในโทรศัพท์เครื่องนี้</string>
@@ -324,13 +322,10 @@
     <string name="settings_places_source_open_hint">ไอคอนมาจากข้อมูลของ Vela เอง การเลื่อนแผนที่จะไม่ติดต่อ Google และใช้งานแบบออฟไลน์ได้</string>
     <string name="settings_places_source_google_hint">ไอคอนมาจาก Google ทุกครั้งที่เลื่อนแผนที่จะส่งตำแหน่งแผนที่ของคุณไปยัง Google และจะไม่แสดงอะไรเมื่อออฟไลน์</string>
     <string name="settings_places_source_both_hint">ไอคอนของ Vela รวมกับสถานที่เพิ่มเติมจาก Google เมื่อคุณหยุดเลื่อนแผนที่</string>
-    <string name="settings_places_source_note">ไม่ว่าจะเลือกแบบใด การค้นหาหรือการแตะสถานที่จะยังขอเวลาทำการ รีวิว และรูปภาพจาก Google</string>
     <string name="settings_places_source_more">ดูข้อมูลเพิ่มเติม</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">ค้นหาสถานที่ที่แตะใน Google</string>
-    <string name="settings_places_lookup_hint">การแตะสถานที่จะดึงเวลาทำการ รีวิว และรูปภาพจาก Google และ Vela จะจำการจับคู่ไว้เพื่อให้แตะครั้งต่อไปแสดงได้ทันที ปิด = สถานที่ที่แตะจะแสดงเฉพาะข้อมูลที่ Vela มี (ชื่อ ประเภท ที่อยู่ โทรศัพท์ เว็บไซต์) และไม่มีข้อมูลการแตะใดไปถึง Google การค้นหาและเส้นทางยังใช้ Google</string>
     <string name="settings_places_source_more_title">ข้อมูลสถานที่ของ Vela มาจากไหน</string>
-    <string name="settings_places_source_more_body">ข้อมูลสถานที่ของ Vela มาจาก Overture Maps ชุดข้อมูลร้านค้าแบบเปิดที่ดูแลโดย Meta, Microsoft และอื่นๆ ร่วมกับ AllThePlaces ที่รวบรวมร้านเครือข่ายจากระบบค้นหาสาขาของร้านเอง โดยมี OpenStreetMap ช่วยแก้ไขตำแหน่งจริงของแต่ละร้าน Vela รวมทั้งสามแหล่งเป็นไทล์แผนที่และให้บริการจากที่เก็บ GitHub ของตัวเอง จึงไม่มีข้อมูลว่าคุณดูที่ไหนส่งไปยัง Meta หรือ Google\n\nข้อมูลจะโหลดเข้ามาขณะคุณดูแผนที่ และดาวน์โหลดไปพร้อมภูมิภาคเพื่อใช้แบบออฟไลน์ ในพื้นที่ที่ Vela ยังไม่มีข้อมูล แผนที่จะใช้ข้อมูลจาก Google แทน\n\nการค้นหา รายละเอียดสถานที่ เวลาทำการ รีวิว และรูปภาพมาจาก Google เสมอ ไม่ว่าคุณจะเลือกตัวเลือกใด</string>
     <string name="settings_show_civic">สวนสาธารณะ โรงเรียน และสถานที่ราชการ</string>
     <string name="settings_show_civic_hint">ไอคอนสถานที่กลุ่มที่ไม่ใช่ร้านค้า ปิดเพื่อแสดงเฉพาะร้านค้า</string>
     <string name="settings_show_transit_stops">ป้ายและสถานีขนส่งสาธารณะ</string>
@@ -376,13 +371,9 @@
     <string name="google_usage_kind_page">หน้าเว็บ Google (%1$s)</string>
     <string name="google_usage_kind_other">อื่นๆ</string>
     <string name="settings_block_google_telemetry_hint">หน้าเว็บของ Google รายงานข้อมูลของตัวเอง: การส่งสัญญาณบันทึกและการเรียกเบื้องหลังของแถบบัญชี Vela ไม่ต้องใช้สิ่งเหล่านี้เลย แต่ค่าเริ่มต้นจะส่งออกไป เพราะเบราว์เซอร์ที่ไม่เคยส่งจะดูไม่เหมือนคนจริงในสายตาของ Google ซึ่งเป็นส่วนหนึ่งที่ใช้ตัดสินว่าเซสชันของคุณจะได้มุมมองแบบจำกัดหรือไม่ เปิดตัวเลือกนี้เพื่อให้โทรศัพท์ตอบคำขอเหล่านั้นเองแทน</string>
-    <string name="settings_google_session_limited">ตอนนี้ Google ให้มุมมองแบบจำกัดกับโทรศัพท์เครื่องนี้: รูปภาพต่อหน้าน้อยลง บางสถานที่ไม่มีช่วงเวลาที่มีคนเยอะ และรีวิวเพิ่มเติมจะโหลดไม่ขึ้น โดยทั่วไปจะหายไปเองหลังจากผ่านไปสักพัก เซสชันใหม่ก็เริ่มต้นแบบจำกัดเช่นกัน การเริ่มเซสชันใหม่จึงมักไม่ช่วย</string>
-    <string name="place_limited_view">ตอนนี้ Google แสดงมุมมองแบบจำกัด ช่วงเวลาที่มีคนเยอะและรีวิวเพิ่มเติมจึงอาจไม่มีในที่นี้</string>
-    <string name="settings_google_session_hint">Google จดจำโทรศัพท์เครื่องนี้ด้วยคุกกี้ สิ่งที่ Vela ค้นหาในช่วงที่คุกกี้ยังอยู่จึงเชื่อมโยงกันได้ โดยไม่มีชื่อหรือบัญชีใดๆ การเริ่มเซสชันใหม่จะจำกัดสิ่งนี้ เซสชันใหม่จะได้มุมมองที่สั้นลงจาก Google สักระยะ (รีวิวน้อยลง บางสถานที่ไม่มีช่วงเวลาที่มีคนเยอะ)</string>
     <string name="settings_google_session_week">เริ่มเซสชันใหม่ทุกสัปดาห์ (แนะนำ)</string>
     <string name="settings_google_session_day">เริ่มเซสชันใหม่ทุกวัน</string>
     <string name="settings_google_session_launch">เริ่มเซสชันใหม่ทุกครั้งที่เปิด Vela (เป็นส่วนตัวที่สุด)</string>
-    <string name="settings_google_session_launch_hint">ข้อเสีย: Google จะถือว่าทุกเซสชันเป็นผู้เข้าชมใหม่ คุณจึงมักได้มุมมองแบบสั้น (รีวิวประมาณห้ารายการ มักไม่มีช่วงเวลาที่มีคนเยอะ) สถานที่โหลดช้าลงเล็กน้อยและใช้เน็ตมากขึ้น เพราะคำตอบแรกของเซสชันใหม่จะถูกตัดทอนและต้องขอใหม่ Android รีสตาร์ทแอปในเบื้องหลัง จึงอาจเกิดเซสชันใหม่หลายครั้งต่อวัน และผู้เข้าชมใหม่จำนวนมากจากการเชื่อมต่อเดียวอาจทำให้ Google ตรวจสอบบอทบ่อยขึ้น Google ยังเห็นที่อยู่ IP ของคุณ ซึ่งเชื่อมโยงเซสชันจากการเชื่อมต่อเดียวกันในช่วงเวลาสั้นๆ ได้อยู่ดี</string>
     <string name="settings_google_session_now">เริ่มเซสชันใหม่ตอนนี้</string>
     <string name="settings_google_session_done">เริ่มเซสชัน Google ใหม่แล้ว</string>
     <string name="settings_clear_history">ล้างประวัติ</string>
@@ -393,7 +384,6 @@
     <string name="settings_clear_history_done">ล้างประวัติแล้ว</string>
     <string name="settings_privacy_button">Google ได้รับข้อมูลอะไรบ้าง</string>
     <string name="settings_google_free">ใช้ Vela โดยไม่มี Google</string>
-    <string name="settings_google_free_hint">ไม่มีข้อมูลใดส่งไปยัง Google การค้นหาใช้ OpenStreetMap และภูมิภาคที่คุณดาวน์โหลดไว้ สถานที่บนแผนที่มาจากข้อมูลของ Vela เอง และเส้นทางมาจากระบบหาเส้นทางแบบเปิดโดยไม่มีการจราจรสด คุณจะไม่มีรีวิว รูปภาพ เวลาทำการจาก Google เวลาถึงแบบสด Street View และภาพดาวเทียมระยะใกล้ เส้นทางขนส่งสาธารณะมาจากระบบวางแผนแบบเปิด ภูมิภาคที่ดาวน์โหลดไว้ยังใช้งานแบบออฟไลน์ได้เต็มที่</string>
     <string name="settings_diagnostics">การวินิจฉัย</string>
     <string name="settings_diagnostics_hint">ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด Vela จะเก็บบันทึกสั้นๆ ไว้ในเครื่องที่คุณส่งออกและส่งให้นักพัฒนาได้ ไม่มีการอัปโหลดใดๆ และการปิดจะลบบันทึกนั้น</string>
     <string name="settings_share_diagnostics">แชร์ข้อมูลการวินิจฉัย</string>
@@ -466,7 +456,6 @@
     <string name="donate_no_browser">ไม่มีเบราว์เซอร์สำหรับเปิดหน้าบริจาค</string>
     <string name="settings_version">เวอร์ชัน</string>
     <string name="settings_version_line">Vela %1$s  (บิลด์ %2$d)</string>
-    <string name="settings_installer_play">ติดตั้งโดย %1$s การติดตั้งนี้ตั้งค่าไว้สำหรับ Android Auto การอัปเดตภายในแอปจะยกเลิกการตั้งค่านั้น จึงควรอัปเดตผ่านตัวติดตั้งเดิม</string>
     <string name="settings_installer_started_by">การติดตั้งเริ่มโดย %1$s ซึ่งเป็นสิ่งที่ Android Auto เวอร์ชันใหม่ตรวจสอบ</string>
     <string name="settings_installer_none">ติดตั้งเอง (ไม่มีการบันทึกตัวติดตั้ง) Android Auto จะไม่แสดงการติดตั้งนี้</string>
     <string name="settings_installer_other">ติดตั้งโดย %1$s Android Auto จะไม่แสดงการติดตั้งนี้</string>
@@ -759,10 +748,10 @@
     <string name="welcome_google_title">ใช้ Google ไหม</string>
     <string name="welcome_google_intro">คุณเปลี่ยนได้ภายหลังในการตั้งค่า หรือปิดเฉพาะบางส่วนก็ได้</string>
     <string name="welcome_google_on_title">ใช้ Google</string>
-    <string name="welcome_google_on_gives">รีวิว รูปภาพ การจราจรสด และ Street View</string>
+    <string name="welcome_google_on_gives">การจราจรสด คะแนนดาว และเวลาทำการ</string>
     <string name="welcome_google_on_sends">การค้นหาและเส้นทางจะส่งไปยัง Google โดยไม่ใช้บัญชี</string>
     <string name="welcome_google_off_title">ไม่ใช้ Google</string>
-    <string name="welcome_google_off_gives">ใช้ข้อมูลแบบเปิดเท่านั้น ไม่มีรีวิว รูปภาพ หรือการจราจรสด</string>
+    <string name="welcome_google_off_gives">ใช้ข้อมูลแบบเปิดเท่านั้น ไม่มีการจราจรสดหรือคะแนน</string>
     <string name="welcome_google_off_sends">ไม่มีข้อมูลใดส่งไปยัง Google</string>
     <string name="whatsnew_title">มีอะไรใหม่ใน %1$s</string>
     <string name="whatsnew_got_it">เข้าใจแล้ว</string>

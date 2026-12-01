@@ -95,7 +95,6 @@
     <string name="settings_hide_adult">アダルトカテゴリを非表示</string>
     <string name="settings_hide_adult_hint">オンにすると、バー、クラブ、カジノ、酒店などの成人向け・ナイトライフ系の場所を検索と地図から非表示にします。</string>
     <string name="settings_hide_external_links">ウェブサイトと外部リンクを非表示</string>
-    <string name="settings_hide_external_links_hint">オンにすると、場所のページにウェブサイト、ストリートビュー、予約・注文のボタンを表示しません（外部サイトを開くことがなくなります）。</string>
     <string name="settings_offline">オフライン マップ</string>
     <string name="settings_offline_hint">Vela をオフラインで使う方法は 2 つあります。近場の移動には今いるエリアを、遠出には下から州や国全体を保存してください。</string>
     <string name="settings_offline_map_area">周辺エリア</string>
@@ -814,9 +813,7 @@
     <string name="settings_places_source_more">詳細</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">タップした場所を Google で調べる</string>
-    <string name="settings_places_lookup_hint">場所をタップすると、営業時間・クチコミ・写真を Google から取得します。照合した結果は Vela が記憶するため、次に同じ場所をタップしたときはすぐに表示されます。オフの場合、タップした場所には Vela のデータにある情報（名称、種類、住所、電話番号、ウェブサイト）だけが表示され、タップの内容が Google に伝わることはありません。検索と経路には引き続き Google を使用します。</string>
     <string name="settings_places_source_more_title">Vela の場所データについて</string>
-    <string name="settings_places_source_more_body">Vela の場所データは、Meta や Microsoft などが運営する店舗のオープンデータセット Overture Maps です。Vela は自身の GitHub リポジトリから配信しているため、どこを見ているかが Meta や Google に伝わることはありません。\n\n閲覧に合わせて読み込まれ、地域をダウンロードするとオフラインでも使えます。Vela にまだデータがない地域では、Google のデータで表示します。\n\n検索、場所の詳細、営業時間、クチコミ、写真は、どの設定を選んでも常に Google から取得します。</string>
     <string name="settings_show_civic">公園・学校・公共施設</string>
     <string name="settings_show_civic_hint">店舗以外の場所アイコンです。オフにすると店舗のみ表示します。</string>
     <string name="settings_show_transit_stops">停留所・駅</string>
@@ -1014,17 +1011,12 @@
     <string name="settings_google_session">Google セッション</string>
     <string name="settings_block_google_telemetry">Google ページのテレメトリをブロック</string>
     <string name="settings_block_google_telemetry_hint">Google のページは自身の動作を報告しています。ログ送信の ping や、アカウントバーがバックグラウンドで行う通信です。Vela が表示する内容には一切必要ありません。初期状態で送信しているのは、これらをまったく送らないブラウザは Google から見て人間らしくなく、それがセッションを制限付きの表示にするかどうかの判断材料の一つになるためです。オンにすると、送信せずに端末内で応答を返します。</string>
-    <string name="settings_google_session_limited">現在、Google はこの端末に制限付きの表示を返しています。ページあたりの写真が少なく、一部の場所で混雑する時間帯が表示されず、「クチコミをもっと見る」を押しても何も読み込まれません。通常はしばらくすると自然に解除されます。新しいセッションも最初は制限付きなので、新しく始めてもほとんど効果はありません。</string>
-    <string name="place_limited_view">現在 Google が制限付きの表示を返しているため、ここでは混雑する時間帯や追加のクチコミが表示されないことがあります。</string>
-    <string name="settings_google_session_hint">Google は Cookie でこの端末を識別するため、その Cookie が有効な間に Vela が調べた内容は、名前やアカウントがなくても互いに結び付けられます。新しいセッションを始めると、それを区切れます。新しいセッションでは、しばらく Google の表示が制限されます（クチコミが少なく、一部の場所で混雑する時間帯が表示されない）。</string>
     <string name="settings_google_session_week">毎週新しく始める（おすすめ）</string>
     <string name="settings_google_session_day">毎日新しく始める</string>
     <string name="settings_google_session_launch">Vela を開くたびに新しく始める（最もプライベート）</string>
-    <string name="settings_google_session_launch_hint">注意点：Google はセッションごとに新しい訪問者として扱うため、ほとんどの場合は制限付きの表示になります（クチコミは 5 件ほどで、混雑する時間帯もよく欠けます）。新しいセッションの最初の応答は情報が削られていて取得し直すため、場所の読み込みが少し遅くなり、通信量も増えます。Android はバックグラウンドでアプリを再起動するので、1 日に何度も新しいセッションになることがあり、1 つの接続から新しい訪問者が多数あると Google のボット確認が増えることもあります。また Google には IP アドレスが見えているため、同じ接続からのセッションは短い期間ならいずれにせよ結び付けられます。</string>
     <string name="settings_google_session_now">今すぐ新しいセッションを開始</string>
     <string name="settings_google_session_done">新しい Google セッションを開始しました</string>
     <string name="settings_google_free">Google なしで Vela を使う</string>
-    <string name="settings_google_free_hint">Google には何も送信しません。検索には OpenStreetMap とダウンロード済みの地域を使い、地図上の場所は Vela 独自のデータから、経路はオープンな経路検索から取得します（リアルタイムの交通状況なし）。クチコミ、写真、営業時間、リアルタイムの到着時刻、ストリートビュー、公共交通機関の経路、航空写真の拡大表示は使えなくなります。ダウンロード済みの地域は引き続き完全にオフラインで使えます。</string>
     <string name="settings_diag_redact_trips_hint">診断データのエクスポートから検索語句、目的地、リンク、場所の名前を伏せ、座標を約 10 km 単位に丸めます。タイミング、件数、エラーは残ります。共有する移動記録は、最大のトリミング距離から始まります。</string>
     <string name="settings_trip_more">この移動記録のその他の操作</string>
     <string name="settings_trip_batch_title">選択した移動記録を共有</string>
@@ -1033,7 +1025,6 @@
     <string name="settings_trip_batch_left_out">トリミングする距離より短いため除外した記録：%1$d 件。距離を短くすると含められる場合があります。</string>
     <string name="settings_trip_batch_none">選択した記録はどれもトリミングする距離より短いため、共有できるものが残りません。もっと短い距離をお試しください。</string>
     <string name="settings_trip_batch_confirm">zip を共有</string>
-    <string name="settings_installer_play">%1$s でインストールされています。このインストールは Android Auto 用に設定されています。アプリ内で更新するとこの設定が失われるため、同じインストーラーから更新してください。</string>
     <string name="settings_installer_none">サイドロード（インストーラーの記録なし）。Android Auto にはこのインストールが表示されません。</string>
     <string name="settings_installer_other">%1$s でインストールされています。Android Auto にはこのインストールが表示されません。</string>
     <string name="place_source_overture">Overture</string>
@@ -1301,7 +1292,6 @@
         <item quantity="other">このルート上のカメラ: %1$d 台</item>
     </plurals>
     <string name="settings_offline_cached_places">表示した場所をオフライン用に保存</string>
-    <string name="settings_offline_cached_places_hint">オンライン中に開いた場所は、そのとき読み込んだ内容（詳細、表示したクチコミや写真）と一緒にこの端末に保存され、電波がなくても開けます。保存されるのは新しいものから 400 件、期間は 1 か月です。「履歴を消去」と「オフラインデータをすべて削除」で削除されます。</string>
     <string name="settings_offline_cached_places_clear">保存した場所を消去</string>
     <string name="settings_offline_cached_places_used">この端末に %1$s 保存済み</string>
     <string name="settings_offline_cached_sv_used">ストリートビュー: この端末に %1$s 保存済み</string>
@@ -1375,5 +1365,4 @@
     <string name="trip_shortcut_add">ホーム画面に追加</string>
     <string name="trip_shortcut_unsupported">このホーム画面はショートカットの固定に対応していません</string>
     <string name="trip_shortcut_themed">テーマアイコンに合わせる</string>
-    <string name="settings_places_source_note">どれを選んでも、場所を検索したりタップしたりすると、営業時間・クチコミ・写真は Google から取得します。</string>
 </resources>

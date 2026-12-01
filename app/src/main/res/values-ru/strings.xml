@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Скрывать категории для взрослых</string>
     <string name="settings_hide_adult_hint">Вкл. = скрывает бары, клубы, казино, алкогольные магазины и другие места для взрослых / ночной жизни из поиска и карты.</string>
     <string name="settings_hide_external_links">Скрывать веб-сайт и внешние ссылки</string>
-    <string name="settings_hide_external_links_hint">Вкл. = на страницах мест нет кнопок «Сайт», Street View и «Забронировать / Заказать» (произвольные внешние сайты не открываются).</string>
     <string name="settings_offline">Офлайн-карты</string>
     <string name="settings_offline_hint">Два способа пользоваться Vela офлайн: сохраните область, где вы находитесь, для коротких поездок, или целый регион или страну ниже для дальних.</string>
     <string name="settings_offline_map_area">Местная область</string>
@@ -765,9 +764,7 @@
     <string name="settings_places_source_more">Подробнее</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Искать нажатые места в Google</string>
-    <string name="settings_places_lookup_hint">Нажатие на место подгружает его часы работы, отзывы и фото из Google, а Vela запоминает соответствие, чтобы следующее нажатие было мгновенным. Выкл. = при нажатии показывается только то, что есть в данных Vela (название, тип, адрес, телефон, сайт), и о нажатии в Google ничего не уходит. Поиск и маршруты по-прежнему работают через Google.</string>
     <string name="settings_places_source_more_title">Откуда Vela берёт данные о местах</string>
-    <string name="settings_places_source_more_body">Данные Vela о местах берутся из Overture Maps, открытого набора данных об организациях, который поддерживают Meta, Microsoft и другие. Vela раздаёт его из собственного репозитория на GitHub, поэтому ничего о том, куда вы смотрите, не уходит ни в Meta, ни в Google.\n\nОни подгружаются по мере просмотра и скачиваются вместе с регионом для работы офлайн. Там, где у Vela ещё нет данных по области, карта возвращается к Google.\n\nПоиск, сведения о местах, часы работы, отзывы и фото всегда приходят из Google, какой бы вариант вы ни выбрали.</string>
     <string name="settings_show_civic">Парки, школы и общественные места</string>
     <string name="settings_show_civic_hint">Слой некоммерческих мест. Выкл. = только организации.</string>
     <string name="settings_show_transit_stops">Остановки транспорта</string>
@@ -974,17 +971,12 @@
     <string name="settings_google_session">Сеанс Google</string>
     <string name="settings_block_google_telemetry">Блокировать телеметрию страниц Google</string>
     <string name="settings_block_google_telemetry_hint">Страницы Google сами отчитываются о себе: пинги журналирования и фоновые запросы панели аккаунта. Ничему из того, что показывает Vela, они не нужны. По умолчанию они отправляются, потому что браузер, который их никогда не шлёт, меньше похож для Google на человека, а от этого отчасти зависит, получит ли ваш сеанс ограниченную версию. Включите, чтобы отвечать на них прямо на телефоне.</string>
-    <string name="settings_google_session_limited">Сейчас Google показывает этому телефону ограниченную версию: меньше фото на странице, у некоторых мест нет популярного времени, а «Ещё отзывы» ничего не загружает. Обычно через какое-то время это проходит само. Новый сеанс тоже поначалу ограничен, так что начинать его редко помогает.</string>
-    <string name="place_limited_view">Google сейчас показывает ограниченную версию, поэтому популярного времени и дополнительных отзывов здесь может не быть.</string>
-    <string name="settings_google_session_hint">Google узнаёт этот телефон по cookie, поэтому всё, что Vela ищет, пока он действует, можно связать между собой, хоть и без имени и аккаунта. Новый сеанс это ограничивает. Новый сеанс какое-то время получает от Google сокращённую версию (меньше отзывов, у некоторых мест нет популярного времени).</string>
     <string name="settings_google_session_week">Начинать новый каждую неделю (рекомендуется)</string>
     <string name="settings_google_session_day">Начинать новый каждый день</string>
     <string name="settings_google_session_launch">Начинать новый при каждом запуске Vela (максимум приватности)</string>
-    <string name="settings_google_session_launch_hint">Чего это стоит: Google считает каждый сеанс новым посетителем, поэтому вы в основном получаете сокращённую версию (около пяти отзывов, популярного времени часто нет). Места загружаются чуть медленнее и расходуют больше трафика, потому что первые ответы нового сеанса приходят урезанными и запрашиваются повторно. Android перезапускает приложения в фоне, так что новых сеансов может набраться несколько в день, а много новых посетителей с одного подключения могут чаще вызывать проверки Google на ботов. Google всё равно видит ваш IP-адрес, который и так связывает сеансы с одного подключения за короткое время.</string>
     <string name="settings_google_session_now">Начать новый сеанс сейчас</string>
     <string name="settings_google_session_done">Новый сеанс Google начат</string>
     <string name="settings_google_free">Пользоваться Vela без Google</string>
-    <string name="settings_google_free_hint">В Google ничего не отправляется. Поиск работает по OpenStreetMap и загруженным регионам, места на карте берутся из собственных данных Vela, а маршруты строит открытый маршрутизатор без пробок в реальном времени. Вы теряете отзывы, фото, часы работы, время прибытия транспорта онлайн, Street View, маршруты на общественном транспорте и подробные спутниковые снимки; загруженные регионы по-прежнему полностью работают офлайн.</string>
     <string name="settings_diag_redact">Скрывать места в экспорте</string>
     <string name="settings_diag_redact_trips_hint">Убирает запросы, пункты назначения, ссылки и названия мест из экспорта диагностики и округляет его координаты примерно до 10 км. Тайминги, счётчики и ошибки остаются. Для поездок, которыми вы делитесь, сначала выбран наибольший радиус обрезки.</string>
     <string name="settings_trip_more">Другие действия с поездкой</string>
@@ -996,7 +988,6 @@
     <!-- format -->
     <string name="settings_trip_batch_none">Все выбранные поездки короче радиуса обрезки, поэтому делиться нечем. Попробуйте радиус поменьше.</string>
     <string name="settings_trip_batch_confirm">Поделиться архивом</string>
-    <string name="settings_installer_play">Установлено через %1$s. Эта установка настроена для Android Auto; обновление внутри приложения это отменит, поэтому обновляйтесь через тот же установщик.</string>
     <!-- format -->
     <string name="settings_installer_none">Установлено вручную (установщик не записан). Android Auto не покажет эту установку.</string>
     <string name="settings_installer_other">Установлено через %1$s. Android Auto не покажет эту установку.</string>
@@ -1290,7 +1281,6 @@
         <item quantity="other">%1$d камеры на этом маршруте</item>
     </plurals>
     <string name="settings_offline_cached_places">Сохранять просмотренные места для офлайна</string>
-    <string name="settings_offline_cached_places_hint">Каждое место, которое вы открываете при подключении к сети, сохраняется на этом телефоне вместе с тем, что для него загрузилось (сведения, отзывы и фото, которые вы видели), поэтому оно откроется и без связи. Хранятся 400 последних мест, в течение месяца. «Очистить историю» и «Удалить все офлайн-данные» удаляют их.</string>
     <string name="settings_offline_cached_places_clear">Очистить сохранённые места</string>
     <string name="settings_offline_cached_places_used">На этом телефоне хранится %1$s</string>
     <string name="settings_offline_cached_sv_used">Street View: на этом телефоне хранится %1$s</string>
@@ -1364,5 +1354,4 @@
     <string name="trip_shortcut_add">Добавить на главный экран</string>
     <string name="trip_shortcut_unsupported">Этот главный экран не умеет закреплять ярлыки</string>
     <string name="trip_shortcut_themed">Как тематические значки</string>
-    <string name="settings_places_source_note">При поиске или нажатии на место часы работы, отзывы и фото по-прежнему берутся из Google, что бы вы ни выбрали.</string>
 </resources>

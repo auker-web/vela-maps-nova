@@ -67,7 +67,6 @@
     <string name="settings_hide_adult">Masquer les catégories pour adultes</string>
     <string name="settings_hide_adult_hint">Activé = masque les bars, clubs, casinos, cavistes et autres lieux pour adultes / de vie nocturne des résultats et de la carte.</string>
     <string name="settings_hide_external_links">Masquer le site web et les liens externes</string>
-    <string name="settings_hide_external_links_hint">Activé = les pages de lieu n’affichent pas les boutons Site web, Street View ou Réserver / Commander (aucun site externe arbitraire ouvert).</string>
     <string name="settings_offline">Cartes hors ligne</string>
     <string name="settings_offline_hint">Deux façons d\'utiliser Vela hors ligne : enregistrez la zone où vous êtes pour les petits trajets, ou un état ou pays entier ci-dessous pour les longs.</string>
     <string name="settings_offline_map_area">Zone locale</string>
@@ -757,7 +756,6 @@
     <string name="settings_places_source_more">En savoir plus</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_source_more_title">D\'où viennent les données de lieux de Vela</string>
-    <string name="settings_places_source_more_body">Les données de lieux de Vela proviennent d\'Overture Maps, un jeu de données ouvert de commerces maintenu par Meta, Microsoft et d\'autres. Vela les sert depuis son propre dépôt GitHub : rien de ce que vous regardez ne part chez Meta ou Google.\n\nElles se chargent au fil de la consultation et se téléchargent avec une région pour l\'usage hors ligne. Là où Vela n\'a pas encore de données pour une zone, la carte se rabat sur Google.\n\nLa recherche, les fiches de lieux, les horaires, les avis et les photos viennent toujours de Google, quelle que soit l\'option choisie.</string>
     <string name="settings_show_civic">Parcs, écoles et lieux publics</string>
     <string name="settings_show_civic_hint">Le niveau d\'icônes non commerciales. Désactivé n\'affiche que les commerces.</string>
     <string name="settings_show_transit_stops">Arrêts de transport</string>
@@ -904,7 +902,6 @@
     <string name="settings_speeding_alert_hint">Annonce \"Vous dépassez la limitation de vitesse\" après quelques secondes au-dessus de la limite affichée, puis de nouveau si vous ralentissez et repassez au-dessus. Uniquement là où une limite est connue, celle qu\'indique le badge de vitesse. Désactivé tant que vous ne l\'activez pas.</string>
     <string name="nav_speeding_alert">Vous dépassez la limitation de vitesse</string>
     <string name="settings_places_lookup">Rechercher les lieux touchés sur Google</string>
-    <string name="settings_places_lookup_hint">Toucher un lieu récupère ses horaires, avis et photos sur Google, et Vela mémorise la correspondance pour que le prochain appui soit instantané. Désactivé = un lieu touché n\'affiche que ce que les données de Vela contiennent (nom, type, adresse, téléphone, site web) et rien de l\'appui ne parvient à Google. La recherche et les itinéraires utilisent toujours Google.</string>
     <string name="routing_offer_title">Itinéraires hors ligne pour %1$s ?</string>
     <string name="routing_offer_download">Télécharger</string>
     <string name="routing_offer_body">Récupère les routes, les lieux et la carte de cette région, environ %1$s. Les recalculs sont plus rapides et le guidage marche sans réseau. Les téléchargements sont dans Paramètres, Cartes hors ligne.</string>
@@ -957,17 +954,12 @@
     <string name="settings_google_session">Session Google</string>
     <string name="settings_block_google_telemetry">Bloquer la télémétrie des pages Google</string>
     <string name="settings_block_google_telemetry_hint">Les pages de Google font des rapports sur elles-mêmes : pings de journalisation et appels en arrière-plan de la barre du compte. Rien de ce qu\'affiche Vela n\'en a besoin. Ils partent par défaut, car un navigateur qui ne les envoie jamais ressemble moins à une personne aux yeux de Google, et cela compte dans la décision de donner ou non la vue limitée à votre session. Activez cette option pour y répondre plutôt sur le téléphone.</string>
-    <string name="settings_google_session_limited">Google donne en ce moment une vue limitée à ce téléphone : moins de photos par page, pas d\'heures d\'affluence pour certains lieux, et « Plus d\'avis » ne charge rien. Cela se lève généralement tout seul au bout d\'un moment. Une toute nouvelle session commence elle aussi limitée, donc en démarrer une aide rarement.</string>
-    <string name="place_limited_view">Google affiche une vue limitée en ce moment, les heures d\'affluence et d\'autres avis peuvent donc manquer ici.</string>
-    <string name="settings_google_session_hint">Google reconnaît ce téléphone grâce à un cookie, donc ce que Vela consulte pendant sa durée de vie peut être relié, sans nom ni compte. En démarrer une nouvelle limite cela. Une nouvelle session reçoit de Google une vue réduite pendant un moment (moins d\'avis, heures d\'affluence absentes pour certains lieux).</string>
     <string name="settings_google_session_week">En démarrer une nouvelle chaque semaine (recommandé)</string>
     <string name="settings_google_session_day">En démarrer une nouvelle chaque jour</string>
     <string name="settings_google_session_launch">En démarrer une nouvelle à chaque ouverture de Vela (le plus privé)</string>
-    <string name="settings_google_session_launch_hint">Ce que cela coûte : Google traite chaque session comme un nouveau visiteur, vous obtenez donc surtout sa vue réduite (environ cinq avis, heures d\'affluence souvent absentes). Les lieux se chargent un peu plus lentement et consomment plus de données, car les premières réponses d\'une nouvelle session arrivent tronquées et sont redemandées. Android redémarre les applications en arrière-plan, ce qui peut donner plusieurs nouvelles sessions par jour, et de nombreux nouveaux visiteurs depuis une même connexion peuvent déclencher davantage de vérifications anti-robots de Google. Google voit toujours votre adresse IP, qui relie de toute façon les sessions d\'une même connexion sur une courte période.</string>
     <string name="settings_google_session_now">Démarrer une nouvelle session maintenant</string>
     <string name="settings_google_session_done">Nouvelle session Google démarrée</string>
     <string name="settings_google_free">Utiliser Vela sans Google</string>
-    <string name="settings_google_free_hint">Rien n\'est envoyé à Google. La recherche utilise OpenStreetMap et vos régions téléchargées, les lieux sur la carte viennent des données de Vela, et les itinéraires viennent du calcul d\'itinéraire libre, sans trafic en temps réel. Vous perdez les avis, les photos, les horaires d\'ouverture, les heures d\'arrivée en temps réel, Street View, les itinéraires en transports en commun et les vues satellite rapprochées ; les régions téléchargées fonctionnent toujours entièrement hors ligne.</string>
     <string name="settings_diag_redact_trips_hint">Masque les recherches, destinations, liens et noms de lieux dans l\'export des diagnostics et arrondit ses coordonnées à environ 10 km. Les durées, les décomptes et les erreurs restent. Les trajets partagés démarrent avec la plus grande distance de rognage.</string>
     <string name="settings_trip_more">Plus d\'options pour ce trajet</string>
     <string name="settings_trip_batch_title">Partager les trajets sélectionnés</string>
@@ -976,7 +968,6 @@
     <string name="settings_trip_batch_left_out">Exclus car plus courts que la distance de rognage : %1$d. Une distance plus faible pourrait les garder.</string>
     <string name="settings_trip_batch_none">Tous les trajets sélectionnés sont plus courts que la distance de rognage, il ne reste donc rien à partager. Essayez une distance plus faible.</string>
     <string name="settings_trip_batch_confirm">Partager le zip</string>
-    <string name="settings_installer_play">Installée par %1$s. Cette installation est configurée pour Android Auto ; une mise à jour depuis l\'application l\'annulerait, faites donc la mise à jour avec le même programme d\'installation.</string>
     <string name="settings_installer_none">Installée manuellement (aucun programme d\'installation enregistré). Android Auto n\'affichera pas cette installation.</string>
     <string name="settings_installer_other">Installée par %1$s. Android Auto n\'affichera pas cette installation.</string>
     <string name="place_source_overture">Overture</string>
@@ -1258,7 +1249,6 @@
         <item quantity="other">%1$d caméras sur cet itinéraire</item>
     </plurals>
     <string name="settings_offline_cached_places">Garder les lieux consultés pour le hors ligne</string>
-    <string name="settings_offline_cached_places_hint">Chaque lieu que vous ouvrez en ligne est conservé sur ce téléphone avec ce qui a été chargé pour lui (détails, avis et photos que vous avez vus), pour qu\'il s\'ouvre encore sans réseau. Les 400 plus récents sont gardés, pendant un mois. Effacer l\'historique et Supprimer toutes les données hors ligne les suppriment.</string>
     <string name="settings_offline_cached_places_clear">Effacer les lieux en cache</string>
     <string name="settings_offline_cached_places_used">%1$s stockés sur ce téléphone</string>
     <string name="settings_offline_cached_sv_used">Street View : %1$s stockés sur ce téléphone</string>
@@ -1332,7 +1322,6 @@
     <string name="trip_shortcut_add">Ajouter à l\'écran d\'accueil</string>
     <string name="trip_shortcut_unsupported">Cet écran d\'accueil ne peut pas épingler de raccourcis</string>
     <string name="trip_shortcut_themed">Comme les icônes à thème</string>
-    <string name="settings_places_source_note">Rechercher ou toucher un lieu interroge toujours Google pour les horaires, les avis et les photos, quel que soit votre choix.</string>
     <string name="settings_directions_language">Langue pour les directions</string>
     <string name="settings_directions_same_as_app">Identique à l\'application</string>
     <string name="settings_directions_language_hint">Langue dans laquelle les virages sont affichés et annoncés. Sélectionne une voix correspondante dans la bibliothèque de voix.</string>
@@ -1358,7 +1347,7 @@
     <string name="transit_notice_to_destination">Vers votre destination</string>
     <string name="transit_notice_next_is_yours">Sortez au prochain arrêt : %1$s</string>
     <string name="camera_badge_plate">Marqueur de caméra de plaque d\'immatriculation</string>
-    <string name="welcome_google_on_gives">Avis, photos, circulation en temps réel et Street View.</string>
+    <string name="welcome_google_on_gives">Circulation en temps réel, notes et horaires d’ouverture.</string>
     <string name="welcome_cameras_avoid">Contourner</string>
     <string name="bulk_select">Sélectionner des lieux</string>
     <string name="nav_voice_button">Directions annoncées : on, alertes uniquement ou off</string>
@@ -1462,7 +1451,7 @@
     <string name="welcome_google_title">Utiliser Google ?</string>
     <string name="welcome_google_intro">Vous pouvez apporter des changements plus tard dans les Paramètres, ou n\'en désactiver qu\'une partie.</string>
     <string name="welcome_google_on_sends">Les recherches et itinéraires passent par Google, sans compte.</string>
-    <string name="welcome_google_off_gives">Données ouvertes uniquement. Aucun avis, photos ou circulation en temps réel.</string>
+    <string name="welcome_google_off_gives">Données ouvertes uniquement. Ni circulation en temps réel ni notes.</string>
     <string name="settings_voice_mode_on">Activé</string>
     <string name="welcome_trips_intro">Conservé sur l\'appareil pour que vous puissiez rejouer un trajet ou le joindre à un rapport de bug. Rien ne quitte l\'appareil à moins que vous ne le partagiez.</string>
     <string name="welcome_trips_save">Sauvegarder mes trajets sur l\'appareil</string>

@@ -95,7 +95,6 @@
     <string name="settings_hide_adult">隐藏成人类别</string>
     <string name="settings_hide_adult_hint">开启后，在搜索结果和地图中隐藏酒吧、夜店、赌场、酒类商店及其他成人/夜生活场所。</string>
     <string name="settings_hide_external_links">隐藏网站和外部链接</string>
-    <string name="settings_hide_external_links_hint">开启后，地点页面不显示网站、街景以及预订/预约/下单按钮（不会打开任意外部网站）。</string>
     <string name="settings_offline">离线地图</string>
     <string name="settings_offline_hint">两种方式让 Vela 离线可用：保存您所在的区域应对短途出行，或在下方下载整个州或国家用于长途出行。</string>
     <string name="settings_offline_map_area">本地区域</string>
@@ -821,7 +820,6 @@
     <string name="settings_places_source_more">了解详情</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_source_more_title">Vela 的地点数据来自哪里</string>
-    <string name="settings_places_source_more_body">Vela 的地点数据来自 Overture Maps，这是一个由 Meta、Microsoft 等共同维护的开放商家数据集。Vela 通过自己的 GitHub 仓库提供该数据，因此您查看了哪里不会被 Meta 或 Google 获知。\n\n数据会随浏览逐步加载，也可随区域一起下载供离线使用。对于 Vela 尚无数据的区域，地图会回退到 Google。\n\n无论选择哪一项，搜索、地点详情、营业时间、评价和照片始终来自 Google。</string>
     <string name="settings_show_civic">公园、学校和公共场所</string>
     <string name="settings_show_civic_hint">非商家类的地点图标。关闭后仅显示商家。</string>
     <string name="settings_show_transit_stops">公交站点</string>
@@ -980,7 +978,6 @@
     <string name="settings_speeding_alert_hint">当您超过限速持续几秒后播报“您已超速”，减速后再次超速时会再播报一次。仅在已知限速（速度标记所显示的限速）的路段生效。默认关闭，需手动开启。</string>
     <string name="nav_speeding_alert">您已超速</string>
     <string name="settings_places_lookup">在 Google 上查询点按的地点</string>
-    <string name="settings_places_lookup_hint">点按某个地点会从 Google 获取它的营业时间、评价和照片，Vela 会记住匹配结果，下次点按即可立即显示。关闭后：点按的地点只显示 Vela 数据中已有的信息（名称、类型、地址、电话、网站），点按的内容不会发送给 Google。搜索和路线仍使用 Google。</string>
     <string name="routing_offer_title">为%1$s下载离线导航?</string>
     <string name="routing_offer_download">下载</string>
     <string name="routing_offer_body">下载该地区的道路、地点和地图,约 %1$s。重新规划更快,没有信号也能继续导航。下载内容可在设置的离线地图中管理。</string>
@@ -1033,17 +1030,12 @@
     <string name="settings_google_session">Google 会话</string>
     <string name="settings_block_google_telemetry">拦截 Google 页面遥测</string>
     <string name="settings_block_google_telemetry_hint">Google 的页面会自我汇报：日志 ping 以及账号栏的后台请求。Vela 显示的任何内容都不需要它们。默认会照常发送，因为从不发送这些请求的浏览器在 Google 看来不太像真人，而这正是决定您的会话是否会得到受限视图的因素之一。开启后，这些请求会直接在手机上应答，不再发出。</string>
-    <string name="settings_google_session_limited">目前 Google 向这部手机提供的是受限视图：每页照片更少，部分地点没有热门时段，“更多评价”也加载不出任何内容。通常过一段时间会自行恢复。全新的会话一开始也是受限的，所以新建会话很少有用。</string>
-    <string name="place_limited_view">Google 目前提供的是受限视图，因此这里可能缺少热门时段和更多评价。</string>
-    <string name="settings_google_session_hint">Google 通过 Cookie 识别这部手机，因此在其有效期内 Vela 查询的内容可以被关联在一起，尽管不涉及任何姓名或账号。开始新会话可以限制这种关联。新会话在一段时间内从 Google 获得的内容会较少（评价更少，部分地点缺少热门时段）。</string>
     <string name="settings_google_session_week">每周开始新会话（推荐）</string>
     <string name="settings_google_session_day">每天开始新会话</string>
     <string name="settings_google_session_launch">每次打开 Vela 时开始新会话（最私密）</string>
-    <string name="settings_google_session_launch_hint">代价：Google 会把每个会话都当作新访客，因此您大多只能得到受限视图（约五条评价，常常缺少热门时段）。地点加载会稍慢且更耗流量，因为新会话最初的响应内容会被删减，需要重新请求。Android 会在后台重启应用，因此一天之内可能产生多个新会话，而同一连接出现大量新访客可能会引来更多 Google 机器人验证。Google 仍能看到您的 IP 地址，短时间内来自同一连接的会话本来就能被关联起来。</string>
     <string name="settings_google_session_now">立即开始新会话</string>
     <string name="settings_google_session_done">已开始新的 Google 会话</string>
     <string name="settings_google_free">不经过 Google 使用 Vela</string>
-    <string name="settings_google_free_hint">不会向 Google 发送任何内容。搜索使用 OpenStreetMap 和您已下载的区域，地图上的地点来自 Vela 自己的数据，路线来自开放路线服务，没有实时路况。您将无法使用评价、照片、营业时间、实时到达时间、街景、公交路线和卫星近景；已下载的区域仍可完全离线使用。</string>
     <string name="settings_diag_redact_trips_hint">从诊断导出中隐去搜索、目的地、链接和地点名称，并将坐标取整到约 10 公里。时间、计数和错误会保留。分享的行程默认使用最大的裁剪距离。</string>
     <string name="settings_trip_more">此行程的更多操作</string>
     <string name="settings_trip_batch_title">分享所选行程</string>
@@ -1052,7 +1044,6 @@
     <string name="settings_trip_batch_left_out">因短于裁剪距离而未包含：%1$d 个。换用更小的距离也许能保留它们。</string>
     <string name="settings_trip_batch_none">所选行程都比裁剪距离短，没有可分享的内容。请换用更小的裁剪距离。</string>
     <string name="settings_trip_batch_confirm">分享 zip</string>
-    <string name="settings_installer_play">由 %1$s 安装。此安装已针对 Android Auto 设置；应用内更新会撤销这一设置，请通过同一安装程序更新。</string>
     <string name="settings_installer_none">侧载安装（未记录安装程序）。Android Auto 不会列出此安装。</string>
     <string name="settings_installer_other">由 %1$s 安装。Android Auto 不会列出此安装。</string>
     <string name="place_source_overture">Overture</string>
@@ -1320,7 +1311,6 @@
         <item quantity="other">此路线上有 %1$d 个摄像头</item>
     </plurals>
     <string name="settings_offline_cached_places">保留看过的地点供离线使用</string>
-    <string name="settings_offline_cached_places_hint">您联网时打开的每个地点都会连同当时加载的内容（详情、您看过的评价和照片）保存在本机，没有信号时也能打开。保留最新的 400 个，为期一个月。“清除历史记录”和“删除所有离线数据”会将其移除。</string>
     <string name="settings_offline_cached_places_clear">清除缓存的地点</string>
     <string name="settings_offline_cached_places_used">本机已存储 %1$s</string>
     <string name="settings_offline_cached_sv_used">街景：本机已存储 %1$s</string>
@@ -1394,5 +1384,4 @@
     <string name="trip_shortcut_add">添加到主屏幕</string>
     <string name="trip_shortcut_unsupported">此主屏幕不支持固定快捷方式</string>
     <string name="trip_shortcut_themed">匹配主题图标</string>
-    <string name="settings_places_source_note">无论选择哪一项，搜索或点按某个地点时，营业时间、评价和照片仍来自 Google。</string>
 </resources>

@@ -182,7 +182,6 @@
     <string name="settings_hide_adult">Skryť kategórie pre dospelých</string>
     <string name="settings_hide_adult_hint">Zapnuté = vo vyhľadávaní a na mape sa skryjú bary, kluby, kasína, obchody s alkoholom a ďalšie miesta pre dospelých či nočného života.</string>
     <string name="settings_hide_external_links">Skryť web a externé odkazy</string>
-    <string name="settings_hide_external_links_hint">Zapnuté = stránky miest nezobrazujú tlačidlá Web, Street View ani Rezervovať / Objednať (neotvárajú sa žiadne externé stránky).</string>
     <string name="settings_offline">Offline mapy</string>
     <string name="settings_offline_hint">Zvyčajne stačí uložiť okolie: celú mapu, adresy a miesta v okolí aj trasy. Celé štáty a krajiny sú na dlhé cesty bez signálu a sú veľké.</string>
     <string name="settings_offline_map_area">Táto oblasť (celá mapa)</string>
@@ -194,7 +193,6 @@
     <string name="settings_offline_places_with_downloads">Sťahovať aj miesta</string>
     <string name="settings_offline_places_with_downloads_hint">So stiahnutím regiónu sa stiahnu aj údaje o miestach z Vela, takže podniky na mape sa zobrazia aj bez signálu. Pri veľkom štáte je to asi pol gigabajtu. Vypnuté = miesta sa načítavajú iba online.</string>
     <string name="settings_offline_cached_places">Uchovať zobrazené miesta offline</string>
-    <string name="settings_offline_cached_places_hint">Každé miesto, ktoré otvoríte online, sa uloží v tomto telefóne aj s tým, čo sa preň načítalo (podrobnosti, recenzie a fotky, ktoré ste videli), takže sa otvorí aj bez signálu. Uchováva sa najnovších 400 miest počas jedného mesiaca. Vymazať históriu aj Odstrániť všetky offline údaje ich odstránia.</string>
     <string name="settings_offline_cached_places_clear">Vymazať uložené miesta</string>
     <string name="settings_offline_cached_places_used">\'V tomto telefóne je uložených %1$s\'</string>
     <string name="settings_offline_cached_sv_used">Street View: v tomto telefóne je uložených %1$s</string>
@@ -335,11 +333,9 @@
     <string name="settings_places_source_open_hint">Ikony pochádzajú z vlastných údajov Vela. Pri posúvaní mapy sa nikdy nekontaktuje Google a funguje to aj offline.</string>
     <string name="settings_places_source_google_hint">Ikony pochádzajú z Googlu. Pri každom posunutí mapy sa Googlu odošle poloha mapy a offline sa nič nezobrazí.</string>
     <string name="settings_places_source_both_hint">Ikony Vela a k tomu všetko, čo má Google navyše, keď prestanete posúvať mapu.</string>
-    <string name="settings_places_source_note">Pri vyhľadávaní alebo ťuknutí na miesto sa otváracie hodiny, recenzie a fotky aj tak načítajú z Googlu, nech zvolíte čokoľvek.</string>
     <string name="settings_places_source_more">Ďalšie informácie</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Vyhľadávať ťuknuté miesta v Googli</string>
-    <string name="settings_places_lookup_hint">Po ťuknutí na miesto sa z Googlu načítajú jeho otváracie hodiny, recenzie a fotky a Vela si zhodu zapamätá, takže ďalšie ťuknutie je okamžité. Vypnuté = ťuknuté miesto zobrazí len to, čo obsahujú údaje Vela (názov, typ, adresu, telefón, web), a o ťuknutí sa Google nič nedozvie. Vyhľadávanie a trasy stále používajú Google.</string>
     <string name="settings_places_source_more_title">Odkiaľ pochádzajú údaje o miestach vo Vela</string>
     <string name="settings_show_civic">Parky, školy a verejné miesta</string>
     <string name="settings_show_civic_hint">Ikony miest, ktoré nie sú podniky. Vypnuté = zobrazia sa len podniky.</string>
@@ -385,13 +381,9 @@
     <string name="google_usage_kind_page">Stránky Google (%1$s)</string>
     <string name="google_usage_kind_other">Iné</string>
     <string name="settings_block_google_telemetry_hint">Stránky Google o sebe podávajú hlásenia: záznamové signály a volania na pozadí z lišty účtu. Nič z toho, čo Vela zobrazuje, ich nepotrebuje. Predvolene sa odosielajú, pretože prehliadač, ktorý ich nikdy neodošle, pôsobí pre Google menej ako človek, a to čiastočne rozhoduje o tom, či vaša relácia dostane obmedzené zobrazenie. Ak to zapnete, odpovie na ne priamo telefón.</string>
-    <string name="settings_google_session_limited">Google momentálne poskytuje tomuto telefónu obmedzené zobrazenie: menej fotiek na stránke, pri niektorých miestach chýba vyťaženosť a tlačidlo Ďalšie recenzie nič nenačíta. Zvyčajne sa to po čase samo upraví. Úplne nová relácia je spočiatku tiež obmedzená, takže založenie novej zriedka pomôže.</string>
-    <string name="place_limited_view">Google momentálne poskytuje obmedzené zobrazenie, takže tu môže chýbať vyťaženosť a ďalšie recenzie.</string>
-    <string name="settings_google_session_hint">Google si tento telefón pamätá podľa súboru cookie, takže to, čo Vela počas jeho platnosti vyhľadá, sa dá navzájom prepojiť, aj keď bez mena či účtu. Založením novej relácie to obmedzíte. Nová relácia dostane od Googlu istý čas skrátené zobrazenie (menej recenzií, pri niektorých miestach chýba vyťaženosť).</string>
     <string name="settings_google_session_week">Založiť novú každý týždeň (odporúčané)</string>
     <string name="settings_google_session_day">Založiť novú každý deň</string>
     <string name="settings_google_session_launch">Založiť novú pri každom otvorení Vela (najvyššie súkromie)</string>
-    <string name="settings_google_session_launch_hint">Čo to stojí: Google považuje každú reláciu za nového návštevníka, takže väčšinou dostanete skrátené zobrazenie (asi päť recenzií, často chýba vyťaženosť). Miesta sa načítavajú o niečo pomalšie a spotrebujú viac dát, pretože prvé odpovede pre novú reláciu prichádzajú skrátené a žiadajú sa znova. Android reštartuje aplikácie na pozadí, takže to môže znamenať aj niekoľko nových relácií denne, a veľa nových návštevníkov z jedného pripojenia môže vyvolať častejšie kontroly Googlu proti robotom. Google navyše stále vidí vašu IP adresu, ktorá relácie z jedného pripojenia v krátkom čase aj tak prepojí.</string>
     <string name="settings_google_session_now">Založiť novú reláciu teraz</string>
     <string name="settings_google_session_done">Nová relácia Google bola založená</string>
     <string name="settings_clear_history">Vymazať históriu</string>
@@ -402,7 +394,6 @@
     <string name="settings_clear_history_done">História bola vymazaná</string>
     <string name="settings_privacy_button">Aké údaje dostáva Google</string>
     <string name="settings_google_free">Používať Vela bez Googlu</string>
-    <string name="settings_google_free_hint">Googlu sa neodosiela nič. Vyhľadávanie používa OpenStreetMap a vaše stiahnuté regióny, miesta na mape pochádzajú z vlastných údajov Vela a trasy z otvoreného plánovača bez aktuálnej dopravnej situácie. Prídete o recenzie, fotky, otváracie hodiny z Googlu, aktuálne časy príchodu, Street View a podrobné satelitné snímky. Spoje verejnej dopravy pochádzajú z otvoreného plánovača. Stiahnuté regióny stále fungujú úplne offline.</string>
     <string name="settings_diagnostics">Diagnostika</string>
     <string name="settings_diagnostics_hint">Predvolene vypnuté. Ak je zapnuté, Vela uchováva krátky lokálny záznam, ktorý môžete exportovať a poslať vývojárovi. Nič sa nenahráva a vypnutím sa záznam vymaže.</string>
     <string name="settings_share_diagnostics">Zdieľať diagnostiku</string>
@@ -471,7 +462,6 @@
     <string name="donate_no_browser">Nie je nainštalovaný prehliadač na otvorenie stránky s príspevkami</string>
     <string name="settings_version">Verzia</string>
     <string name="settings_version_line">Vela %1$s (zostava %2$d)</string>
-    <string name="settings_installer_play">Nainštalované cez %1$s. Táto inštalácia je pripravená pre Android Auto; aktualizácia v aplikácii by to zrušila, preto aktualizujte cez rovnaký inštalátor.</string>
     <string name="settings_installer_started_by">Inštaláciu spustila aplikácia %1$s, čo kontrolujú novšie verzie Android Auto.</string>
     <string name="settings_installer_none">Nainštalované ručne (bez zaznamenaného inštalátora). Android Auto túto inštaláciu nezobrazí.</string>
     <string name="settings_installer_other">Nainštalované cez %1$s. Android Auto túto inštaláciu nezobrazí.</string>
@@ -757,10 +747,10 @@
     <string name="welcome_google_title">Používať Google?</string>
     <string name="welcome_google_intro">Neskôr to môžete zmeniť v Nastaveniach alebo vypnúť len niektoré časti.</string>
     <string name="welcome_google_on_title">Používať Google</string>
-    <string name="welcome_google_on_gives">Recenzie, fotky, aktuálna premávka a Street View.</string>
+    <string name="welcome_google_on_gives">Aktuálna premávka, hodnotenia hviezdičkami a otváracie hodiny.</string>
     <string name="welcome_google_on_sends">Vyhľadávania a trasy idú do Googlu, bez účtu.</string>
     <string name="welcome_google_off_title">Bez Googlu</string>
-    <string name="welcome_google_off_gives">Iba otvorené údaje. Bez recenzií, fotiek a aktuálnej premávky.</string>
+    <string name="welcome_google_off_gives">Iba otvorené údaje. Bez aktuálnej premávky a hodnotení.</string>
     <string name="welcome_google_off_sends">Googlu sa neodosiela nič.</string>
     <string name="whatsnew_title">Novinky vo verzii %1$s</string>
     <string name="whatsnew_got_it">Rozumiem</string>
@@ -1516,6 +1506,5 @@
     <string name="place_avoid_short_ferries">Trajekty</string>
     <string name="place_avoid_short_cameras">Kamery</string>
     <string name="trip_shortcut_themed">Prispôsobiť tematickým ikonám</string>
-    <string name="settings_places_source_more_body">Údaje o miestach vo Vela pochádzajú z Overture Maps, otvorenej databázy podnikov, ktorú spravujú Meta, Microsoft a ďalší, a z AllThePlaces, ktoré zbiera pobočky reťazcov z ich vlastných vyhľadávačov predajní. OpenStreetMap pritom opravuje, kde sa ktorý obchod skutočne nachádza. Vela tieto tri zdroje spája do mapových dlaždíc a poskytuje ich zo svojho repozitára na GitHube, takže informácie o tom, kam sa pozeráte, sa nedostanú k Mete ani Googlu.\n\nÚdaje sa načítavajú počas prezerania mapy a sťahujú sa spolu s regiónom na offline použitie. Tam, kde Vela pre oblasť zatiaľ nemá údaje, mapa použije Google.\n\nVyhľadávanie, podrobnosti o mieste, otváracie hodiny, recenzie a fotky vždy pochádzajú z Googlu, nech zvolíte čokoľvek.</string>
     <string name="update_car_body">Vela bola nainštalovaná spôsobom, ktorý Android Auto akceptuje. Ak túto aktualizáciu nainštalujete tu, tento spôsob sa nahradí a auto prestane Vela zobrazovať, kým súbor nenainštalujete nástrojom, ktorý ste použili prvýkrát (AAEnabler, King Installer).\n\nAk chcete, aby Vela v aute fungovala aj naďalej, uložte súbor a nainštalujte ho týmto spôsobom.</string>
 </resources>

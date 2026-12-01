@@ -113,7 +113,6 @@
     <string name="settings_hide_adult">Felnőtt kategóriák elrejtése</string>
     <string name="settings_hide_adult_hint">Be = elrejti a bárokat, klubokat, kaszinókat, italboltokat és más felnőtt/éjszakai szórakozóhelyeket a keresésből és a térképről.</string>
     <string name="settings_hide_external_links">Weboldal és külső linkek elrejtése</string>
-    <string name="settings_hide_external_links_hint">Be = a helyoldalak nem mutatják a Weboldal, Utcakép vagy Foglalás/Rendelés gombokat (nincs tetszőleges külső oldal megnyitása).</string>
     <string name="settings_offline">Offline térképek</string>
     <string name="settings_offline_hint">Kétféleképp mehetsz offline. Mentsd el a jelenlegi területedet a teljes térképhez itt, vagy egy egész államot/országot lent az útvonaltervezéshez és kereséshez a teljes területén.</string>
     <string name="settings_offline_map_area">Ez a terület (teljes térkép)</string>
@@ -182,18 +181,13 @@
     <string name="settings_google_session">Google-munkamenet</string>
     <string name="settings_block_google_telemetry">Google-oldalak telemetriájának tiltása</string>
     <string name="settings_block_google_telemetry_hint">A Google oldalai jelentenek magukról: naplózó pingek és a fióksáv háttérhívásai. Semmi, amit a Vela mutat, nem igényli őket. Alapból kimennek, mert egy böngésző, amely soha nem küldi el őket, kevésbé tűnik embernek a Google szemében, és ez is befolyásolja, hogy a munkameneted korlátozott nézetet kap-e. Kapcsold be, hogy inkább a telefon válaszoljon rájuk.</string>
-    <string name="settings_google_session_limited">A Google most korlátozott nézetet ad ennek a telefonnak: oldalanként kevesebb fotó, egyes helyeknél nincsenek népszerű időpontok, és a További vélemények nem tölt be semmit. Általában egy idő után magától megszűnik. Egy vadonatúj munkamenet is korlátozottan indul, így egy új indítása ritkán segít.</string>
-    <string name="place_limited_view">A Google most korlátozott nézetet mutat, ezért a népszerű időpontok és a további vélemények hiányozhatnak itt.</string>
-    <string name="settings_google_session_hint">A Google egy sütivel ismeri fel ezt a telefont, így amit a Vela a süti élettartama alatt lekérdez, összekapcsolható, név vagy fiók nélkül is. Egy új munkamenet indítása ezt korlátozza. Egy új munkamenet egy ideig rövidebb nézetet kap a Google-tól (kevesebb vélemény, egyes helyeknél hiányoznak a népszerű időpontok).</string>
     <string name="settings_google_session_week">Új indítása hetente (ajánlott)</string>
     <string name="settings_google_session_day">Új indítása naponta</string>
     <string name="settings_google_session_launch">Új indítása a Vela minden megnyitásakor (legprivátabb)</string>
-    <string name="settings_google_session_launch_hint">Az ára: a Google minden munkamenetet új látogatóként kezel, így többnyire a rövidebb nézetét kapod (kb. öt vélemény, a népszerű időpontok gyakran hiányoznak). A helyek kicsit lassabban töltődnek be és több adatot használnak, mert egy új munkamenet első válaszai csonkítva érkeznek, és újra le kell kérni őket. Az Android a háttérben újraindítja az appokat, így ez naponta több új munkamenetet is jelenthet, és sok új látogató egyetlen kapcsolatról több robotellenőrzést válthat ki a Google-nál. A Google továbbra is látja az IP-címedet, ami rövid időn belül amúgy is összeköti az egy kapcsolatról érkező munkameneteket.</string>
     <string name="settings_google_session_now">Új munkamenet indítása most</string>
     <string name="settings_google_session_done">Új Google-munkamenet elindítva</string>
     <string name="settings_privacy_button">Milyen adatot kap a Google</string>
     <string name="settings_google_free">Vela használata Google nélkül</string>
-    <string name="settings_google_free_hint">Semmi nem kerül a Google-hoz. A keresés az OpenStreetMapet és a letöltött régióidat használja, a térképen lévő helyek a Vela saját adataiból jönnek, az útvonalak pedig a nyílt útvonaltervezőtől, élő forgalom nélkül. Elveszíted a véleményeket, fotókat, nyitvatartást, élő érkezési időket, az Utcaképet, a tömegközlekedési útvonalakat és a közeli műholdképeket; a letöltött régiók továbbra is teljesen offline működnek.</string>
     <string name="settings_diagnostics">Diagnosztika</string>
     <string name="settings_diagnostics_hint">Alapból kikapcsolva. Bekapcsolva a Vela egy rövid helyi naplót vezet, amit exportálhatsz és átadhatsz egy fejlesztőnek. Semmi nem kerül feltöltésre, és a kikapcsolás törli a naplót.</string>
     <string name="settings_share_diagnostics">Diagnosztika megosztása</string>
@@ -228,7 +222,6 @@
     <string name="donate_no_browser">Nincs telepített böngésző az adományozási oldal megnyitásához</string>
     <string name="settings_version">Verzió</string>
     <string name="settings_version_line">Vela %1$s (build %2$d)</string>
-    <string name="settings_installer_play">Telepítette: %1$s. Ez a telepítés Android Auto-hoz van beállítva; egy alkalmazáson belüli frissítés ezt visszacsinálná, ezért ugyanazzal a telepítővel frissíts.</string>
     <string name="settings_installer_none">Kézzel telepítve (nincs rögzített telepítő). Az Android Auto nem fogja listázni ezt a telepítést.</string>
     <string name="settings_installer_other">Telepítette: %1$s. Az Android Auto nem fogja listázni ezt a telepítést.</string>
     <string name="settings_version_copied">Verzió másolva</string>
@@ -862,9 +855,7 @@
     <string name="settings_places_source_more">Tudj meg többet</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Megkoppintott helyek keresése a Google-ben</string>
-    <string name="settings_places_lookup_hint">Egy helyre koppintva a Vela lekéri a nyitvatartását, véleményeit és fotóit a Google-től, és megjegyzi a találatot, így a következő koppintás azonnali. Ki = a megkoppintott hely csak azt mutatja, ami a Vela adatában szerepel (név, típus, cím, telefonszám, weboldal), és semmi nem jut el a koppintásról a Google-höz. A keresés és az útvonaltervezés továbbra is a Google-t használja.</string>
     <string name="settings_places_source_more_title">Honnan származik a Vela helyadata</string>
-    <string name="settings_places_source_more_body">A Vela helyadata az Overture Maps, egy nyílt üzleti adatbázis, amit a Meta, a Microsoft és mások tartanak karban. A Vela a saját GitHub-tárolójából szolgálja ki, így semmi nem jut el a Metához vagy a Google-höz arról, hol nézelődsz.\n\nBöngészés közben folyamatosan töltődik, és egy régióval együtt offline használatra is letölthető. Ahol a Velának még nincs adata egy területről, ott a térkép a Google-re vált vissza.\n\nA keresés, a helyek részletei, a nyitvatartás, a vélemények és a fotók mindig a Google-től jönnek, bármelyik lehetőséget választod.</string>
     <string name="settings_clear_history">Előzmények törlése</string>
     <string name="settings_clear_history_hint">Legutóbbi keresések, legutóbbi helyek, parkolási előzmények és rögzített utak. A mentett helyek és listák megmaradnak.</string>
     <string name="settings_clear_history_action">Törlés</string>
@@ -1220,7 +1211,6 @@
         <item quantity="other">%1$d kamera ezen az útvonalon</item>
     </plurals>
     <string name="settings_offline_cached_places">Megtekintett helyek megőrzése offline használatra</string>
-    <string name="settings_offline_cached_places_hint">Minden hely, amit online megnyitsz, megmarad ezen a telefonon azzal együtt, ami betöltődött hozzá (részletek, a látott vélemények és fotók), így térerő nélkül is megnyílik. A legújabb 400 marad meg, egy hónapig. Az Előzmények törlése és az Összes offline adat törlése eltávolítja őket.</string>
     <string name="settings_offline_cached_places_clear">Gyorsítótárazott helyek törlése</string>
     <string name="settings_offline_cached_places_used">%1$s tárolva ezen a telefonon</string>
     <string name="settings_offline_cached_sv_used">Utcakép: %1$s tárolva ezen a telefonon</string>
@@ -1289,5 +1279,4 @@
     <string name="trip_shortcut_add">Hozzáadás a kezdőképernyőhöz</string>
     <string name="trip_shortcut_unsupported">Ez a kezdőképernyő nem tud parancsikonokat kitűzni</string>
     <string name="trip_shortcut_themed">A témázott ikonokhoz igazítva</string>
-    <string name="settings_places_source_note">A keresés vagy egy helyre koppintás bármelyik beállításnál a Google-től kéri le a nyitvatartást, a véleményeket és a fotókat.</string>
 </resources>
