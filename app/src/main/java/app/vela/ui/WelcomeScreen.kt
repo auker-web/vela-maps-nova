@@ -5,6 +5,8 @@ import app.vela.ui.icons.SymOutlined
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.gestures.animateScrollBy
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
@@ -180,7 +182,7 @@ private fun WelcomeIntro(onNext: () -> Unit) {
                 stringResource(R.string.welcome_feature_open_source_body),
             )
             Spacer(Modifier.height(40.dp))
-            WelcomeButton(stringResource(R.string.welcome_get_started), onGetStarted = onNext)
+            WelcomeButton(stringResource(R.string.welcome_get_started), scroll = scroll, onGetStarted = onNext)
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -206,6 +208,7 @@ private fun GoogleChoice(
 ) {
     var useGoogle by rememberSaveable { mutableStateOf(true) }
     val scroll = rememberScrollState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val minH = LocalConfiguration.current.screenHeightDp.dp
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(
@@ -238,6 +241,7 @@ private fun GoogleChoice(
                 title = stringResource(R.string.welcome_google_on_title),
                 gives = stringResource(R.string.welcome_google_on_gives),
                 sends = stringResource(R.string.welcome_google_on_sends),
+                onUp = { scope.launch { scroll.animateScrollTo(0) } },
                 onClick = { useGoogle = true },
             )
             Spacer(Modifier.height(12.dp))
@@ -351,7 +355,7 @@ private fun CameraSwitch(label: String, checked: Boolean, onChange: (Boolean) ->
 /** One option: a radio mark, its name, what you get, and what Google sees. The whole card is the
  *  one focus stop, and the radio inside is display only. */
 @Composable
-private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: String, onClick: () -> Unit) {
+private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: String, onUp: (() -> Unit)? = null, onClick: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Surface(
         shape = shape,
@@ -364,6 +368,11 @@ private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: S
             .fillMaxWidth()
             .dpadHighlight(shape)
             .clip(shape)
+            // Nova: UP on the first answer also brings the page's title and question into view.
+            .onKeyEvent { ev ->
+                if (onUp != null && ev.key == Key.DirectionUp && ev.type == KeyEventType.KeyDown) onUp()
+                false
+            }
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
     ) {
         Row(
@@ -420,8 +429,17 @@ private fun VelaMark(size: androidx.compose.ui.unit.Dp) {
  *  dialog buttons), so this is a directly `.focusable()` box with OK via `.onKeyEvent` and touch
  *  via `pointerInput`, styled like the filled Button it replaces. */
 @Composable
-private fun WelcomeButton(label: String, autoFocus: Boolean = true, onGetStarted: () -> Unit) {
+private fun WelcomeButton(
+    label: String,
+    autoFocus: Boolean = true,
+    scroll: androidx.compose.foundation.ScrollState? = null,
+    onGetStarted: () -> Unit,
+) {
     val fr = remember { FocusRequester() }
+    // Nova: the intro opens scrolled to its button, and the button is the page's only focusable,
+    // so UP and DOWN scroll the page there (the title and tagline were unreadable on a keypad).
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val step = with(androidx.compose.ui.platform.LocalDensity.current) { 120.dp.toPx() }
     val dpadFirst = rememberDpadFirstDevice()
     LaunchedEffect(dpadFirst) {
         if (dpadFirst && autoFocus) repeat(40) {
@@ -440,6 +458,12 @@ private fun WelcomeButton(label: String, autoFocus: Boolean = true, onGetStarted
             .onKeyEvent { ev ->
                 if ((ev.key == Key.DirectionCenter || ev.key == Key.Enter) && ev.type == KeyEventType.KeyUp) {
                     onGetStarted(); true
+                } else if (scroll != null && (ev.key == Key.DirectionUp || ev.key == Key.DirectionDown)) {
+                    if (ev.type == KeyEventType.KeyDown) {
+                        val by = if (ev.key == Key.DirectionUp) -step else step
+                        scope.launch { scroll.animateScrollBy(by) }
+                    }
+                    true
                 } else {
                     false
                 }
