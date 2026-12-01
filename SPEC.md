@@ -6267,6 +6267,14 @@ to `filesDir/piper/<id>/`; the installed set is derived from the filesystem, so 
 download self-heals. The selection is `voice_model`, the speaker per voice `voice_speaker_<id>`.
 
 - R8 must keep `com.k2fsa.sherpa.onnx.**`: JNI resolves classes by original name.
+- The runtime ships for arm64-v8a and armeabi-v7a (`packaging.jniLibs` in `app/build.gradle.kts`).
+  The x86 and x86_64 copies are left out unless the build sets `-PneuralX86`. A process whose ABI
+  has no runtime, or whose voice failed to load, reports `NeuralSynth.unavailable`
+  (`PiperSynth.nativeRuntime` asks the class loader for `sherpa-onnx-jni`), and `VoiceGuide`
+  then speaks through the system TTS instead of staying silent.
+- Only `libonnxruntime.so` and `libsherpa-onnx-jni.so` are packaged; sherpa-onnx's C and C++
+  wrapper libraries are left out, since nothing loads them. OsmAnd's desktop Linux library
+  (`/osmand-linux-*.lib`) is left out of the APK as well.
 - `app/voice/PlaceDictionary` swaps the `en_dict` in an English voice's `espeak-ng-data` for the
   app's (`assets/pronunciation/en_dict`, 228 KB, version = the first 16 hex of its SHA-256)
   before the engine loads, once per voice and again when the asset changes. The voice's own file

@@ -498,7 +498,7 @@ class VoiceGuide @Inject constructor(
         val n = neural
         // Before the first drive nothing is initialized yet (init runs at Start) and [neural] is
         // the chosen voice; once a system engine is the active one, there is nothing to prepare.
-        if (muted || n == null || (currentEngine != null && !useNeural) ||
+        if (muted || n == null || n.unavailable || (currentEngine != null && !useNeural) ||
             !(n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))
         ) { onDone(); return }
         n.prepare(forSpeech(SpokenScript.forVoice(text, n.voiceLanguage ?: t, roadNameLatin)), onDone)
@@ -537,7 +537,7 @@ class VoiceGuide @Inject constructor(
         // read Russian" bug) — voiceLanguage==null means unknown → trust it (old behavior).
         // ...or when another INSTALLED voice speaks it (the phone switched to Russian mid-drive
         // with Irina installed): the synth swaps the loaded voice, the selection stays.
-        if (useNeural && n != null && (n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))) {
+        if (useNeural && n != null && !n.unavailable && (n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))) {
             // The neural synth fires onDone exactly ONCE per speak() (including aborted/
             // interrupted utterances — PiperSynth's finally), so the refcount balances without
             // any interrupt special-casing. Do NOT reset the count here: the interrupted

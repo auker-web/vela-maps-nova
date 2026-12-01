@@ -12,6 +12,11 @@ interface NeuralSynth {
     /** True once the model is loaded and it can actually produce audio. */
     val ready: Boolean
 
+    /** True when this synth cannot produce audio on this install: its native runtime is not in the
+     *  package for the process's ABI, or the voice model failed to load. [VoiceGuide] then speaks
+     *  through the system TTS, so guidance is never silent. */
+    val unavailable: Boolean get() = false
+
     /** The language code of the currently-selected voice ("en", "ru", "fr", …), or null if unknown.
      *  A Piper voice is a single-language model — reading another language's text through it is
      *  gibberish — so [VoiceGuide] compares this to the language the nav text is generated in and

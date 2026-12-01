@@ -209,16 +209,27 @@ android {
         buildConfig = true
     }
     packaging {
-        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // OsmAnd's router jar carries its desktop Linux x86-64 native library (25 MB, 9.7 MB
+            // packed). No Android process can load it and no class names it.
+            excludes += "/osmand-linux-*.lib"
+        }
         // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
-        // for all 4 ABIs; Vela targets arm64 phones, so drop the other ABIs' copies — they'd add
-        // ~65 MB for no device we support. MapLibre and other libs stay multi-ABI (untouched).
+        // for all 4 ABIs. Nova keeps arm64-v8a and armeabi-v7a: keypad phones run 32-bit ARM
+        // processes, and without the runtime the downloaded voice cannot play. The x86 copies
+        // (about 41 MB each) stay out unless -PneuralX86 is set, for an emulator test.
         jniLibs {
-            excludes += listOf(
-                "**/armeabi-v7a/libonnxruntime.so", "**/armeabi-v7a/libsherpa-onnx*.so",
-                "**/x86/libonnxruntime.so", "**/x86/libsherpa-onnx*.so",
-                "**/x86_64/libonnxruntime.so", "**/x86_64/libsherpa-onnx*.so",
-            )
+            // sherpa-onnx's C and C++ wrapper libraries are for native callers; the JNI library
+            // that the Kotlin API loads links only libonnxruntime.so. Dropping them saves ~3.4 MB
+            // per chip with no change to voice or speech input.
+            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
+            if (!project.hasProperty("neuralX86")) {
+                excludes += listOf(
+                    "**/x86/libonnxruntime.so", "**/x86/libsherpa-onnx*.so",
+                    "**/x86_64/libonnxruntime.so", "**/x86_64/libsherpa-onnx*.so",
+                )
+            }
             // The all-in-one APK carries Cronet for ARM only (2026-09-23): x86 emulators and
             // Chromebooks still install and run it, and their Google requests stay on OkHttp
             // (CronetHolder fails to load the library and GoogleTransport falls back). Saves

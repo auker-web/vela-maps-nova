@@ -60,6 +60,20 @@ class PiperSynth @Inject constructor(
     @Volatile private var tts: OfflineTts? = null
     @Volatile private var track: AudioTrack? = null
     @Volatile private var loadFailed = false
+
+    /** The sherpa-onnx runtime is in the package for this process's ABI. A build without it for the
+     *  ABI the phone runs (a 32-bit process, a system image that put the app on a 32-bit ABI) cannot
+     *  load any voice, so guidance goes to the system TTS instead of staying silent. */
+    private val nativeRuntime: Boolean by lazy {
+        val found = runCatching {
+            (context.classLoader as? dalvik.system.BaseDexClassLoader)?.findLibrary("sherpa-onnx-jni") != null
+        }.getOrDefault(false)
+        if (!found) Log.w(TAG, "no sherpa-onnx runtime for ${android.os.Build.SUPPORTED_ABIS.joinToString()} " +
+            "(nativeLibraryDir=${context.applicationInfo.nativeLibraryDir}); guidance uses the system voice")
+        found
+    }
+
+    override val unavailable: Boolean get() = !nativeRuntime || loadFailed
     @Volatile private var generation = 0
 
     init {
@@ -141,7 +155,7 @@ class PiperSynth @Inject constructor(
         // No `tts != null` short-circuit: ensureLoaded must be able to REBUILD when the selected voice
         // changed. It's idempotent per-voice (returns the current engine when the right voice is up), so
         // a warm-up on the already-loaded voice is a cheap no-op.
-        if (loadFailed || !VelaPiper.isReady(context)) return
+        if (loadFailed || !nativeRuntime || !VelaPiper.isReady(context)) return
         // BACKGROUND priority while warming (see AsrRecognizer.warmUp: the load competed with the
         // map's render thread at launch). The worker is also the thread that speaks, so a prompt
         // queued behind a slow background load raises it back ([speak] calls [boostBackground]).
