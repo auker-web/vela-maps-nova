@@ -4183,10 +4183,10 @@ index 0480f517..9ca6b289 100644
  
  ## Updates and install
 diff --git a/README.md b/README.md
-index 8cebf0eb..1ae2d70a 100644
+index 8cebf0eb..86d11d50 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,3 +1,47 @@
+@@ -1,3 +1,48 @@
 +# Vela Maps (Nova build)
 +
 +A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** (this build: `0.5.2958-nova.4`) by PimpinPumpkin and the Vela contributors
@@ -4207,6 +4207,7 @@ index 8cebf0eb..1ae2d70a 100644
 +- **About > Source code** links to this repository (GPLv3 source offer).
 +- **Keypad phones (0.5.2958-nova.4)**: the keypad map layout is on from the first launch (2/4/6/8 pan, 1/3 zoom, 7/9 rotate, 5 selects), * zooms out and # zooms in, the left soft key opens search and the right soft key goes back. Buttons, chips, switches and tabs now show the orange focus ring, and Right on a search result reaches its Directions, Call and Website buttons. Two touch-only settings (two-finger tilt, buttons instead of swipes) are gone. A route opened from another app's navigation link puts the first arrow key on the Drive tab of the route chooser, as directions started inside the app do, and starting navigation no longer waits on Android's foreground service deadline, which could raise an "app not responding" on a slow phone. Text and button sizes are unchanged.
 +- **Voice on 32-bit phones (0.5.2958-nova.4)**: the 32-bit ARM APK now carries the voice runtime, so a downloaded Vela voice can play in a 32-bit process such as on the E4830, including when Vela is installed as a system app (tested in an Android 10 emulator). If the runtime is ever missing, Vela falls back to the phone's text-to-speech instead of staying silent. See [docs/system-app.md](docs/system-app.md).
++- **Smaller APK (0.5.2958-nova.4)**: the 32-bit ARM APK is about 8 MB smaller (about 46 MB, down from 54 MB). It leaves out data the app never reads (OsmAnd's world-regions index, unused OsmAnd map styles, library source files), and the bundled Google Sans Flex has three unused axes pinned, with the same look. Vela's own voice is unchanged. The Kyocera E4830 and E4811 (DuraXV Extreme+) both run 32-bit ARM apps, so the `armeabi-v7a` APK is the one for both; see [docs/system-app.md](docs/system-app.md).
 +- Package name is `app.vela.nova` (installs next to upstream Vela). App name and version (0.5.2958) are unchanged.
 +- The upstream GitHub Actions workflows and funding/dependabot files were removed from this fork.
 +
@@ -4235,7 +4236,7 @@ index 8cebf0eb..1ae2d70a 100644
  
  <img src="docs/logo.svg" width="120" alt="Vela Maps logo">
 diff --git a/SPEC.md b/SPEC.md
-index 37510735..4bae7b20 100644
+index 37510735..68babf35 100644
 --- a/SPEC.md
 +++ b/SPEC.md
 @@ -6267,6 +6267,14 @@ to `filesDir/piper/<id>/`; the installed set is derived from the filesystem, so
@@ -4253,7 +4254,17 @@ index 37510735..4bae7b20 100644
  - `app/voice/PlaceDictionary` swaps the `en_dict` in an English voice's `espeak-ng-data` for the
    app's (`assets/pronunciation/en_dict`, 228 KB, version = the first 16 hex of its SHA-256)
    before the engine loads, once per voice and again when the asset changes. The voice's own file
-@@ -6842,6 +6850,15 @@ announces the turn without the street. The banner, the step list and the road pi
+@@ -6652,6 +6660,9 @@ reuses it.
+   `res/font`, license in `assets/licenses`), the system font (pref `ui_font_system`), or a
+   user file (`filesDir/fonts/ui.ttf`), through `velaTypography(family)`. Scripts Flex lacks
+   fall through to the system font.
++  The bundled file has the wdth, GRAD and ROND axes pinned at their defaults (100, 0, 0),
++  which the app never changes; opsz, wght and slnt stay variable. That cuts it from 4.2 MB to
++  0.6 MB and draws the same pixels.
+ 
+ #### Browse map
+ 
+@@ -6842,6 +6853,15 @@ announces the turn without the street. The banner, the step list and the road pi
    undoes the rewrite. `consolidateExits` does. The traffic-light cue is added at speak time to
    whichever form is spoken (`NavEngine.lightLead`). `SpokenRoadNamesTest` pins both.
  
@@ -4269,7 +4280,7 @@ index 37510735..4bae7b20 100644
  #### Live update notification
  
  On API 36 and above the nav notification asks to be promoted to a live update
-@@ -6900,6 +6917,15 @@ The whole UI works with a five-key D-pad and no touchscreen.
+@@ -6900,6 +6920,15 @@ The whole UI works with a five-key D-pad and no touchscreen.
    `map_key_rotate_cw` and `map_key_select`. Giving a key to one action takes it from any other.
    "Use the keypad layout" sets 1 zoom out, 3 zoom in, 2 pan up, 8 pan down, 4 pan left, 6 pan
    right, 7 rotate clockwise, 9 rotate counterclockwise and 5 select.
@@ -4286,32 +4297,52 @@ index 37510735..4bae7b20 100644
    showing. A printing key is offered after `super`, so a text field keeps it. A non-printing key
    is offered before. The arrows, OK, Enter, Back, Home, Menu and Power cannot be assigned.
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index c2d0ed45..33b99cb1 100644
+index c2d0ed45..1a18c269 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -209,16 +209,27 @@ android {
+@@ -209,16 +209,47 @@ android {
          buildConfig = true
      }
      packaging {
 -        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+-        // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
+-        // for all 4 ABIs; Vela targets arm64 phones, so drop the other ABIs' copies — they'd add
+-        // ~65 MB for no device we support. MapLibre and other libs stay multi-ABI (untouched).
+-        jniLibs {
 +        resources {
 +            excludes += "/META-INF/{AL2.0,LGPL2.1}"
 +            // OsmAnd's router jar carries its desktop Linux x86-64 native library (25 MB, 9.7 MB
 +            // packed). No Android process can load it and no class names it.
 +            excludes += "/osmand-linux-*.lib"
-+        }
-         // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
--        // for all 4 ABIs; Vela targets arm64 phones, so drop the other ABIs' copies — they'd add
--        // ~65 MB for no device we support. MapLibre and other libs stay multi-ABI (untouched).
-+        // for all 4 ABIs. Nova keeps arm64-v8a and armeabi-v7a: keypad phones run 32-bit ARM
-+        // processes, and without the runtime the downloaded voice cannot play. The x86 copies
-+        // (about 41 MB each) stay out unless -PneuralX86 is set, for an emulator test.
-         jniLibs {
--            excludes += listOf(
++            // OsmAnd's world-regions index (7.4 MB, 5.3 MB packed). Only OsmandRegions.prepareFile
++            // reads it, by copying it to regions.ocbf in the working directory, which is / and
++            // read-only on Android. ObfRouteEngine installs a regions stub that never calls it.
++            excludes += "/net/osmand/map/regions.ocbf"
++            // OsmAnd's map styles. Only default.render.xml is read (route statistics), and it
++            // depends on no other style.
+             excludes += listOf(
 -                "**/armeabi-v7a/libonnxruntime.so", "**/armeabi-v7a/libsherpa-onnx*.so",
 -                "**/x86/libonnxruntime.so", "**/x86/libsherpa-onnx*.so",
 -                "**/x86_64/libonnxruntime.so", "**/x86_64/libsherpa-onnx*.so",
--            )
++                "/net/osmand/render/*.addon.render.xml", "/net/osmand/render/LightRS.render.xml",
++                "/net/osmand/render/Topo-map-assimilation.render.xml",
++                "/net/osmand/render/Touring-view_(more-contrast-and-details).render.xml",
++                "/net/osmand/render/UniRS.render.xml", "/net/osmand/render/desert.render.xml",
++                "/net/osmand/render/mapnik.render.xml", "/net/osmand/render/marine.render.xml",
++                "/net/osmand/render/nautical.render.xml", "/net/osmand/render/offroad.render.xml",
++                "/net/osmand/render/osm-carto.render.xml", "/net/osmand/render/regions.render.xml",
++                "/net/osmand/render/skimap.render.xml", "/net/osmand/render/snowmobile.render.xml",
++                "/net/osmand/render/standalone-template.render.xml", "/net/osmand/render/topo.render.xml",
+             )
++            // Trove's Java sources, and commons-codec's Beider-Morse rules (R8 drops the encoder
++            // that reads them).
++            excludes += listOf("/gnu/trove/*.java", "/gnu/trove/**/*.java", "/org/apache/commons/codec/language/bm/**")
++        }
++        // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
++        // for all 4 ABIs. Nova keeps arm64-v8a and armeabi-v7a: keypad phones run 32-bit ARM
++        // processes, and without the runtime the downloaded voice cannot play. The x86 copies
++        // (about 41 MB each) stay out unless -PneuralX86 is set, for an emulator test.
++        jniLibs {
 +            // sherpa-onnx's C and C++ wrapper libraries are for native callers; the JNI library
 +            // that the Kotlin API loads links only libonnxruntime.so. Dropping them saves ~3.4 MB
 +            // per chip with no change to voice or speech input.
@@ -6637,6 +6668,9 @@ index a1e74a78..ede1c467 100644
          val cid = cidOf(featureId) ?: return emptyList()
          return session {
              var reqId = ""
+diff --git a/app/src/main/res/font/google_sans_flex.ttf b/app/src/main/res/font/google_sans_flex.ttf
+index 32fa9a00..7aaf372c 100644
+Binary files a/app/src/main/res/font/google_sans_flex.ttf and b/app/src/main/res/font/google_sans_flex.ttf differ
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
 index 3b82705e..51e952d6 100644
 --- a/app/src/main/res/values/strings.xml
@@ -7683,10 +7717,10 @@ index 9c2ded59..213c6f7b 100644
  | Transit route detail (`RouteDetailSheet`) | The back arrow | Back |
 diff --git a/docs/system-app.md b/docs/system-app.md
 new file mode 100644
-index 00000000..5d427d71
+index 00000000..a0903805
 --- /dev/null
 +++ b/docs/system-app.md
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,78 @@
 +# Installing Vela Nova as a system app
 +
 +Vela Nova runs as a normal app or as an app built into the system image (for example a phone
@@ -7695,7 +7729,20 @@ index 00000000..5d427d71
 +## Which APK
 +
 +Use the APK for the phone's chip. For the Kyocera E4830 and other keypad phones that run 32-bit
-+ARM apps, that is the `armeabi-v7a` APK. Since 0.5.2958-nova.4 it carries the voice runtime
++ARM apps, that is the `armeabi-v7a` APK. One `armeabi-v7a` APK covers both Kyocera models Nova
++targets:
++
++| Model | Name | Chip | Android | Apps run as |
++|---|---|---|---|---|
++| E4830 | DuraXE Epic (AT&T) | Qualcomm QM215 (Snapdragon 215), 64-bit Cortex-A53 cores | 10 | 32-bit ARM |
++| E4811 | DuraXV Extreme+ (Verizon) | MediaTek Helio A22 (MT6761), 64-bit Cortex-A53 cores | 10 | 32-bit ARM |
++
++Both chips can run 64-bit code, but both phones boot a 32-bit ARM kernel: in Kyocera's published
++kernel source the E4830 board config (`kc_defconfig`) and the E4811 board files
++(`mt6761-FLARE*`) exist only under `arch/arm`, not `arch/arm64`. A 32-bit kernel runs only 32-bit
++apps, so `arm64-v8a` libraries are dead weight there and an `arm64-v8a`-only APK would not
++install. To confirm on a phone: `adb shell getprop ro.product.cpu.abilist` should print
++`armeabi-v7a,armeabi` with nothing 64-bit. Since 0.5.2958-nova.4 it carries the voice runtime
 +(`libonnxruntime.so` and `libsherpa-onnx-jni.so`) for 32-bit ARM. Earlier Nova builds left it out,
 +so a downloaded Vela voice could not play in a 32-bit process. Navigation then stayed silent,
 +because the app still chose the downloaded voice.
@@ -7752,3 +7799,18 @@ index 00000000..5d427d71
 +```
 +
 +This is not needed for the app or the voice to work.
+diff --git a/scripts/build-map-fonts.sh b/scripts/build-map-fonts.sh
+index 1e86f83f..e05e7053 100755
+--- a/scripts/build-map-fonts.sh
++++ b/scripts/build-map-fonts.sh
+@@ -52,7 +52,9 @@ python3 "$HERE/composite_glyphs.py" omt noto fonts_mid
+ #    out under the "Roboto ..." folder names the composite script pairs with the Noto stacks.
+ #    Needs: pip install fonttools; npm install fontnik (in $WORK).
+ TTF="$HERE/../app/src/main/res/font/google_sans_flex.ttf"
+-AX="wdth=100 opsz=14 GRAD=0 ROND=0"
++# The bundled copy already has wdth, GRAD and ROND pinned at their defaults (100, 0, 0) to keep
++# the APK small, so only opsz is set here.
++AX="opsz=14"
+ fonttools varLib.instancer "$TTF" wght=400 slnt=0 $AX -o flex-regular.ttf
+ fonttools varLib.instancer "$TTF" wght=700 slnt=0 $AX -o flex-bold.ttf
+ fonttools varLib.instancer "$TTF" wght=400 slnt=-10 $AX -o flex-italic.ttf
