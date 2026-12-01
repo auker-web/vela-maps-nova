@@ -39,6 +39,30 @@ to copy them to `/system/app/VelaNova/lib/`. If your build process extracts them
 all of them for the chip, including `libonnxruntime.so` and `libsherpa-onnx-jni.so`. A partial
 `lib/` folder is the most likely way to lose the voice again.
 
+To check the APK before it goes into the image:
+
+```
+zipalign -c -p 4 VelaNova.apk
+aapt2 dump xmltree --file AndroidManifest.xml VelaNova.apk | grep extractNativeLibs
+unzip -v VelaNova.apk | grep '\.so'
+```
+
+`zipalign` should pass, `extractNativeLibs` should be `false`, and every `.so` should be listed as
+`Stored`, not `Defl:N`.
+
+The alternative, for an image build that wants the libraries outside the APK, is the usual
+`/system/app` layout. For the 32-bit ARM APK that is:
+
+```
+/system/app/VelaNova/VelaNova.apk
+/system/app/VelaNova/lib/arm/libonnxruntime.so
+/system/app/VelaNova/lib/arm/libsherpa-onnx-jni.so
+/system/app/VelaNova/lib/arm/...                  (every .so from the APK's lib/armeabi-v7a/)
+```
+
+Use `lib/arm64/` with the files from `lib/arm64-v8a/` for the 64-bit APK. Folders and files are
+mode 0755 and 0644, owned by root.
+
 ## Checking it
 
 After a reboot:
@@ -58,6 +82,22 @@ PiperSynth: spoke ...s audio ...
 
 If the runtime is missing for the process's chip, the log says `no sherpa-onnx runtime for ...`
 and Vela speaks through the phone's text-to-speech engine instead of staying silent.
+
+## The voice download
+
+The Vela voice is not in the APK. It downloads from Settings > Voice (about 67 MB) and then
+unpacks. On a 32-bit flip phone the unpack can take several minutes; the screen shows the percent
+and a Cancel button. The download is kept until the voice is installed, so a cancel, a failure or a
+closed app picks up where it stopped on the next try. A voice is only used once every one of its
+files has unpacked to its full size, and the app removes a half-finished one at startup. The
+voice model loads when a route opens, not when the app starts. If loading a voice ever takes the
+app down twice in a row, the app removes that voice and starts without it. Look for the lines
+under `adb logcat -s VelaVoiceInstall PiperSynth`.
+
+If the app will not start after a failed voice install on a build older than 0.5.2958-nova.5
+(versionCode 49621), clear its storage: Settings > Apps & notifications > Vela Maps > Storage >
+Clear storage. This works for a system app too; it removes Vela's saved places and settings, not
+the app.
 
 ## Optional: location permission by default
 
