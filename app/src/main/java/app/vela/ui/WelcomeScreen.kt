@@ -370,7 +370,7 @@ private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: S
             Modifier.padding(start = 8.dp, end = 18.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 10.dp))
+            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 10.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape))
             Column {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(2.dp))

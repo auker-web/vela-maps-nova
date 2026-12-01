@@ -105,7 +105,7 @@ fun StopsEditorSheet(
                     color = ink,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) {
                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
                 }
             }
@@ -236,7 +236,7 @@ fun StopsEditorSheet(
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Button(onClick = { onApply(order) }) {
+                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onApply(order) }) {
                     Text(stringResource(R.string.nav_done))
                 }
             }
@@ -294,7 +294,7 @@ fun TripEditorSheet(
                     color = ink,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) {
                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
                 }
             }
@@ -430,7 +430,7 @@ fun TripEditorSheet(
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Button(onClick = { onApply(order.map { it.point }) }, modifier = Modifier.focusRequester(doneFocus)) {
+                Button(onClick = { onApply(order.map { it.point }) }, modifier = Modifier.focusRequester(doneFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Text(stringResource(R.string.nav_done))
                 }
             }

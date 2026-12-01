@@ -285,7 +285,7 @@ private fun VoiceRow(
             }
             active -> {
                 DpadFocusHandoff(keeper)
-                IconButton(onClick = onDelete, modifier = Modifier.dpadFocusKept(keeper)) {
+                IconButton(onClick = onDelete, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_voice_row_remove, v.displayName), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -299,15 +299,15 @@ private fun VoiceRow(
                 val useDeleteFocus = remember { List(2) { FocusRequester() } }
                 FilledTonalButton(
                     onClick = onUse,
-                    modifier = Modifier.dpadFocusKept(keeper).dpadRowSibling(useDeleteFocus, 0),
+                    modifier = Modifier.dpadFocusKept(keeper).dpadRowSibling(useDeleteFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) { Text(stringResource(R.string.settings_voice_row_use)) }
-                IconButton(onClick = onDelete, modifier = Modifier.dpadRowSibling(useDeleteFocus, 1)) {
+                IconButton(onClick = onDelete, modifier = Modifier.dpadRowSibling(useDeleteFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_voice_row_remove, v.displayName), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             else -> {
                 DpadFocusHandoff(keeper)
-                FilledTonalButton(onClick = onDownload, enabled = !anyDownloading, modifier = Modifier.dpadFocusKept(keeper)) { Text(stringResource(R.string.settings_download)) }
+                FilledTonalButton(onClick = onDownload, enabled = !anyDownloading, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) { Text(stringResource(R.string.settings_download)) }
             }
         }
         LaunchedEffect(downloading, active, installed) { keeper.retarget() }

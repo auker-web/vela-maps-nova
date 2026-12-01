@@ -109,7 +109,7 @@ fun VelaMenuScope.toggleItem(text: String, checked: Boolean, onToggle: (Boolean)
         ) {
             Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(16.dp))
-            Switch(checked = checked, onCheckedChange = onToggle)
+            Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = onToggle)
         }
         return
     }
@@ -144,7 +144,7 @@ fun VelaMenuScope.toggleItem(text: String, checked: Boolean, onToggle: (Boolean)
     ) {
         Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(16.dp))
-        Switch(checked = checked, onCheckedChange = onToggle)
+        Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = onToggle)
     }
 }
 
@@ -156,7 +156,7 @@ fun VelaMenuScope.item(text: String, icon: ImageVector? = null, onClick: () -> U
     if (!dpad) {
         // Explicit themed ink: the popup's default let some items render full black next
         // to the app's softer text (the results Price/Sort menus, user 2026-07-11).
-        DropdownMenuItem(
+        DropdownMenuItem(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)),
             text = { Text(text, color = MaterialTheme.colorScheme.onSurface) },
             leadingIcon = icon?.let { { Icon(it, contentDescription = null) } },
             onClick = onClick,

@@ -974,7 +974,7 @@ fun PlaceSheet(
                     Icon(Sym.MyLocation, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(coords, style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.weight(1f))
-                    IconButton(onClick = {
+                    IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                         val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         cb.setPrimaryClip(ClipData.newPlainText("coordinates", coords))
                         Toast.makeText(context, context.getString(R.string.place_coordinates_copied), Toast.LENGTH_SHORT).show()
@@ -1249,7 +1249,7 @@ fun PlaceSheet(
                     Icon(Sym.Place, contentDescription = null, tint = dim, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(addr, style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.weight(1f))
-                    IconButton(onClick = {
+                    IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                         val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         cb.setPrimaryClip(ClipData.newPlainText("address", addr))
                         Toast.makeText(context, context.getString(R.string.place_address_copied), Toast.LENGTH_SHORT).show()
@@ -1552,12 +1552,12 @@ internal fun SaveToListSheet(
                             modifier = Modifier.weight(1f).dpadFieldEscape(),
                         )
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = { if (newName.isNotBlank()) { onCreateWith(newName.trim()); newName = ""; creating = false } }, enabled = newName.isNotBlank()) {
+                        Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { if (newName.isNotBlank()) { onCreateWith(newName.trim()); newName = ""; creating = false } }, enabled = newName.isNotBlank()) {
                             Text(stringResource(R.string.list_save))
                         }
                     }
                 } else {
-                    TextButton(onClick = { creating = true }, modifier = Modifier.padding(horizontal = 12.dp)) {
+                    TextButton(onClick = { creating = true }, modifier = Modifier.padding(horizontal = 12.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                         Icon(Sym.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(R.string.mapscreen_new_list))
@@ -1589,9 +1589,9 @@ private fun NoteEditorDialog(
                 Spacer(Modifier.height(16.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.list_cancel)) }
+                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.list_cancel)) }
                     Spacer(Modifier.width(4.dp))
-                    Button(onClick = { onSave(text.trim().ifBlank { null }) }) { Text(stringResource(R.string.list_save)) }
+                    Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onSave(text.trim().ifBlank { null }) }) { Text(stringResource(R.string.list_save)) }
                 }
             }
         }
@@ -1848,8 +1848,8 @@ fun DirectionsPanel(
                         label = { Text(eta ?: label) },
                         leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
                         shape = androidx.compose.foundation.shape.CircleShape,
-                        modifier = (if (mode == TravelMode.DRIVE) Modifier.focusRequester(dirAutoFocus) else Modifier)
-                            .semantics { contentDescription = if (eta != null) "$label, $eta" else label },
+                        modifier = ((if (mode == TravelMode.DRIVE) Modifier.focusRequester(dirAutoFocus) else Modifier)
+                            .semantics { contentDescription = if (eta != null) "$label, $eta" else label }).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                     )
                 }
             }
@@ -1877,7 +1877,7 @@ fun DirectionsPanel(
                         2 to R.string.place_transit_train,
                         3 to R.string.place_transit_tram,
                     ).forEach { (kind, label) ->
-                        FilterChip(
+                        FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = kind in transitPrefer,
                             onClick = { onTransitPrefer(if (kind in transitPrefer) transitPrefer - kind else transitPrefer + kind) },
                             label = { Text(stringResource(label)) },
@@ -1898,7 +1898,7 @@ fun DirectionsPanel(
                         2 to R.string.place_transit_fewer_transfers,
                         3 to R.string.place_transit_less_walking,
                     ).forEach { (pref, label) ->
-                        FilterChip(
+                        FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = transitRoutePref == pref,
                             onClick = { onTransitRoutePref(if (transitRoutePref == pref) 0 else pref) },
                             label = { Text(stringResource(label)) },
@@ -2012,7 +2012,7 @@ fun DirectionsPanel(
                             // One-shot ACTION chips, not selection state - a permanently
                             // unselected FilterChip read as unfilled/disabled next to the
                             // filled pills (user 2026-07-11); solid tonal fill, no border.
-                            FilterChip(
+                            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                                 selected = false,
                                 onClick = { onSearchAlongRoute(query) },
                                 border = null,
@@ -2042,12 +2042,12 @@ fun DirectionsPanel(
                 if (routes.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     Row(Modifier.padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Button(onClick = onStartNav, modifier = Modifier.weight(1f)) {
+                        Button(onClick = onStartNav, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                             Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                             Text(stringResource(R.string.place_start))
                         }
                         onSteps?.let {
-                            FilledTonalButton(onClick = it) {
+                            FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = it) {
                                 // Soft glyph ink: the solid List glyph at the label's own color
                                 // read darker than the word beside it (user 2026-07-11).
                                 Icon(
@@ -2074,7 +2074,7 @@ fun DirectionsPanel(
             app.vela.ui.SheetFold(startComposed, { ((160f - dirH.value) / 160f).coerceIn(0f, 1f) }) {
                 Button(
                     onClick = onStartNav,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) {
                     Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                     Text(stringResource(R.string.place_start))
@@ -2190,16 +2190,16 @@ internal fun DepartTimeChooser(
             // nothing is emitted until a picker confirms — the old flow fired a fetch on the
             // bare chip tap with an unpicked "now" (user 2026-07-11).
             val pill = androidx.compose.foundation.shape.CircleShape
-            FilterChip(selected = mode == 0, onClick = { mode = 0; emit() }, label = { Text(stringResource(R.string.place_leave_now)) }, shape = pill)
-            FilterChip(selected = mode == 1, onClick = { mode = 1; showTimePicker = true }, label = { Text(stringResource(R.string.place_depart_at)) }, shape = pill)
-            FilterChip(selected = mode == 2, onClick = { mode = 2; showTimePicker = true }, label = { Text(stringResource(R.string.place_arrive_by)) }, shape = pill)
-            if (isTransit) FilterChip(selected = mode == 3, onClick = { mode = 3; emit() }, label = { Text(stringResource(R.string.place_last_available)) }, shape = pill)
+            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 0, onClick = { mode = 0; emit() }, label = { Text(stringResource(R.string.place_leave_now)) }, shape = pill)
+            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 1, onClick = { mode = 1; showTimePicker = true }, label = { Text(stringResource(R.string.place_depart_at)) }, shape = pill)
+            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 2, onClick = { mode = 2; showTimePicker = true }, label = { Text(stringResource(R.string.place_arrive_by)) }, shape = pill)
+            if (isTransit) FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 3, onClick = { mode = 3; emit() }, label = { Text(stringResource(R.string.place_last_available)) }, shape = pill)
         }
         // Time + date fields for depart/arrive (Google-style: a time field AND a date field).
         if (mode == 1 || mode == 2) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = { showTimePicker = true }) { Text(time.format(fmt)) }
-                FilledTonalButton(onClick = { showDatePicker = true }) { Text(date.format(dateFmt)) }
+                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showTimePicker = true }) { Text(time.format(fmt)) }
+                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showDatePicker = true }) { Text(date.format(dateFmt)) }
             }
         }
 
@@ -2493,7 +2493,7 @@ fun TransitNavSheet(
                     else "${nav.stepIndex + 1} / ${itin.steps.size}",
                     style = MaterialTheme.typography.titleMedium, color = dim, modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onEnd) { Icon(Sym.Close, contentDescription = stringResource(R.string.place_close_directions), tint = dim) }
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onEnd) { Icon(Sym.Close, contentDescription = stringResource(R.string.place_close_directions), tint = dim) }
             }
             Spacer(Modifier.height(8.dp))
             // The legs scroll in all the room between the header and the buttons, so Back and Next
@@ -2521,12 +2521,12 @@ fun TransitNavSheet(
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FilledTonalButton(onClick = onBack, enabled = nav.stepIndex > 0, modifier = Modifier.weight(1f)) {
+                FilledTonalButton(onClick = onBack, enabled = nav.stepIndex > 0, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Text(stringResource(R.string.settings_back))
                 }
                 // The last card's button ends the guidance (issue #811): Next had nothing left
                 // to advance to and only said the arrival line again.
-                Button(onClick = if (nav.arrived) onEnd else onNext, modifier = Modifier.weight(1f)) {
+                Button(onClick = if (nav.arrived) onEnd else onNext, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Text(stringResource(if (nav.arrived) R.string.nav_done else R.string.transit_nav_next))
                 }
             }
@@ -2657,7 +2657,7 @@ private fun TransitRow(t: TransitItinerary, nowSec: Long, ink: Color, dim: Color
             HorizontalDivider(color = dim.copy(alpha = 0.25f))
             // Step-by-step guidance (Moovit-style) for this itinerary.
             if (t.steps.isNotEmpty()) {
-                Button(onClick = { onStartTransit(t) }, modifier = Modifier.fillMaxWidth()) {
+                Button(onClick = { onStartTransit(t) }, modifier = Modifier.fillMaxWidth().dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
                     Text(stringResource(R.string.place_start))
                 }
@@ -3506,7 +3506,7 @@ private fun PhotoGalleryContent(urls: List<String>, dates: List<String?>, start:
                 )
                 IconButton(
                     onClick = onDismiss,
-                    modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp),
+                    modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) {
                     Icon(Sym.Close, contentDescription = stringResource(R.string.place_close), tint = Color.White)
                 }
@@ -3691,7 +3691,7 @@ private fun PanelControls(
         Spacer(Modifier.width(6.dp))
         var sortOpen by remember { mutableStateOf(false) }
         Box {
-            IconButton(onClick = { sortOpen = true }) {
+            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { sortOpen = true }) {
                 Icon(Sym.Sort, contentDescription = stringResource(R.string.place_sort_reviews), tint = dim)
             }
             // Display label localizes; the SECOND element stays the English LOGIC KEY - onSort
@@ -3717,7 +3717,7 @@ private fun PanelControls(
     ) {
         items(chips.size) { i ->
             val c = chips[i]
-            FilterChip(
+            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 selected = selected == c.label,
                 onClick = { onChip(c.label) },
                 label = { Text(if (c.count != null) "${c.label}  ${c.count}" else c.label) },
@@ -3976,7 +3976,7 @@ private fun FullScreenReviewsContent(featureId: String, place: Place, ink: Color
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 ) {
-                    IconButton(onClick = onClose, modifier = Modifier.focusRequester(reviewsBackFocus)) {
+                    IconButton(onClick = onClose, modifier = Modifier.focusRequester(reviewsBackFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                         Icon(Sym.Close, contentDescription = stringResource(R.string.place_close), tint = ink)
                     }
                     Column(Modifier.weight(1f)) {
@@ -4877,7 +4877,7 @@ private fun PlaceTabRow(
                 "Menu" -> menuTabName ?: stringResource(R.string.place_tab_menu)
                 else -> key
             }
-            Tab(selected = i == selected, onClick = { onSelect(key) }, text = { Text(label, maxLines = 1, softWrap = false) })
+            Tab(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)), selected = i == selected, onClick = { onSelect(key) }, text = { Text(label, maxLines = 1, softWrap = false) })
         }
     }
     // Always the scrolling row, whose tabs are as wide as their labels (Google's layout). The

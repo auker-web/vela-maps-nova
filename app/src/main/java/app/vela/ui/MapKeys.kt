@@ -83,7 +83,17 @@ object MapKeys {
 
     fun init(context: Context) {
         val p = prefs(context)
-        for (a in Action.entries) codes.getValue(a).intValue = p.getInt(a.pref, 0)
+        // Nova is built for keypad phones: with no map key ever saved, the keypad layout is the
+        // default, so 1 to 9 move the map from the first launch. Clearing keys in Settings saves
+        // them as 0, which is kept.
+        if (Action.entries.none { p.contains(it.pref) }) {
+            val e = p.edit()
+            for (a in Action.entries) e.putInt(a.pref, KEYPAD[a] ?: 0)
+            e.apply()
+            for (a in Action.entries) codes.getValue(a).intValue = KEYPAD[a] ?: 0
+        } else {
+            for (a in Action.entries) codes.getValue(a).intValue = p.getInt(a.pref, 0)
+        }
         crosshair.value = p.getBoolean(CROSSHAIR_PREF, true)
     }
 
@@ -103,7 +113,11 @@ object MapKeys {
 
     /** The action [keyCode] is set to, or null. */
     fun actionFor(keyCode: Int): Action? =
-        if (keyCode == 0) null else codes.entries.firstOrNull { it.value.intValue == keyCode }?.key
+        if (keyCode == 0) null else codes.entries.firstOrNull { it.value.intValue == keyCode }?.key ?: FIXED[keyCode]
+
+    /** Keypad keys that zoom when no action has them: * out and # in, as on feature-phone maps.
+     *  Giving either key to an action in Settings takes it from here. */
+    private val FIXED = mapOf(KeyEvent.KEYCODE_STAR to Action.ZOOM_OUT, KeyEvent.KEYCODE_POUND to Action.ZOOM_IN)
 
     /** Keys that cannot be assigned: the app is driven with them. */
     fun assignable(keyCode: Int): Boolean = keyCode !in RESERVED && keyCode != KeyEvent.KEYCODE_UNKNOWN

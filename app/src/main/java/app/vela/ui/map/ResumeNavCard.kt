@@ -1,5 +1,6 @@
 package app.vela.ui.map
 
+import app.vela.ui.dpadHighlight
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,9 +52,9 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
                 style = MaterialTheme.typography.titleMedium,
             )
             Row(Modifier.align(Alignment.End).padding(top = 8.dp)) {
-                TextButton(onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
                 Spacer(Modifier.width(8.dp))
-                Button(onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
+                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
             }
         }
     }

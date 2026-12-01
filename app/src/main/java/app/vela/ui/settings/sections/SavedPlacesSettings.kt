@@ -70,7 +70,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             val savedFocus = remember { List(2) { FocusRequester() } }
             FilledTonalButton(
                 // The top focusable control: Back routes its DOWN here, UP from here goes back to Back.
-                modifier = topRow.dpadRowSibling(savedFocus, 0),
+                modifier = topRow.dpadRowSibling(savedFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 onClick = {
                     val intent = vm.exportSavedIntent()
                     if (intent != null) runCatching { context.startActivity(intent) }
@@ -79,7 +79,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             ) { Text(stringResource(R.string.settings_export)) }
             Spacer(Modifier.width(8.dp))
             FilledTonalButton(
-                modifier = Modifier.dpadRowSibling(savedFocus, 1),
+                modifier = Modifier.dpadRowSibling(savedFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 onClick = { launchImport(context) { importLauncher.launch(IMPORT_MIME) } },
             ) { Text(stringResource(R.string.settings_import)) }
         }
@@ -101,7 +101,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             // Same L/R sibling wiring as the saved-places pair above (issue #24).
             val listsFocus = remember { List(2) { FocusRequester() } }
             FilledTonalButton(
-                modifier = Modifier.dpadRowSibling(listsFocus, 0),
+                modifier = Modifier.dpadRowSibling(listsFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 onClick = {
                     val intent = vm.exportListsIntent()
                     if (intent != null) runCatching { context.startActivity(intent) }
@@ -110,7 +110,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             ) { Text(stringResource(R.string.settings_export)) }
             Spacer(Modifier.width(8.dp))
             FilledTonalButton(
-                modifier = Modifier.dpadRowSibling(listsFocus, 1),
+                modifier = Modifier.dpadRowSibling(listsFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 onClick = { launchImport(context) { listImportLauncher.launch(IMPORT_MIME) } },
             ) { Text(stringResource(R.string.settings_import)) }
         }

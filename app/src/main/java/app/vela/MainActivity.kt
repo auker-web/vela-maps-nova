@@ -171,6 +171,7 @@ class MainActivity : ComponentActivity() {
         val typing = event.isPrintingKey
         if (!typing && app.vela.ui.MapKeys.handle(event)) return true
         if (super.dispatchKeyEvent(event)) return true
+        if (app.vela.ui.SoftKeys.handle(event) { onBackPressedDispatcher.onBackPressed() }) return true
         return typing && app.vela.ui.MapKeys.handle(event)
     }
 

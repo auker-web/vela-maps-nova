@@ -112,14 +112,14 @@ Onboarding.openDonate(context)
         Row {
             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
                 FilledTonalButton(
-                    modifier = Modifier.dpadRowSibling(projFocus, 0),
+                    modifier = Modifier.dpadRowSibling(projFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                     onClick = { open(app.vela.core.config.VelaLinks.site()) },
                 ) { Text(stringResource(R.string.settings_project_site_button)) }
             }
             Spacer(Modifier.width(8.dp))
             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
                 FilledTonalButton(
-                    modifier = Modifier.dpadRowSibling(projFocus, 1),
+                    modifier = Modifier.dpadRowSibling(projFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                     onClick = { open(app.vela.core.config.VelaLinks.repo()) },
                 ) { Text(stringResource(R.string.settings_project_github_button)) }
             }

@@ -100,7 +100,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             GroupDivider()
             Spacer(Modifier.height(6.dp))
             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape, Modifier.padding(horizontal = 16.dp)) {
-                FilledTonalButton(onClick = {
+                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                     val intent = vm.diagShareIntent()
                     if (intent != null) runCatching { context.startActivity(intent) }
                     else android.widget.Toast.makeText(
@@ -143,7 +143,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
         if (app.vela.diag.NavTrace.enabled.value) {
             Spacer(Modifier.height(6.dp))
             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape, Modifier.padding(horizontal = 16.dp)) {
-                FilledTonalButton(onClick = {
+                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                     val intent = app.vela.diag.NavTrace.shareIntent(context)
                     if (intent != null) runCatching { context.startActivity(intent) }
                     else android.widget.Toast.makeText(
@@ -437,7 +437,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
                     FilledTonalButton(
-                        modifier = Modifier.dpadRowSibling(crashFocus, 0),
+                        modifier = Modifier.dpadRowSibling(crashFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                         onClick = {
                             app.vela.diag.CrashCatcher.shareIntent(context)?.let { runCatching { context.startActivity(it) } }
                         },
@@ -446,7 +446,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
                 Spacer(Modifier.width(8.dp))
                 DpadRingBox(androidx.compose.material3.ButtonDefaults.textShape) {
                     TextButton(
-                        modifier = Modifier.dpadRowSibling(crashFocus, 1),
+                        modifier = Modifier.dpadRowSibling(crashFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                         onClick = {
                             app.vela.diag.CrashCatcher.clear(context); crashReports = emptyList()
                         },
@@ -461,7 +461,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
                 Spacer(Modifier.height(4.dp))
                 Hint(stringResource(R.string.settings_crash_diag_offer))
                 DpadRingBox(androidx.compose.material3.ButtonDefaults.textShape) {
-                    TextButton(onClick = { showDiagConsent = true }) {
+                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showDiagConsent = true }) {
                         Text(stringResource(R.string.settings_crash_enable_diag))
                     }
                 }
@@ -587,11 +587,11 @@ private fun TripShareDialog(
                 }
             }
             Row {
-                TextButton(onClick = { runCatching { saver.launch(vm.tripFullFileName(meta)) } }) {
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { runCatching { saver.launch(vm.tripFullFileName(meta)) } }) {
                     Text(stringResource(R.string.settings_trip_save_phone))
                 }
                 // Still reachable, but it is the reach: this is the file that names your front door.
-                TextButton(onClick = {
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                     val intent = vm.exportTripIntent(meta)
                     if (intent != null) runCatching { context.startActivity(intent) }
                     else android.widget.Toast.makeText(
@@ -744,10 +744,10 @@ private fun TripBatchShareDialog(
                 }
             }
             Row {
-                TextButton(onClick = { runCatching { saver.launch(vm.tripsFullFileName()) } }) {
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { runCatching { saver.launch(vm.tripsFullFileName()) } }) {
                     Text(stringResource(R.string.settings_trip_save_phone))
                 }
-                TextButton(onClick = {
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                     onClose()
                     scope.launch {
                         val intent = withContext(Dispatchers.IO) { vm.shareFullTripsZipIntent(metas) }

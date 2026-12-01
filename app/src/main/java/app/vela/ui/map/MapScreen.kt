@@ -192,6 +192,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import app.vela.ui.dpadHighlight
 import app.vela.ui.dpadLongClick
 import app.vela.ui.dpadFieldEscape
@@ -1659,7 +1660,7 @@ fun MapScreen(
         if (!state.navigating && state.showSearchThisArea && state.selected == null && !searchOpen && !resultsShown) {
             ElevatedButton(
                 onClick = vm::searchThisArea,
-                modifier = Modifier
+                modifier = (Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
                     // Landscape with the results panel on the left: centered in the map beside it
@@ -1667,7 +1668,7 @@ fun MapScreen(
                     .padding(
                         start = if (landscapeChrome && state.results.isNotEmpty()) sidePanelWidthDp else 0.dp,
                         bottom = if (landscapeChrome && state.results.isNotEmpty()) 24.dp else 24.dp + chromeLift,
-                    ),
+                    )).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
             ) {
                 Icon(Sym.Refresh, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                 Text(stringResource(R.string.mapscreen_search_this_area))
@@ -3189,7 +3190,7 @@ private fun SearchResults(
                 ) {
                     if (mapLayers != null) Box {
                         var layerMenu by remember { mutableStateOf(false) }
-                        ElevatedFilterChip(
+                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = mapLayers.hidden.isNotEmpty(),
                             onClick = { layerMenu = true },
                             label = { Text(stringResource(R.string.mapscreen_layers_chip)) },
@@ -3206,7 +3207,7 @@ private fun SearchResults(
                     }
                     // A custom map's markers are not business listings: no hours, rating or price to filter by.
                     if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null }) {
-                    ElevatedFilterChip(
+                    ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                         selected = openOnly,
                         onClick = { openOnly = !openOnly; app.vela.ui.SearchActions.openNow?.invoke(openOnly) },
                         label = { Text(stringResource(R.string.mapscreen_filter_open_now)) },
@@ -3220,7 +3221,7 @@ private fun SearchResults(
                     // Sort: a menu (Relevance / Rating / Distance). LEFT of the filters like
                     // Google's results header (user 2026-07-13).
                     Box {
-                        ElevatedFilterChip(
+                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = sortMode > 0,
                             onClick = { sortMenu = true },
                             label = {
@@ -3246,7 +3247,7 @@ private fun SearchResults(
                     // Rating floor: a MENU of Google's tiers (3.5+/4.0+/4.5+) — the old fixed
                     // 4.0★ toggle couldn't say what it did or offer another bar.
                     Box {
-                        ElevatedFilterChip(
+                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = minRating > 0.0,
                             onClick = { ratingMenu = true },
                             label = { Text(if (minRating > 0.0) String.format(Locale.US, "%.1f+ ★", minRating) else stringResource(R.string.mapscreen_filter_rating)) },
@@ -3264,7 +3265,7 @@ private fun SearchResults(
                     }
                     // Price ceiling: a menu of the four levels instead of blind cycling.
                     Box {
-                        ElevatedFilterChip(
+                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                             selected = priceMax > 0,
                             onClick = { priceMenu = true },
                             label = { Text(if (priceMax == 0) stringResource(R.string.mapscreen_filter_price) else "≤ " + "$".repeat(priceMax)) },
@@ -3281,7 +3282,7 @@ private fun SearchResults(
                         }
                     }
                     // Wheelchair accessible — the one attribute filter the keyless response supports.
-                    ElevatedFilterChip(
+                    ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                         selected = accessibleOnly,
                         onClick = { accessibleOnly = !accessibleOnly },
                         label = { Text(stringResource(R.string.mapscreen_filter_accessible)) },
@@ -3353,7 +3354,7 @@ private fun SearchResults(
 
 /** One Google-style result card: photo strip, text block, action pills. Split out of
  *  SearchResults: the list body overflowed the 64KB per-method bytecode limit. */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun ResultPlaceCard(
     place: Place,
@@ -3375,10 +3376,20 @@ private fun ResultPlaceCard(
     val gallery = remember(place.id, place.photoUrls, photosOk) { if (photosOk) place.photoUrls.take(3) else emptyList() }
     // Google-style result card: photo strip FIRST (full-bleed), then the text
     // block, then the action pills. Cards breathe with a plain gap, no bars.
+    // D-pad: the card is one focus stop and its action pills sit inside it, where Up and Down
+    // never land. Right on the focused card steps into the pills, Directions first.
+    val cardFocusManager = LocalFocusManager.current
+    var cardFocused by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxWidth()
             .then(if (selected == true) Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)) else Modifier)
+            .onPreviewKeyEvent { e ->
+                cardFocused && e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown &&
+                    e.key == androidx.compose.ui.input.key.Key.DirectionRight &&
+                    cardFocusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Enter)
+            }
+            .onFocusChanged { cardFocused = it.isFocused }
             .dpadHighlight(RoundedCornerShape(6.dp))
             .combinedClickable(onClick = { onPick() }, onLongClick = onLongPress),
     ) {
@@ -4677,7 +4688,7 @@ private fun ChooseOnMapOverlay(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onCancel) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onCancel) {
                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel))
                 }
             }
@@ -4697,7 +4708,7 @@ private fun ChooseOnMapOverlay(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(bottom = 24.dp),
+                .padding(bottom = 24.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
         ) {
             Icon(Sym.Check, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
             Text(
@@ -5117,7 +5128,7 @@ private fun ShortcutCell(
         }
         if (place != null) {
             Box {
-                IconButton(onClick = { menu = true }, modifier = Modifier.size(28.dp)) {
+                IconButton(onClick = { menu = true }, modifier = Modifier.size(28.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(
                         Sym.MoreVert,
                         contentDescription = stringResource(R.string.mapscreen_edit_shortcut, label),
@@ -5182,7 +5193,7 @@ private fun ShortcutRow(
         if (place != null) {
             var menu by remember { mutableStateOf(false) }
             Box {
-                IconButton(onClick = { menu = true }) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { menu = true }) {
                     // Same ink as the row's text - the default LocalContentColor went near-black
                     // on the fixed sheet gray under some themes (user report).
                     Icon(
@@ -5251,7 +5262,7 @@ private fun SavedRow(
         )
         var menu by remember { mutableStateOf(false) }
         Box {
-            IconButton(onClick = { menu = true }) {
+            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { menu = true }) {
                 Icon(
                     Sym.MoreVert,
                     contentDescription = stringResource(R.string.mapscreen_saved_place_options),
@@ -5293,7 +5304,7 @@ private fun AssignBanner(kind: ShortcutKind, onCancel: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onCancel) { Text(stringResource(R.string.mapscreen_cancel)) }
+        TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onCancel) { Text(stringResource(R.string.mapscreen_cancel)) }
     }
 }
 
@@ -5518,7 +5529,7 @@ private fun SuggestionOverflow(
     val inList = place != null && lists.any { l -> l.places.any { it.matches(place.id, place.featureId) } }
     var showRename by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { onOpenChange(true) }) {
+        IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onOpenChange(true) }) {
             Icon(
                 Sym.MoreVert,
                 contentDescription = stringResource(R.string.mapscreen_suggestion_options),
@@ -5604,7 +5615,7 @@ private fun InfoCard(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onAction) { Text(actionLabel) }
+                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onAction) { Text(actionLabel) }
                     Spacer(Modifier.width(4.dp))
                     Button(
                         onClick = onPill,
@@ -5623,7 +5634,7 @@ private fun InfoCard(
                     Text(title, fontWeight = FontWeight.SemiBold, color = SheetPalette.ink(dark))
                     Text(body, style = MaterialTheme.typography.bodySmall, color = SheetPalette.dim(dark))
                 }
-                TextButton(onClick = onAction) { Text(actionLabel) }
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onAction) { Text(actionLabel) }
             }
         }
         if (autoMs != null) {
@@ -5745,7 +5756,7 @@ private fun UpdateCard(
             val plainNotes = remember(notes) { plainReleaseNotes(notes) }
             if (plainNotes.isNotEmpty() && downloadPct == null) {
                 var showNotes by remember { mutableStateOf(false) }
-                TextButton(onClick = { showNotes = !showNotes }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showNotes = !showNotes }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
                     Text(stringResource(if (showNotes) R.string.update_notes_hide else R.string.update_notes_show), style = MaterialTheme.typography.labelLarge)
                 }
                 if (showNotes) {
@@ -5774,7 +5785,7 @@ private fun UpdateCard(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
+                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
                     Spacer(Modifier.width(4.dp))
                     // A filled primary pill, same treatment as the dialogs' confirm button: the
                     // action reads by SHAPE and fill, not by text color alone (color-blind safe).
@@ -5835,11 +5846,11 @@ private fun NoticeCard(notice: Notice, onDismiss: () -> Unit, modifier: Modifier
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 notice.url?.let { url ->
-                    TextButton(onClick = {
+                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
                     }) { Text(stringResource(R.string.mapscreen_learn_more)) }
                 }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.mapscreen_dismiss)) }
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.mapscreen_dismiss)) }
             }
         }
     }
@@ -5909,7 +5920,7 @@ private fun FasterRouteCard(
             // user 2026-07-14); onSecondaryContainer is guaranteed against secondaryContainer. The
             // confirm is the app's filled primary pill, like the update card's, in the same color
             // as the countdown bar under it.
-            TextButton(
+            TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 onClick = onDismiss,
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSecondaryContainer),
             ) { Text(stringResource(R.string.mapscreen_no)) }
@@ -6271,7 +6282,7 @@ private fun ParkingHistorySheet(
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             } else {
-                                IconButton(onClick = { onDelete(entry) }) {
+                                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onDelete(entry) }) {
                                     Icon(Sym.Delete, contentDescription = stringResource(R.string.parking_history_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }

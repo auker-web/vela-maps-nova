@@ -99,7 +99,7 @@ internal fun BoxScope.LayersCorner(vm: MapViewModel, landscapeChrome: Boolean, d
             shadowElevation = 3.dp,
             modifier = Modifier.size(42.dp).dpadHighlight(CircleShape),
         ) {
-            IconButton(onClick = { open = true }) {
+            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { open = true }) {
                 Icon(
                     SymOutlined.Layers,
                     contentDescription = stringResource(R.string.map_layers),
@@ -308,7 +308,7 @@ private fun SwitchRow(text: String, checked: Boolean, onToggle: (Boolean) -> Uni
     ) {
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(12.dp))
-        Switch(checked = checked, onCheckedChange = null)
+        Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = null)
     }
 }
 

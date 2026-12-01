@@ -349,6 +349,13 @@ fun Modifier.dpadFieldEscape(): Modifier = composed {
  * (a teal ring on the teal ON-switch read as "green on green"). Overridable per call via ringColor. */
 private val DpadFocusRing = androidx.compose.ui.graphics.Color(0xFFFF6D00)
 
+/** The ring's width: 3 dp, and never under 3 physical pixels. On a 240 px keypad screen
+ *  [AdaptiveDensity] makes 3 dp two pixels, too thin to find at a glance. A border draws inside
+ *  the control's bounds, so a wider ring moves nothing. */
+@Composable
+private fun ringWidth(): androidx.compose.ui.unit.Dp =
+    with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(3.dp, 3f.toDp()) }
+
 /**
  * A clearly visible focus ring for D-pad traversal, drawn only while the element (or a
  * descendant - Material buttons host their own focus target) holds focus AND the UI is
@@ -368,6 +375,7 @@ fun Modifier.dpadHighlight(
     // On a D-pad-first device the input mode may still read Touch until the first key
     // event, so honor dpadFirst directly - rings must be visible from the very start.
     val show = focused && (dpadFirst || inputModeManager.inputMode == InputMode.Keyboard)
+    val width = ringWidth()
     this
         .onFocusEvent { focused = it.hasFocus }
         .then(
@@ -376,7 +384,7 @@ fun Modifier.dpadHighlight(
                 // controls - a teal ring on the ON (teal) switch was invisible, "green on green" (tester
                 // 2026-07-19). Orange contrasts on teal, gray, and both light/dark; 3dp reads clearly at
                 // arm's length and stays unmistakable after looking away.
-                Modifier.border(3.dp, ringColor ?: DpadFocusRing, shape)
+                Modifier.border(width, ringColor ?: DpadFocusRing, shape)
             } else {
                 Modifier
             },
@@ -392,7 +400,7 @@ fun Modifier.dpadHighlight(
  * row's focus with `onFocusEvent` and hand it to this on a box around the trailing control.
  */
 fun Modifier.dpadRingWhen(active: Boolean, shape: Shape): Modifier =
-    if (active) this.border(3.dp, DpadFocusRing, shape) else this
+    if (active) composed { this.border(ringWidth(), DpadFocusRing, shape) } else this
 
 /**
  * `clickable` that drops Material's FOCUS state layer while a key user is driving, keeping the

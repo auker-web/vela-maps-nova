@@ -349,7 +349,7 @@ internal fun ParkingHistoryGroup(vm: app.vela.ui.map.MapViewModel) {
             } else {
             Hint(stringResource(R.string.settings_parking_history_hint))
             Box(Modifier.padding(horizontal = 8.dp)) {
-                TextButton(onClick = { vm.clearParkingHistory() }) { Text(stringResource(R.string.parking_history_clear_all)) }
+                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.clearParkingHistory() }) { Text(stringResource(R.string.parking_history_clear_all)) }
             }
             }
             state.parkingHistory.forEachIndexed { pi, entry ->
@@ -378,7 +378,7 @@ internal fun ParkingHistoryGroup(vm: app.vela.ui.map.MapViewModel) {
                         // D-pad: Restore/Delete sit side by side inside the L/R-swallowing Column,
                         // so the pair drives its own LEFT/RIGHT (issue #24 pattern).
                         val rowFocus = remember(entry.savedAtMillis) { List(2) { FocusRequester() } }
-                        TextButton(modifier = Modifier.dpadRowSibling(rowFocus, 0), onClick = { vm.restoreParkingFromHistory(entry) }) { Text(stringResource(R.string.parking_history_restore)) }
+                        TextButton(modifier = Modifier.dpadRowSibling(rowFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.restoreParkingFromHistory(entry) }) { Text(stringResource(R.string.parking_history_restore)) }
                         IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape).dpadRowSibling(rowFocus, 1), onClick = { vm.deleteParkingHistoryEntry(entry) }) {
                             Icon(Sym.Delete, contentDescription = stringResource(R.string.parking_history_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }

@@ -6908,6 +6908,15 @@ The whole UI works with a five-key D-pad and no touchscreen.
   `map_key_rotate_cw` and `map_key_select`. Giving a key to one action takes it from any other.
   "Use the keypad layout" sets 1 zoom out, 3 zoom in, 2 pan up, 8 pan down, 4 pan left, 6 pan
   right, 7 rotate clockwise, 9 rotate counterclockwise and 5 select.
+- Nova build: `MapKeys.init` saves the keypad layout when no map key pref exists, and
+  `MapKeys.FIXED` makes * zoom out and # zoom in while no action holds them. `SoftKeys` takes the
+  left soft key (arm the map's search field, map only) and the right soft key (Back) once nothing
+  else took them, acting on the key's up.
+- The focus ring is `max(3 dp, 3 px)` wide (`ringWidth`), so `AdaptiveDensity` cannot thin it
+  to 2 px on a 240 px screen. Material buttons, chips, switches and radio buttons carry
+  `dpadHighlight` at the call site; their own focus state layer alone was too faint to find.
+- A search result card is one focus stop. Right on the focused card moves focus into its action
+  pills (`FocusDirection.Enter`).
 - `MainActivity.dispatchKeyEvent` hands a map key to `MapDpadController` while the map is
   showing. A printing key is offered after `super`, so a text field keeps it. A non-printing key
   is offered before. The arrows, OK, Enter, Back, Home, Menu and Power cannot be assigned.

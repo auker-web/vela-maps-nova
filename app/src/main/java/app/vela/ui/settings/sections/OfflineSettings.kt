@@ -647,9 +647,9 @@ private fun RegionRow(
                 FilledTonalButton(
                     onClick = { vm.updateRegion(region) },
                     enabled = state.routingDownloadingId == null && state.poiPackDownloadingId == null && state.regionUpdatingId == null,
-                    modifier = Modifier.dpadFocusKept(keeper),
+                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) { Text(stringResource(R.string.settings_update_region)) }
-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.deleteRoutingGraph(region.id) }) {
                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
                 }
             }
@@ -660,15 +660,15 @@ private fun RegionRow(
                 FilledTonalButton(
                     onClick = { vm.downloadPoiPackFor(region) },
                     enabled = state.routingDownloadingId == null && state.poiPackDownloadingId == null,
-                    modifier = Modifier.dpadFocusKept(keeper),
+                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) { Text(stringResource(R.string.settings_get_places)) }
-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.deleteRoutingGraph(region.id) }) {
                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
                 }
             }
             installed -> {
                 DpadFocusHandoff(keeper)
-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }, modifier = Modifier.dpadFocusKept(keeper)) {
+                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
                 }
             }
@@ -678,7 +678,7 @@ private fun RegionRow(
                     // The row already states the installed size, so the tap downloads.
                     onClick = { vm.downloadRoutingGraph(region) },
                     enabled = state.routingDownloadingId == null,
-                    modifier = Modifier.dpadFocusKept(keeper),
+                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                 ) { Text(stringResource(R.string.settings_download)) }
             }
         }

@@ -112,6 +112,10 @@ left and right, rotate counterclockwise and clockwise, and select. Each takes an
 | 5 | Tap whatever is under the crosshair |
 | 5 held 500 ms | Long press at the crosshair: drop a pin, or set the Choose on map point |
 
+In the Nova build the keypad layout is the default: with no map key ever saved, `MapKeys.init`
+saves it on first launch. * zooms out and # zooms in while no action has those keys
+(`MapKeys.FIXED`).
+
 They work from anywhere on the map, engaged or not, and rest while a Settings page is open.
 `MainActivity.dispatchKeyEvent` offers a key that types only after nothing else took it, so the
 same key still types in a text field, and offers a key that does not type (volume, camera)
@@ -133,6 +137,13 @@ under it instead of over it.
 A key move ends like a finger's: "Search this area" offers itself and the map loads places for the
 new view. The native moves never report camera idle, so the controller reports it
 (`MapDpadController.onMoveEnd`) 300 ms after the move, once after the last key of a quick series.
+
+### Soft keys
+
+`ui/SoftKeys.kt` takes `KEYCODE_SOFT_LEFT` and `KEYCODE_SOFT_RIGHT` after nothing else took
+them. The left soft key arms the map's search field (`SoftKeys.searchTick`, read by `SearchBar`)
+while the map shows and does nothing over Settings. The right soft key is Back. Both act on the
+key's up and take its down.
 
 ### Key paths for gestures
 

@@ -100,6 +100,14 @@ fun SearchBar(
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val inputMode = LocalInputModeManager.current
+    // The left soft key (SoftKeys) opens search from anywhere on the map, as OK on the bar does.
+    val softSearch = app.vela.ui.SoftKeys.searchTick.intValue
+    val softSearchAtStart = remember { softSearch }
+    LaunchedEffect(softSearch) {
+        if (softSearch != softSearchAtStart) {
+            if (fieldArmed) runCatching { fieldFocus.requestFocus() } else fieldArmed = true
+        }
+    }
     LaunchedEffect(fieldArmed) {
         if (fieldArmed) {
             runCatching { fieldFocus.requestFocus() }
@@ -136,7 +144,7 @@ fun SearchBar(
             // A back arrow while the full-screen search page is open, else the
             // search glyph.
             if (onBack != null) {
-                IconButton(onClick = onBack, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onBack, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(
                         Sym.ArrowBack,
                         contentDescription = stringResource(R.string.search_close_cd),
@@ -264,7 +272,7 @@ fun SearchBar(
                 )
             }
             if (query.isNotEmpty()) {
-                IconButton(onClick = onClear, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onClear, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(
                         Sym.Close,
                         contentDescription = stringResource(R.string.search_clear_cd),
@@ -303,7 +311,7 @@ fun SearchBar(
             // kind of thing. Only on the bare map (onOpenLists != null) and only with the field
             // empty, so it never crowds the clear button while typing.
             if (onOpenLists != null && query.isEmpty()) {
-                IconButton(onClick = onOpenLists, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onOpenLists, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(
                         SymOutlined.Bookmarks,
                         contentDescription = stringResource(R.string.mapscreen_section_lists),
@@ -315,7 +323,7 @@ fun SearchBar(
             // Google-style) and only when something can service it (onMic != null). Sits just
             // before the settings gear.
             if (onMic != null && query.isEmpty()) {
-                IconButton(onClick = onMic, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onMic, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                     Icon(
                         SymOutlined.Mic,
                         contentDescription = stringResource(R.string.search_voice_cd),
@@ -329,7 +337,7 @@ fun SearchBar(
                 // drew as an ellipse and looked like it was spinning off-axis (user report).
                 CircularProgressIndicator(Modifier.padding(end = 10.dp).size(22.dp), strokeWidth = 2.dp)
             } else {
-                IconButton(onClick = onOpenSettings) {
+                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onOpenSettings) {
                     // Explicit soft ink: this row is not a Surface, so an untinted Icon fell
                     // back to LocalContentColor's BLACK and the gear read darker than the mic
                     // beside it (user 2026-07-11). Glyphs wear onSurfaceVariant, text keeps ink.

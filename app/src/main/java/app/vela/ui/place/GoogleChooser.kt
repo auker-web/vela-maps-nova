@@ -243,7 +243,7 @@ fun GoogleStyleDirectionsPanel(
                             },
                             modifier = Modifier.weight(1f),
                         )
-                        Button(onClick = onStartNav) {
+                        Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onStartNav) {
                             Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.place_start))
@@ -517,7 +517,7 @@ fun GoogleStyleDirectionsPanel(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 app.vela.ui.QuickCategories.all().map { Triple(it.label, it.query, it.icon) }.forEach { (labelRes, query, icon) ->
-                                    FilterChip(
+                                    FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                                         selected = false,
                                         onClick = { onSearchAlongRoute(query) },
                                         label = { Text(stringResource(labelRes)) },
@@ -560,12 +560,12 @@ fun GoogleStyleDirectionsPanel(
                     Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = if (compact) 6.dp else 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Button(onClick = onStartNav) {
+                    Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onStartNav) {
                         Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.place_start))
                     }
-                    FilledTonalButton(onClick = onEditStops) {
+                    FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onEditStops) {
                         Icon(Sym.AddLocationAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.exp_chooser_add_stops))
