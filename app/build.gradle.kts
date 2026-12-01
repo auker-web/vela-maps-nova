@@ -214,6 +214,26 @@ android {
             // OsmAnd's router jar carries its desktop Linux x86-64 native library (25 MB, 9.7 MB
             // packed). No Android process can load it and no class names it.
             excludes += "/osmand-linux-*.lib"
+            // OsmAnd's world-regions index (7.4 MB, 5.3 MB packed). Only OsmandRegions.prepareFile
+            // reads it, by copying it to regions.ocbf in the working directory, which is / and
+            // read-only on Android. ObfRouteEngine installs a regions stub that never calls it.
+            excludes += "/net/osmand/map/regions.ocbf"
+            // OsmAnd's map styles. Only default.render.xml is read (route statistics), and it
+            // depends on no other style.
+            excludes += listOf(
+                "/net/osmand/render/*.addon.render.xml", "/net/osmand/render/LightRS.render.xml",
+                "/net/osmand/render/Topo-map-assimilation.render.xml",
+                "/net/osmand/render/Touring-view_(more-contrast-and-details).render.xml",
+                "/net/osmand/render/UniRS.render.xml", "/net/osmand/render/desert.render.xml",
+                "/net/osmand/render/mapnik.render.xml", "/net/osmand/render/marine.render.xml",
+                "/net/osmand/render/nautical.render.xml", "/net/osmand/render/offroad.render.xml",
+                "/net/osmand/render/osm-carto.render.xml", "/net/osmand/render/regions.render.xml",
+                "/net/osmand/render/skimap.render.xml", "/net/osmand/render/snowmobile.render.xml",
+                "/net/osmand/render/standalone-template.render.xml", "/net/osmand/render/topo.render.xml",
+            )
+            // Trove's Java sources, and commons-codec's Beider-Morse rules (R8 drops the encoder
+            // that reads them).
+            excludes += listOf("/gnu/trove/*.java", "/gnu/trove/**/*.java", "/org/apache/commons/codec/language/bm/**")
         }
         // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
         // for all 4 ABIs. Nova keeps arm64-v8a and armeabi-v7a: keypad phones run 32-bit ARM
