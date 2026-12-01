@@ -190,13 +190,8 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
             hint = stringResource(R.string.settings_bike_safe_hint),
         )
         GroupDivider()
-        ToggleRow(
-            label = stringResource(R.string.settings_prefer_buttons),
-            checked = app.vela.ui.PreferButtons.on.value,
-            onCheckedChange = { app.vela.ui.PreferButtons.set(context, it) },
-            hint = stringResource(R.string.settings_prefer_buttons_hint),
-        )
-        GroupDivider()
+        // Nova build: "Prefer buttons over swipes" is not shown. A phone with no touchscreen always gets
+        // the buttons (PreferButtons), and Nova is for keypad phones.
         MapKeyRows()
         GroupDivider()
         ToggleRow(

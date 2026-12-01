@@ -76,13 +76,7 @@ internal fun MapSettingsScreen(onBack: () -> Unit, homeSet: Boolean = false) {
         GroupDivider()
         AutoParkingRows()
         GroupDivider()
-        ToggleRow(
-            label = stringResource(R.string.settings_two_finger_tilt),
-            checked = app.vela.ui.MapTilt.on.value,
-            onCheckedChange = { app.vela.ui.MapTilt.set(context, it) },
-            hint = stringResource(R.string.settings_two_finger_tilt_hint),
-        )
-        GroupDivider()
+        // Nova build: "Tilt with two fingers" is not shown. Nova is for keypad phones with no touchscreen.
         ToggleRow(
             label = stringResource(R.string.settings_keep_north_up),
             checked = app.vela.ui.NorthLock.on.value,
