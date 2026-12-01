@@ -5059,7 +5059,7 @@ index 7bb6a7d0..4e19cb1b 100644
  }
  
 diff --git a/app/src/main/java/app/vela/ui/map/MapScreen.kt b/app/src/main/java/app/vela/ui/map/MapScreen.kt
-index 7a2e9b37..1ebfc145 100644
+index 7a2e9b37..51f5a83d 100644
 --- a/app/src/main/java/app/vela/ui/map/MapScreen.kt
 +++ b/app/src/main/java/app/vela/ui/map/MapScreen.kt
 @@ -192,6 +192,7 @@ import androidx.compose.ui.input.key.KeyEventType
@@ -5117,16 +5117,26 @@ index 7a2e9b37..1ebfc145 100644
                              selected = mapLayers.hidden.isNotEmpty(),
                              onClick = { layerMenu = true },
                              label = { Text(stringResource(R.string.mapscreen_layers_chip)) },
-@@ -3204,7 +3207,7 @@ private fun SearchResults(
+@@ -3203,8 +3206,16 @@ private fun SearchResults(
+                         }
                      }
                      // A custom map's markers are not business listings: no hours, rating or price to filter by.
-                     if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null }) {
+-                    if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null }) {
 -                    ElevatedFilterChip(
++                    // Nova: nor are coordinates, ZIP codes, towns or roads; the filters stay while one is on,
++                    // so it can still be turned off.
++                    val noFilterOn = !openOnly && sortMode == 0 && minRating == 0.0 && priceMax == 0
++                    val onlyPlacesWithoutListings = results.isNotEmpty() && results.all { r ->
++                        r.category.let { c -> c == null || c.trim().lowercase() in app.vela.ui.place.NOT_A_BUSINESS }
++                    }
++                    if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null } &&
++                        !(noFilterOn && onlyPlacesWithoutListings)
++                    ) {
 +                    ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                          selected = openOnly,
                          onClick = { openOnly = !openOnly; app.vela.ui.SearchActions.openNow?.invoke(openOnly) },
                          label = { Text(stringResource(R.string.mapscreen_filter_open_now)) },
-@@ -3218,7 +3221,7 @@ private fun SearchResults(
+@@ -3218,7 +3229,7 @@ private fun SearchResults(
                      // Sort: a menu (Relevance / Rating / Distance). LEFT of the filters like
                      // Google's results header (user 2026-07-13).
                      Box {
@@ -5135,7 +5145,7 @@ index 7a2e9b37..1ebfc145 100644
                              selected = sortMode > 0,
                              onClick = { sortMenu = true },
                              label = {
-@@ -3244,7 +3247,7 @@ private fun SearchResults(
+@@ -3244,7 +3255,7 @@ private fun SearchResults(
                      // Rating floor: a MENU of Google's tiers (3.5+/4.0+/4.5+) — the old fixed
                      // 4.0★ toggle couldn't say what it did or offer another bar.
                      Box {
@@ -5144,7 +5154,7 @@ index 7a2e9b37..1ebfc145 100644
                              selected = minRating > 0.0,
                              onClick = { ratingMenu = true },
                              label = { Text(if (minRating > 0.0) String.format(Locale.US, "%.1f+ ★", minRating) else stringResource(R.string.mapscreen_filter_rating)) },
-@@ -3262,7 +3265,7 @@ private fun SearchResults(
+@@ -3262,7 +3273,7 @@ private fun SearchResults(
                      }
                      // Price ceiling: a menu of the four levels instead of blind cycling.
                      Box {
@@ -5153,7 +5163,7 @@ index 7a2e9b37..1ebfc145 100644
                              selected = priceMax > 0,
                              onClick = { priceMenu = true },
                              label = { Text(if (priceMax == 0) stringResource(R.string.mapscreen_filter_price) else "≤ " + "$".repeat(priceMax)) },
-@@ -3279,7 +3282,7 @@ private fun SearchResults(
+@@ -3279,7 +3290,7 @@ private fun SearchResults(
                          }
                      }
                      // Wheelchair accessible — the one attribute filter the keyless response supports.
@@ -5162,7 +5172,7 @@ index 7a2e9b37..1ebfc145 100644
                          selected = accessibleOnly,
                          onClick = { accessibleOnly = !accessibleOnly },
                          label = { Text(stringResource(R.string.mapscreen_filter_accessible)) },
-@@ -3351,7 +3354,7 @@ private fun SearchResults(
+@@ -3351,7 +3362,7 @@ private fun SearchResults(
  
  /** One Google-style result card: photo strip, text block, action pills. Split out of
   *  SearchResults: the list body overflowed the 64KB per-method bytecode limit. */
@@ -5171,7 +5181,7 @@ index 7a2e9b37..1ebfc145 100644
  @Composable
  private fun ResultPlaceCard(
      place: Place,
-@@ -3373,10 +3376,20 @@ private fun ResultPlaceCard(
+@@ -3373,10 +3384,20 @@ private fun ResultPlaceCard(
      val gallery = remember(place.id, place.photoUrls, photosOk) { if (photosOk) place.photoUrls.take(3) else emptyList() }
      // Google-style result card: photo strip FIRST (full-bleed), then the text
      // block, then the action pills. Cards breathe with a plain gap, no bars.
@@ -5192,7 +5202,7 @@ index 7a2e9b37..1ebfc145 100644
              .dpadHighlight(RoundedCornerShape(6.dp))
              .combinedClickable(onClick = { onPick() }, onLongClick = onLongPress),
      ) {
-@@ -4675,7 +4688,7 @@ private fun ChooseOnMapOverlay(
+@@ -4675,7 +4696,7 @@ private fun ChooseOnMapOverlay(
                      style = MaterialTheme.typography.bodyMedium,
                      modifier = Modifier.weight(1f),
                  )
@@ -5201,7 +5211,7 @@ index 7a2e9b37..1ebfc145 100644
                      Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel))
                  }
              }
-@@ -4695,7 +4708,7 @@ private fun ChooseOnMapOverlay(
+@@ -4695,7 +4716,7 @@ private fun ChooseOnMapOverlay(
              modifier = Modifier
                  .align(Alignment.BottomCenter)
                  .navigationBarsPadding()
@@ -5210,7 +5220,7 @@ index 7a2e9b37..1ebfc145 100644
          ) {
              Icon(Sym.Check, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
              Text(
-@@ -5115,7 +5128,7 @@ private fun ShortcutCell(
+@@ -5115,7 +5136,7 @@ private fun ShortcutCell(
          }
          if (place != null) {
              Box {
@@ -5219,7 +5229,7 @@ index 7a2e9b37..1ebfc145 100644
                      Icon(
                          Sym.MoreVert,
                          contentDescription = stringResource(R.string.mapscreen_edit_shortcut, label),
-@@ -5180,7 +5193,7 @@ private fun ShortcutRow(
+@@ -5180,7 +5201,7 @@ private fun ShortcutRow(
          if (place != null) {
              var menu by remember { mutableStateOf(false) }
              Box {
@@ -5228,7 +5238,7 @@ index 7a2e9b37..1ebfc145 100644
                      // Same ink as the row's text - the default LocalContentColor went near-black
                      // on the fixed sheet gray under some themes (user report).
                      Icon(
-@@ -5249,7 +5262,7 @@ private fun SavedRow(
+@@ -5249,7 +5270,7 @@ private fun SavedRow(
          )
          var menu by remember { mutableStateOf(false) }
          Box {
@@ -5237,7 +5247,7 @@ index 7a2e9b37..1ebfc145 100644
                  Icon(
                      Sym.MoreVert,
                      contentDescription = stringResource(R.string.mapscreen_saved_place_options),
-@@ -5291,7 +5304,7 @@ private fun AssignBanner(kind: ShortcutKind, onCancel: () -> Unit) {
+@@ -5291,7 +5312,7 @@ private fun AssignBanner(kind: ShortcutKind, onCancel: () -> Unit) {
              color = MaterialTheme.colorScheme.onSurface,
              modifier = Modifier.weight(1f),
          )
@@ -5246,7 +5256,7 @@ index 7a2e9b37..1ebfc145 100644
      }
  }
  
-@@ -5516,7 +5529,7 @@ private fun SuggestionOverflow(
+@@ -5516,7 +5537,7 @@ private fun SuggestionOverflow(
      val inList = place != null && lists.any { l -> l.places.any { it.matches(place.id, place.featureId) } }
      var showRename by remember { mutableStateOf(false) }
      Box {
@@ -5255,7 +5265,7 @@ index 7a2e9b37..1ebfc145 100644
              Icon(
                  Sym.MoreVert,
                  contentDescription = stringResource(R.string.mapscreen_suggestion_options),
-@@ -5602,7 +5615,7 @@ private fun InfoCard(
+@@ -5602,7 +5623,7 @@ private fun InfoCard(
                      horizontalArrangement = Arrangement.End,
                      verticalAlignment = Alignment.CenterVertically,
                  ) {
@@ -5264,7 +5274,7 @@ index 7a2e9b37..1ebfc145 100644
                      Spacer(Modifier.width(4.dp))
                      Button(
                          onClick = onPill,
-@@ -5621,7 +5634,7 @@ private fun InfoCard(
+@@ -5621,7 +5642,7 @@ private fun InfoCard(
                      Text(title, fontWeight = FontWeight.SemiBold, color = SheetPalette.ink(dark))
                      Text(body, style = MaterialTheme.typography.bodySmall, color = SheetPalette.dim(dark))
                  }
@@ -5273,7 +5283,7 @@ index 7a2e9b37..1ebfc145 100644
              }
          }
          if (autoMs != null) {
-@@ -5647,13 +5660,13 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() ->
+@@ -5647,13 +5668,13 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() ->
          Column(Modifier.fillMaxWidth().padding(16.dp)) {
              Row(verticalAlignment = Alignment.CenterVertically) {
                  Text(
@@ -5290,7 +5300,7 @@ index 7a2e9b37..1ebfc145 100644
                      IconButton(onClick = onCancel, modifier = Modifier.size(28.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
                          Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), modifier = Modifier.size(18.dp))
                      }
-@@ -5662,7 +5675,7 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() ->
+@@ -5662,7 +5683,7 @@ private fun VoiceDownloadCard(installing: Boolean, pct: Float, onCancel: (() ->
              Spacer(Modifier.height(8.dp))
              // Determinate while downloading; the unpack step can't report a meaningful %, so it goes
              // indeterminate under the "Installing…" label rather than crawling a frozen-looking bar.
@@ -5299,7 +5309,7 @@ index 7a2e9b37..1ebfc145 100644
          }
      }
  }
-@@ -5743,7 +5756,7 @@ private fun UpdateCard(
+@@ -5743,7 +5764,7 @@ private fun UpdateCard(
              val plainNotes = remember(notes) { plainReleaseNotes(notes) }
              if (plainNotes.isNotEmpty() && downloadPct == null) {
                  var showNotes by remember { mutableStateOf(false) }
@@ -5308,7 +5318,7 @@ index 7a2e9b37..1ebfc145 100644
                      Text(stringResource(if (showNotes) R.string.update_notes_hide else R.string.update_notes_show), style = MaterialTheme.typography.labelLarge)
                  }
                  if (showNotes) {
-@@ -5772,7 +5785,7 @@ private fun UpdateCard(
+@@ -5772,7 +5793,7 @@ private fun UpdateCard(
                      horizontalArrangement = Arrangement.End,
                      verticalAlignment = Alignment.CenterVertically,
                  ) {
@@ -5317,7 +5327,7 @@ index 7a2e9b37..1ebfc145 100644
                      Spacer(Modifier.width(4.dp))
                      // A filled primary pill, same treatment as the dialogs' confirm button: the
                      // action reads by SHAPE and fill, not by text color alone (color-blind safe).
-@@ -5833,11 +5846,11 @@ private fun NoticeCard(notice: Notice, onDismiss: () -> Unit, modifier: Modifier
+@@ -5833,11 +5854,11 @@ private fun NoticeCard(notice: Notice, onDismiss: () -> Unit, modifier: Modifier
              }
              Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                  notice.url?.let { url ->
@@ -5331,7 +5341,7 @@ index 7a2e9b37..1ebfc145 100644
              }
          }
      }
-@@ -5907,7 +5920,7 @@ private fun FasterRouteCard(
+@@ -5907,7 +5928,7 @@ private fun FasterRouteCard(
              // user 2026-07-14); onSecondaryContainer is guaranteed against secondaryContainer. The
              // confirm is the app's filled primary pill, like the update card's, in the same color
              // as the countdown bar under it.
@@ -5340,7 +5350,7 @@ index 7a2e9b37..1ebfc145 100644
                  onClick = onDismiss,
                  colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSecondaryContainer),
              ) { Text(stringResource(R.string.mapscreen_no)) }
-@@ -6269,7 +6282,7 @@ private fun ParkingHistorySheet(
+@@ -6269,7 +6290,7 @@ private fun ParkingHistorySheet(
                                      color = MaterialTheme.colorScheme.primary,
                                  )
                              } else {
@@ -5740,7 +5750,7 @@ index 1d2799ca..210f0cdc 100644
          const val TRAFFIC_STALE_MS = 120_000L
          /** After a lost network, the offline check runs again this much later. */
 diff --git a/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt b/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
-index d39cae0d..3dacd7a3 100644
+index d39cae0d..a030f0b4 100644
 --- a/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
 +++ b/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
 @@ -1,5 +1,6 @@
@@ -5750,7 +5760,32 @@ index d39cae0d..3dacd7a3 100644
  import androidx.compose.foundation.layout.BoxScope
  import androidx.compose.foundation.layout.Column
  import androidx.compose.foundation.layout.Row
-@@ -51,9 +52,9 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
+@@ -18,6 +19,7 @@ import androidx.compose.material3.TextButton
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.focus.focusRequester
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
+ import app.vela.R
+@@ -33,6 +35,16 @@ import app.vela.ui.theme.isAppInDarkTheme
+ @Composable
+ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
+     val dark = isAppInDarkTheme()
++    // Nova: on a keypad the card starts with focus on Resume (it sat three DOWN presses away,
++    // behind the search box, the category chips and the map).
++    val resumeFocus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
++    val dpadFirst = app.vela.ui.rememberDpadFirstDevice()
++    androidx.compose.runtime.LaunchedEffect(dpadFirst) {
++        if (dpadFirst) repeat(40) {
++            if (runCatching { resumeFocus.requestFocus() }.isSuccess) return@LaunchedEffect
++            kotlinx.coroutines.delay(50)
++        }
++    }
+     Surface(
+         shape = RoundedCornerShape(16.dp),
+         color = SheetPalette.bg(dark),
+@@ -51,9 +63,9 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
                  style = MaterialTheme.typography.titleMedium,
              )
              Row(Modifier.align(Alignment.End).padding(top = 8.dp)) {
@@ -5758,7 +5793,7 @@ index d39cae0d..3dacd7a3 100644
 +                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
                  Spacer(Modifier.width(8.dp))
 -                Button(onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
-+                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
++                Button(modifier = Modifier.focusRequester(resumeFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
              }
          }
      }
@@ -5916,7 +5951,7 @@ index 2b82562b..88d1670d 100644
                          Spacer(Modifier.width(8.dp))
                          Text(stringResource(R.string.exp_chooser_add_stops))
 diff --git a/app/src/main/java/app/vela/ui/place/PlaceSheet.kt b/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
-index ffe14086..13af651b 100644
+index ffe14086..f20795ce 100644
 --- a/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
 +++ b/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
 @@ -974,7 +974,7 @@ fun PlaceSheet(
@@ -6186,7 +6221,7 @@ index ffe14086..13af651b 100644
  }
 +
 +/** Place categories that name an area or a road, not a business (no opening hours by nature). */
-+private val NOT_A_BUSINESS = setOf(
++internal val NOT_A_BUSINESS = setOf(
 +    "postal code", "zip code", "postcode", "city", "town", "village", "hamlet", "county", "state",
 +    "province", "country", "region", "district", "neighborhood", "neighbourhood", "suburb",
 +    "locality", "municipality", "township", "census-designated place", "unincorporated community",
