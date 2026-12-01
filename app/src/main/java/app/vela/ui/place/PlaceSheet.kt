@@ -1283,12 +1283,15 @@ fun PlaceSheet(
             val isTransitStop = stopDepartures != null || stopDeparturesLoading || place.category?.lowercase()?.let { c ->
                 listOf("station", "stop", "transit", "transport", "hub", "bus", "subway", "metro", "tram", "rail", "ferry", "terminal", "platform").any { it in c }
             } == true
+            // Nova: a ZIP code, a town or a street is not a business, so "Hours not listed" would
+            // only confuse (seen on a postal code's sheet).
+            val isArea = place.category?.trim()?.lowercase() in NOT_A_BUSINESS
             if (place.hours.isNotEmpty()) {
                 if (place.address != null) InfoDivider(dim)
                 HoursSection(place.hours, ink, dim, departments = if (showDepartments) place.departments else emptyList())
             } else if (showDepartments) {
                 DepartmentsSection(place.departments, ink, dim)
-            } else if (place.category != null && !place.permanentlyClosed && !place.temporarilyClosed && !isTransitStop && !resolving) {
+            } else if (place.category != null && !isArea && !place.permanentlyClosed && !place.temporarilyClosed && !isTransitStop && !resolving) {
                 // Not while the listing is still being looked up: the map's data lacking hours
                 // says nothing about Google's, which usually has them.
                 Text(stringResource(R.string.place_hours_not_listed), style = MaterialTheme.typography.bodySmall, color = dim, modifier = Modifier.padding(top = 10.dp))
@@ -5089,3 +5092,12 @@ private fun Modifier.bleed(start: androidx.compose.ui.unit.Dp, end: androidx.com
     val p = m.measure(c.copy(minWidth = w, maxWidth = w))
     layout(c.maxWidth, p.height) { p.place(-s, 0) }
 }
+
+/** Place categories that name an area or a road, not a business (no opening hours by nature). */
+private val NOT_A_BUSINESS = setOf(
+    "postal code", "zip code", "postcode", "city", "town", "village", "hamlet", "county", "state",
+    "province", "country", "region", "district", "neighborhood", "neighbourhood", "suburb",
+    "locality", "municipality", "township", "census-designated place", "unincorporated community",
+    "administrative area", "street", "road", "route", "highway", "address", "island", "lake", "river",
+    "mountain", "peak",
+)

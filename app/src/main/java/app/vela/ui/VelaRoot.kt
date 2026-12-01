@@ -243,6 +243,7 @@ private fun VoicePrompt(sizeMb: Int, onDownload: () -> Unit, onUseExisting: () -
         dismissText = stringResource(R.string.root_not_now),
         onDismiss = onUseExisting,
         dismissLowEmphasis = true,
+        focusConfirm = true,
         text = {
             // Two short paragraphs: the pitch, then the alternative + where to change it. The blank
             // line keeps the block from reading as one dense wall on a small screen.

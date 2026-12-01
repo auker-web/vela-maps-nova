@@ -65,6 +65,8 @@ fun VelaDialog(
     // prompt nudging "Download Vela voice" over "Use existing voice") without disabling the
     // other option. It stays fully focusable and tappable; only the tint changes.
     dismissLowEmphasis: Boolean = false,
+    // Nova: start D-pad focus on confirm instead (the recommended action, e.g. the voice download).
+    focusConfirm: Boolean = false,
     text: @Composable () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties()) {
@@ -109,8 +111,8 @@ fun VelaDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    DialogButton(dismissText, onDismiss, autoFocus = true, lowEmphasis = dismissLowEmphasis)
-                    DialogButton(confirmText, onConfirm, autoFocus = false, filled = true)
+                    DialogButton(dismissText, onDismiss, autoFocus = !focusConfirm, lowEmphasis = dismissLowEmphasis)
+                    DialogButton(confirmText, onConfirm, autoFocus = focusConfirm, filled = true)
                 }
             }
         }
