@@ -4168,14 +4168,28 @@ index 88ea0f29..a48f86da 100644
 +# Nova build signing material (never commit)
 +keys/
 +release-artifacts/
+diff --git a/FEATURES.md b/FEATURES.md
+index 0480f517..9ca6b289 100644
+--- a/FEATURES.md
++++ b/FEATURES.md
+@@ -431,6 +431,9 @@ What Vela Maps does today, one line per feature. How each one works is in [SPEC.
+   layout" puts them on 1 to 9, with 5 selecting what is under a crosshair in the middle of the map.
+   Zoom, pan and rotation repeat while their key is held.
+ - Each gesture has a key path, including the step list, the banner's look-ahead and Street View.
++- Nova build: the keypad layout is on from the first launch, * and # zoom, the left soft key opens
++  search and the right soft key goes back. Right on a search result steps into its Directions,
++  Call and Website buttons.
+ - [docs/dpad.md](docs/dpad.md) has the details.
+ 
+ ## Updates and install
 diff --git a/README.md b/README.md
-index 8cebf0eb..5db87d3a 100644
+index 8cebf0eb..7b1c9921 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,3 +1,45 @@
+@@ -1,3 +1,47 @@
 +# Vela Maps (Nova build)
 +
-+A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** (this build: `0.5.2958-nova.3`) by PimpinPumpkin and the Vela contributors
++A **modified build of [Vela Maps](https://github.com/PimpinPumpkin/Vela) 0.5.2958** (this build: `0.5.2958-nova.4`) by PimpinPumpkin and the Vela contributors
 +(upstream: <https://github.com/PimpinPumpkin/Vela>, tag `v0.5.2958`), made for D-pad flip phones such as the
 +**Kyocera E4830** (AT&T DuraXE Epic, Android 10, 240x320, no touchscreen).
 +
@@ -4191,6 +4205,8 @@ index 8cebf0eb..5db87d3a 100644
 +- **Adult venues, bars, gambling, wineries/distilleries and tobacco/vape/cannabis shops locked out (0.5.2958-nova.2, expanded in 0.5.2958-nova.3)**, hard-coded with no setting to re-enable: the Bars chip is gone; bars, pubs, taverns, taprooms, nightclubs, lounges, beer gardens, breweries and brewpubs, wine/cocktail/sports bars, liquor/wine/bottle shops, strip clubs, adult entertainment, sex/erotic shops, adult cinemas/video, brothels, swingers clubs and escort services, casinos, gambling halls, betting shops, bingo halls, lottery-only shops, slot parlors, wineries, vineyards, distilleries, tobacco/smoke shops, vape shops, cannabis dispensaries, CBD shops and head shops are filtered from search results, suggestions, voice search, nearby/ambient pins, offline search and the map's own POI layers. Opening one directly (a link, a saved place) shows "Not available". Matching uses Google place types and categories first (plus OSM/Overture categories); names are only checked for places with no category. Grocery stores, supermarkets and convenience stores stay visible even when they sell alcohol or tobacco. See `core/src/main/java/app/vela/core/nova/NovaBlock.kt`.
 +- The Settings rows for these features are gone, and a network-level block returns an error for their Google endpoints.
 +- **About > Source code** links to this repository (GPLv3 source offer).
++- **Keypad phones (0.5.2958-nova.4)**: the keypad map layout is on from the first launch (2/4/6/8 pan, 1/3 zoom, 7/9 rotate, 5 selects), * zooms out and # zooms in, the left soft key opens search and the right soft key goes back. Buttons, chips, switches and tabs now show the orange focus ring, and Right on a search result reaches its Directions, Call and Website buttons. Two touch-only settings (two-finger tilt, buttons instead of swipes) are gone. Text and button sizes are unchanged.
++- **Voice on 32-bit phones (0.5.2958-nova.4)**: the 32-bit ARM APK now carries the voice runtime, so a downloaded Vela voice can play in a 32-bit process such as on the E4830, including when Vela is installed as a system app (tested in an Android 10 emulator). If the runtime is ever missing, Vela falls back to the phone's text-to-speech instead of staying silent. See [docs/system-app.md](docs/system-app.md).
 +- Package name is `app.vela.nova` (installs next to upstream Vela). App name and version (0.5.2958) are unchanged.
 +- The upstream GitHub Actions workflows and funding/dependabot files were removed from this fork.
 +
@@ -4208,7 +4224,7 @@ index 8cebf0eb..5db87d3a 100644
 +## Building
 +
 +See the upstream build notes below. The runtime libraries that upstream CI downloads (`core/libs/*.jar`, `app/libs/*.aar`) are not in git; fetch them as upstream's `ci.yml` does.
-+Example: `./gradlew :app:assembleRelease -PabiSplits -PappId=app.vela.nova -PappVersionName=0.5.2958-nova.3 -PappVersionCode=49600`.
++Example: `./gradlew :app:assembleRelease -PabiSplits -PappId=app.vela.nova -PappVersionName=0.5.2958-nova.4 -PappVersionCode=49610`.
 +Builds made without a MapTiler key fall back to keyless OpenFreeMap tiles.
 +
 +---
@@ -4218,6 +4234,81 @@ index 8cebf0eb..5db87d3a 100644
  <div align="center">
  
  <img src="docs/logo.svg" width="120" alt="Vela Maps logo">
+diff --git a/SPEC.md b/SPEC.md
+index 37510735..7a953c3a 100644
+--- a/SPEC.md
++++ b/SPEC.md
+@@ -6267,6 +6267,14 @@ to `filesDir/piper/<id>/`; the installed set is derived from the filesystem, so
+ download self-heals. The selection is `voice_model`, the speaker per voice `voice_speaker_<id>`.
+ 
+ - R8 must keep `com.k2fsa.sherpa.onnx.**`: JNI resolves classes by original name.
++- The runtime ships for arm64-v8a and armeabi-v7a (`packaging.jniLibs` in `app/build.gradle.kts`).
++  The x86 and x86_64 copies are left out unless the build sets `-PneuralX86`. A process whose ABI
++  has no runtime, or whose voice failed to load, reports `NeuralSynth.unavailable`
++  (`PiperSynth.nativeRuntime` asks the class loader for `sherpa-onnx-jni`), and `VoiceGuide`
++  then speaks through the system TTS instead of staying silent.
++- Only `libonnxruntime.so` and `libsherpa-onnx-jni.so` are packaged; sherpa-onnx's C and C++
++  wrapper libraries are left out, since nothing loads them. OsmAnd's desktop Linux library
++  (`/osmand-linux-*.lib`) is left out of the APK as well.
+ - `app/voice/PlaceDictionary` swaps the `en_dict` in an English voice's `espeak-ng-data` for the
+   app's (`assets/pronunciation/en_dict`, 228 KB, version = the first 16 hex of its SHA-256)
+   before the engine loads, once per voice and again when the asset changes. The voice's own file
+@@ -6900,6 +6908,15 @@ The whole UI works with a five-key D-pad and no touchscreen.
+   `map_key_rotate_cw` and `map_key_select`. Giving a key to one action takes it from any other.
+   "Use the keypad layout" sets 1 zoom out, 3 zoom in, 2 pan up, 8 pan down, 4 pan left, 6 pan
+   right, 7 rotate clockwise, 9 rotate counterclockwise and 5 select.
++- Nova build: `MapKeys.init` saves the keypad layout when no map key pref exists, and
++  `MapKeys.FIXED` makes * zoom out and # zoom in while no action holds them. `SoftKeys` takes the
++  left soft key (arm the map's search field, map only) and the right soft key (Back) once nothing
++  else took them, acting on the key's up.
++- The focus ring is `max(3 dp, 3 px)` wide (`ringWidth`), so `AdaptiveDensity` cannot thin it
++  to 2 px on a 240 px screen. Material buttons, chips, switches and radio buttons carry
++  `dpadHighlight` at the call site; their own focus state layer alone was too faint to find.
++- A search result card is one focus stop. Right on the focused card moves focus into its action
++  pills (`FocusDirection.Enter`).
+ - `MainActivity.dispatchKeyEvent` hands a map key to `MapDpadController` while the map is
+   showing. A printing key is offered after `super`, so a text field keeps it. A non-printing key
+   is offered before. The arrows, OK, Enter, Back, Home, Menu and Power cannot be assigned.
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index c2d0ed45..33b99cb1 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -209,16 +209,27 @@ android {
+         buildConfig = true
+     }
+     packaging {
+-        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
++        resources {
++            excludes += "/META-INF/{AL2.0,LGPL2.1}"
++            // OsmAnd's router jar carries its desktop Linux x86-64 native library (25 MB, 9.7 MB
++            // packed). No Android process can load it and no class names it.
++            excludes += "/osmand-linux-*.lib"
++        }
+         // The neural-TTS runtime (ONNX Runtime + sherpa-onnx, from the vendored AAR) ships its .so
+-        // for all 4 ABIs; Vela targets arm64 phones, so drop the other ABIs' copies — they'd add
+-        // ~65 MB for no device we support. MapLibre and other libs stay multi-ABI (untouched).
++        // for all 4 ABIs. Nova keeps arm64-v8a and armeabi-v7a: keypad phones run 32-bit ARM
++        // processes, and without the runtime the downloaded voice cannot play. The x86 copies
++        // (about 41 MB each) stay out unless -PneuralX86 is set, for an emulator test.
+         jniLibs {
+-            excludes += listOf(
+-                "**/armeabi-v7a/libonnxruntime.so", "**/armeabi-v7a/libsherpa-onnx*.so",
+-                "**/x86/libonnxruntime.so", "**/x86/libsherpa-onnx*.so",
+-                "**/x86_64/libonnxruntime.so", "**/x86_64/libsherpa-onnx*.so",
+-            )
++            // sherpa-onnx's C and C++ wrapper libraries are for native callers; the JNI library
++            // that the Kotlin API loads links only libonnxruntime.so. Dropping them saves ~3.4 MB
++            // per chip with no change to voice or speech input.
++            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
++            if (!project.hasProperty("neuralX86")) {
++                excludes += listOf(
++                    "**/x86/libonnxruntime.so", "**/x86/libsherpa-onnx*.so",
++                    "**/x86_64/libonnxruntime.so", "**/x86_64/libsherpa-onnx*.so",
++                )
++            }
+             // The all-in-one APK carries Cronet for ARM only (2026-09-23): x86 emulators and
+             // Chromebooks still install and run it, and their Google requests stay on OkHttp
+             // (CronetHolder fails to load the library and GoogleTransport falls back). Saves
 diff --git a/app/src/main/assets/styles/liberty-roboto.json b/app/src/main/assets/styles/liberty-roboto.json
 index 5cfc8c70..581f887e 100644
 --- a/app/src/main/assets/styles/liberty-roboto.json
@@ -4227,6 +4318,18 @@ index 5cfc8c70..581f887e 100644
 \ No newline at end of file
 +{"version":8,"sources":{"ne2_shaded":{"maxzoom":6,"tileSize":256,"tiles":["https://tiles.openfreemap.org/natural_earth/ne2sr/{z}/{x}/{y}.png"],"type":"raster"},"openmaptiles":{"type":"vector","tiles":["https://tiles.openfreemap.org/planet/20260607_080001_pt/{z}/{x}/{y}.pbf"],"minzoom":0,"maxzoom":14}},"sprite":"https://tiles.openfreemap.org/sprites/ofm_f384/ofm","glyphs":"https://fonts.openmaptiles.org/{fontstack}/{range}.pbf","layers":[{"id":"background","type":"background","paint":{"background-color":"#f8f4f0"}},{"id":"natural_earth","type":"raster","source":"ne2_shaded","maxzoom":7,"paint":{"raster-opacity":["interpolate",["exponential",1.5],["zoom"],0,0.6,6,0.1]}},{"id":"park","type":"fill","source":"openmaptiles","source-layer":"park","paint":{"fill-color":"#d8e8c8","fill-opacity":0.7,"fill-outline-color":"rgba(95, 208, 100, 1)"}},{"id":"park_outline","type":"line","source":"openmaptiles","source-layer":"park","paint":{"line-color":"rgba(228, 241, 215, 1)","line-dasharray":[1,1.5]}},{"id":"landuse_residential","type":"fill","source":"openmaptiles","source-layer":"landuse","maxzoom":12,"filter":["==",["get","class"],"residential"],"paint":{"fill-color":["interpolate",["linear"],["zoom"],9,"hsla(0,3%,85%,0.84)",12,"hsla(35,57%,88%,0.49)"]}},{"id":"landcover_wood","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"wood"],"paint":{"fill-antialias":false,"fill-color":"hsla(98,61%,72%,0.7)","fill-opacity":0.4}},{"id":"landcover_grass","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"grass"],"paint":{"fill-antialias":false,"fill-color":"rgba(176, 213, 154, 1)","fill-opacity":0.3}},{"id":"landcover_ice","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"ice"],"paint":{"fill-antialias":false,"fill-color":"rgba(224, 236, 236, 1)","fill-opacity":0.8}},{"id":"landcover_wetland","type":"fill","source":"openmaptiles","source-layer":"landcover","minzoom":12,"filter":["==",["get","class"],"wetland"],"paint":{"fill-antialias":true,"fill-opacity":0.8,"fill-pattern":"wetland_bg_11","fill-translate-anchor":"map"}},{"id":"landuse_pitch","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"pitch"],"paint":{"fill-color":"#DEE3CD"}},{"id":"landuse_track","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"track"],"paint":{"fill-color":"#DEE3CD"}},{"id":"landuse_cemetery","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"cemetery"],"paint":{"fill-color":"hsl(75,37%,81%)"}},{"id":"landuse_hospital","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"hospital"],"paint":{"fill-color":"#fde"}},{"id":"landuse_school","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"school"],"paint":{"fill-color":"rgb(236,238,204)"}},{"id":"waterway_tunnel","type":"line","source":"openmaptiles","source-layer":"waterway","filter":["==",["get","brunnel"],"tunnel"],"paint":{"line-color":"#a0c8f0","line-dasharray":[3,3],"line-gap-width":["interpolate",["linear"],["zoom"],12,0,20,6],"line-opacity":1,"line-width":["interpolate",["exponential",1.4],["zoom"],8,1,20,2]}},{"id":"waterway_river","type":"line","source":"openmaptiles","source-layer":"waterway","filter":["all",["==",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#a0c8f0","line-width":["interpolate",["exponential",1.2],["zoom"],11,0.5,20,6]}},{"id":"waterway_other","type":"line","source":"openmaptiles","source-layer":"waterway","filter":["all",["!=",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#a0c8f0","line-width":["interpolate",["exponential",1.3],["zoom"],13,0.5,20,6]}},{"id":"water","type":"fill","source":"openmaptiles","source-layer":"water","filter":["!=",["get","brunnel"],"tunnel"],"paint":{"fill-color":"rgb(158,189,255)"}},{"id":"landcover_sand","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"sand"],"paint":{"fill-color":"rgba(247, 239, 195, 1)"}},{"id":"aeroway_fill","type":"fill","source":"openmaptiles","source-layer":"aeroway","minzoom":11,"filter":["match",["geometry-type"],["MultiPolygon","Polygon"],true,false],"paint":{"fill-color":"rgba(229, 228, 224, 1)","fill-opacity":0.7}},{"id":"aeroway_runway","type":"line","source":"openmaptiles","source-layer":"aeroway","minzoom":11,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","class"],"runway"]],"paint":{"line-color":"#f0ede9","line-width":["interpolate",["exponential",1.2],["zoom"],11,3,20,16]}},{"id":"aeroway_taxiway","type":"line","source":"openmaptiles","source-layer":"aeroway","minzoom":11,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","class"],"taxiway"]],"paint":{"line-color":"#f0ede9","line-width":["interpolate",["exponential",1.2],["zoom"],11,0.5,20,6]}},{"id":"tunnel_motorway_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"tunnel_service_track_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfcdca","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"tunnel_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"tunnel_street_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["street","street_limited"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfcdca","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,5,16,9.5,20,21.5]}},{"id":"tunnel_secondary_tertiary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"tunnel_trunk_primary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"tunnel_motorway_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"tunnel_path_pedestrian","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"tunnel"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"hsl(0,0%,100%)","line-dasharray":[1,0.75],"line-width":["interpolate",["exponential",1.2],["zoom"],14,0.5,20,10]}},{"id":"tunnel_motorway_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#fc8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"tunnel_service_track","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"tunnel_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff4c6","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"tunnel_minor","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["minor"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,3.2,16,7,20,19]}},{"id":"tunnel_secondary_tertiary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff4c6","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,7,0.5,20,10]}},{"id":"tunnel_trunk_primary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff4c6","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"tunnel_motorway","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffdaa6","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"tunnel_major_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["rail"],true,false]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"tunnel_major_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["==",["get","class"],"rail"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"tunnel_transit_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["transit"],true,false]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"tunnel_transit_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["==",["get","class"],"transit"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"road_area_pattern","type":"fill","source":"openmaptiles","source-layer":"transportation","filter":["match",["geometry-type"],["MultiPolygon","Polygon"],true,false],"paint":{"fill-pattern":"pedestrian_polygon"}},{"id":"road_motorway_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_service_track_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["service","track"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfcdca","line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"road_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_minor_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfcdca","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,5,16,9.5,20,21.5]}},{"id":"road_secondary_tertiary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"road_trunk_primary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_motorway_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_path_pedestrian","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":14,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["path","pedestrian"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"hsl(0,0%,100%)","line-dasharray":[1,0.7],"line-width":["interpolate",["exponential",1.2],["zoom"],14,1,20,10]}},{"id":"road_motorway_link","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#fc8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_service_track","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["service","track"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"road_link","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","ramp"],1],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_minor","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,3.2,16,7,20,19]}},{"id":"road_secondary_tertiary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,8,0.5,20,13]}},{"id":"road_trunk_primary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"road_motorway","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":["interpolate",["linear"],["zoom"],5,"hsl(26,87%,62%)",6,"#fc8"],"line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"road_major_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"rail"]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"road_major_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"rail"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"road_transit_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"transit"]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"road_transit_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"transit"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"road_one_way_arrow","type":"symbol","source":"openmaptiles","source-layer":"transportation","minzoom":16,"filter":["==",["get","oneway"],1],"layout":{"icon-image":"arrow","symbol-placement":"line"}},{"id":"road_one_way_arrow_opposite","type":"symbol","source":"openmaptiles","source-layer":"transportation","minzoom":16,"filter":["==",["get","oneway"],-1],"layout":{"icon-image":"arrow","icon-rotate":180,"symbol-placement":"line"}},{"id":"bridge_motorway_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_service_track_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfcdca","line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"bridge_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_street_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["street","street_limited"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"hsl(36,6%,74%)","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,5,16,9.5,20,25]}},{"id":"bridge_path_pedestrian_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"bridge"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"hsl(35,6%,80%)","line-dasharray":[1,0],"line-width":["interpolate",["exponential",1.2],["zoom"],14,1.5,20,18]}},{"id":"bridge_secondary_tertiary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"bridge_trunk_primary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_motorway_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#e9ac77","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_path_pedestrian","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"bridge"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"hsl(0,0%,100%)","line-dasharray":[1,0.3],"line-width":["interpolate",["exponential",1.2],["zoom"],14,0.5,20,10]}},{"id":"bridge_motorway_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#fc8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_service_track","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"bridge_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_street","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["minor"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fff","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,3.2,16,7,20,19]}},{"id":"bridge_secondary_tertiary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,7,0.5,20,10]}},{"id":"bridge_trunk_primary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#fea","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_motorway","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#fc8","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_major_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"rail"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"bridge_major_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"rail"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"bridge_transit_rail","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"transit"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#bbb","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"bridge_transit_rail_hatching","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"transit"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#bbb","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"building","type":"fill","source":"openmaptiles","source-layer":"building","minzoom":13,"maxzoom":14,"paint":{"fill-color":"hsl(35,8%,85%)","fill-outline-color":["interpolate",["linear"],["zoom"],13,"hsla(35,6%,79%,0.32)",14,"hsl(35,6%,79%)"]}},{"id":"building-3d","type":"fill-extrusion","source":"openmaptiles","source-layer":"building","minzoom":14,"paint":{"fill-extrusion-base":["get","render_min_height"],"fill-extrusion-color":"hsl(35,8%,85%)","fill-extrusion-height":["get","render_height"],"fill-extrusion-opacity":0.8}},{"id":"boundary_3","type":"line","source":"openmaptiles","source-layer":"boundary","minzoom":5,"filter":["all",[">=",["get","admin_level"],3],["<=",["get","admin_level"],6],["!=",["get","maritime"],1],["!=",["get","disputed"],1],["!",["has","claimed_by"]]],"paint":{"line-color":"hsl(0,0%,70%)","line-dasharray":[1,1],"line-width":["interpolate",["linear",1],["zoom"],7,1,11,2]}},{"id":"boundary_2","type":"line","source":"openmaptiles","source-layer":"boundary","filter":["all",["==",["get","admin_level"],2],["!=",["get","maritime"],1],["!=",["get","disputed"],1],["!",["has","claimed_by"]]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"hsl(248,1%,41%)","line-opacity":["interpolate",["linear"],["zoom"],0,0.4,4,1],"line-width":["interpolate",["linear"],["zoom"],3,1,5,1.2,12,3]}},{"id":"boundary_disputed","type":"line","source":"openmaptiles","source-layer":"boundary","filter":["all",["!=",["get","maritime"],1],["==",["get","disputed"],1]],"paint":{"line-color":"hsl(248,1%,41%)","line-dasharray":[1,2],"line-width":["interpolate",["linear"],["zoom"],3,1,5,1.2,12,3]}},{"id":"waterway_line_label","type":"symbol","source":"openmaptiles","source-layer":"waterway","minzoom":10,"filter":["match",["geometry-type"],["LineString","MultiLineString"],true,false],"layout":{"symbol-placement":"line","symbol-spacing":350,"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":14},"paint":{"text-color":"#74aee9","text-halo-color":"rgba(255,255,255,0.7)","text-halo-width":1.5}},{"id":"water_name_point_label","type":"symbol","source":"openmaptiles","source-layer":"water_name","filter":["match",["geometry-type"],["MultiPoint","Point"],true,false],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":["interpolate",["linear"],["zoom"],0,10,8,14]},"paint":{"text-color":"#495e91","text-halo-color":"rgba(255,255,255,0.7)","text-halo-width":1.5}},{"id":"water_name_line_label","type":"symbol","source":"openmaptiles","source-layer":"water_name","filter":["match",["geometry-type"],["LineString","MultiLineString"],true,false],"layout":{"symbol-placement":"line","symbol-spacing":350,"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":14},"paint":{"text-color":"#495e91","text-halo-color":"rgba(255,255,255,0.7)","text-halo-width":1.5}},{"id":"poi_r20","type":"symbol","source":"openmaptiles","source-layer":"poi","minzoom":18,"filter":["all",["match",["geometry-type"],["MultiPoint","Point"],true,false],[">=",["get","rank"],20],["!",["match",["coalesce",["get","class"],""],["bar","beer"],true,false]],["!",["match",["coalesce",["get","subclass"],""],["bar","pub","nightclub","biergarten","stripclub","brothel","swingerclub","erotic","adult","alcohol","wine","brewery","love_hotel","hookah_lounge","casino","gambling","bookmaker","lottery","tobacco","winery","distillery","vineyard","e-cigarette","cannabis","adult_gaming_centre"],true,false]]],"layout":{"icon-image":["match",["get","class"],["restaurant","fast_food","cafe","bar","pub","food_court","ice_cream","bakery","food","beer","deli","confectionery"],"vela-poi-food",["shop","grocery","supermarket","convenience","clothing_store","mall","department_store","jewelry","gift","books","furniture","hardware","florist","mobile_phone","optician","hairdresser","laundry","butcher","greengrocer","marketplace","car","bicycle","outdoor","chemist","shoes","toys"],"vela-poi-shop",["lodging"],"vela-poi-lodging",["fuel"],"vela-poi-fuel",["parking","bicycle_parking"],"vela-poi-parking",["park","garden","nature_reserve","golf","pitch","playground","dog_park","picnic_site"],"vela-poi-park",["hospital","pharmacy","doctors","dentist","veterinary","clinic"],"vela-poi-health",["school","college","university","library","kindergarten"],"vela-poi-edu",["bank","atm","post","police","fire_station","town_hall","courthouse","place_of_worship","cemetery","community_centre"],"vela-poi-civic",["museum","art_gallery","cinema","theatre","attraction","gallery","information","artwork","viewpoint","aquarium","zoo"],"vela-poi-culture",["stadium","sports","sports_centre","fitness_centre","swimming_pool"],"vela-poi-sport",["bus","railway","aerodrome","station","subway","tram","ferry_terminal","airport"],"vela-poi-transit","vela-poi-default"],"text-anchor":"top","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-max-width":9,"text-offset":[0,1.1],"text-size":12,"icon-size":0.5},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-color":"#ffffff","text-halo-width":1}},{"id":"poi_r7","type":"symbol","source":"openmaptiles","source-layer":"poi","minzoom":17,"filter":["all",["match",["geometry-type"],["MultiPoint","Point"],true,false],[">=",["get","rank"],7],["<",["get","rank"],20],["!",["match",["coalesce",["get","class"],""],["bar","beer"],true,false]],["!",["match",["coalesce",["get","subclass"],""],["bar","pub","nightclub","biergarten","stripclub","brothel","swingerclub","erotic","adult","alcohol","wine","brewery","love_hotel","hookah_lounge","casino","gambling","bookmaker","lottery","tobacco","winery","distillery","vineyard","e-cigarette","cannabis","adult_gaming_centre"],true,false]]],"layout":{"icon-image":["match",["get","class"],["restaurant","fast_food","cafe","bar","pub","food_court","ice_cream","bakery","food","beer","deli","confectionery"],"vela-poi-food",["shop","grocery","supermarket","convenience","clothing_store","mall","department_store","jewelry","gift","books","furniture","hardware","florist","mobile_phone","optician","hairdresser","laundry","butcher","greengrocer","marketplace","car","bicycle","outdoor","chemist","shoes","toys"],"vela-poi-shop",["lodging"],"vela-poi-lodging",["fuel"],"vela-poi-fuel",["parking","bicycle_parking"],"vela-poi-parking",["park","garden","nature_reserve","golf","pitch","playground","dog_park","picnic_site"],"vela-poi-park",["hospital","pharmacy","doctors","dentist","veterinary","clinic"],"vela-poi-health",["school","college","university","library","kindergarten"],"vela-poi-edu",["bank","atm","post","police","fire_station","town_hall","courthouse","place_of_worship","cemetery","community_centre"],"vela-poi-civic",["museum","art_gallery","cinema","theatre","attraction","gallery","information","artwork","viewpoint","aquarium","zoo"],"vela-poi-culture",["stadium","sports","sports_centre","fitness_centre","swimming_pool"],"vela-poi-sport",["bus","railway","aerodrome","station","subway","tram","ferry_terminal","airport"],"vela-poi-transit","vela-poi-default"],"text-anchor":"top","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-max-width":9,"text-offset":[0,1.1],"text-size":12,"icon-size":0.5},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-color":"#ffffff","text-halo-width":1}},{"id":"poi_r1","type":"symbol","source":"openmaptiles","source-layer":"poi","minzoom":15,"filter":["all",["match",["geometry-type"],["MultiPoint","Point"],true,false],[">=",["get","rank"],1],["<",["get","rank"],7],["!",["match",["coalesce",["get","class"],""],["bar","beer"],true,false]],["!",["match",["coalesce",["get","subclass"],""],["bar","pub","nightclub","biergarten","stripclub","brothel","swingerclub","erotic","adult","alcohol","wine","brewery","love_hotel","hookah_lounge","casino","gambling","bookmaker","lottery","tobacco","winery","distillery","vineyard","e-cigarette","cannabis","adult_gaming_centre"],true,false]]],"layout":{"icon-image":["match",["get","class"],["restaurant","fast_food","cafe","bar","pub","food_court","ice_cream","bakery","food","beer","deli","confectionery"],"vela-poi-food",["shop","grocery","supermarket","convenience","clothing_store","mall","department_store","jewelry","gift","books","furniture","hardware","florist","mobile_phone","optician","hairdresser","laundry","butcher","greengrocer","marketplace","car","bicycle","outdoor","chemist","shoes","toys"],"vela-poi-shop",["lodging"],"vela-poi-lodging",["fuel"],"vela-poi-fuel",["parking","bicycle_parking"],"vela-poi-parking",["park","garden","nature_reserve","golf","pitch","playground","dog_park","picnic_site"],"vela-poi-park",["hospital","pharmacy","doctors","dentist","veterinary","clinic"],"vela-poi-health",["school","college","university","library","kindergarten"],"vela-poi-edu",["bank","atm","post","police","fire_station","town_hall","courthouse","place_of_worship","cemetery","community_centre"],"vela-poi-civic",["museum","art_gallery","cinema","theatre","attraction","gallery","information","artwork","viewpoint","aquarium","zoo"],"vela-poi-culture",["stadium","sports","sports_centre","fitness_centre","swimming_pool"],"vela-poi-sport",["bus","railway","aerodrome","station","subway","tram","ferry_terminal","airport"],"vela-poi-transit","vela-poi-default"],"text-anchor":"top","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-max-width":9,"text-offset":[0,1.1],"text-size":12,"icon-size":0.5},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-color":"#ffffff","text-halo-width":1}},{"id":"poi_transit","type":"symbol","source":"openmaptiles","source-layer":"poi","filter":["match",["get","class"],["airport","bus","rail"],true,false],"layout":{"icon-image":["to-string",["get","class"]],"icon-size":0.7,"text-anchor":"left","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-max-width":9,"text-offset":[0.9,0],"text-size":12},"paint":{"text-color":"#2e5a80","text-halo-blur":0.5,"text-halo-color":"#ffffff","text-halo-width":1}},{"id":"highway-name-path","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":15,"filter":["==",["get","class"],"path"],"layout":{"symbol-placement":"line","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-rotation-alignment":"map","text-size":["interpolate",["linear"],["zoom"],13,12,14,13]},"paint":{"text-color":"hsl(30,23%,62%)","text-halo-color":"#f8f4f0","text-halo-width":0.5}},{"id":"highway-name-minor","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":14,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","class"],["minor","service","track"],true,false]],"layout":{"symbol-placement":"line","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-rotation-alignment":"map","text-size":["interpolate",["linear"],["zoom"],13,12,14,13,16,14,18,15]},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-width":1}},{"id":"highway-name-major","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":12.2,"filter":["match",["get","class"],["primary","secondary","tertiary","trunk"],true,false],"layout":{"symbol-placement":"line","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-rotation-alignment":"map","text-size":["interpolate",["linear"],["zoom"],13,12,14,13,16,14,18,15]},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-width":1}},{"id":"highway-shield-non-us","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":8,"filter":["all",["<=",["get","ref_length"],6],["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","network"],["us-highway","us-interstate","us-state"],false,true]],"layout":{"icon-image":["concat","road_",["get","ref_length"]],"icon-rotation-alignment":"viewport","icon-size":1,"symbol-placement":["step",["zoom"],"point",11,"line"],"symbol-spacing":200,"text-field":["to-string",["get","ref"]],"text-font":["Roboto Regular"],"text-rotation-alignment":"viewport","text-size":10}},{"id":"highway-shield-us-interstate","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":7,"filter":["all",["<=",["get","ref_length"],6],["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","network"],["us-interstate"],true,false]],"layout":{"icon-image":["concat",["get","network"],"_",["get","ref_length"]],"icon-rotation-alignment":"viewport","icon-size":1,"symbol-placement":["step",["zoom"],"point",7,"line",8,"line"],"symbol-spacing":200,"text-field":["to-string",["get","ref"]],"text-font":["Roboto Regular"],"text-rotation-alignment":"viewport","text-size":10}},{"id":"road_shield_us","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":9,"filter":["all",["<=",["get","ref_length"],6],["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","network"],["us-highway","us-state"],true,false]],"layout":{"icon-image":["concat",["get","network"],"_",["get","ref_length"]],"icon-rotation-alignment":"viewport","icon-size":1,"symbol-placement":["step",["zoom"],"point",11,"line"],"symbol-spacing":200,"text-field":["to-string",["get","ref"]],"text-font":["Roboto Regular"],"text-rotation-alignment":"viewport","text-size":10}},{"id":"airport","type":"symbol","source":"openmaptiles","source-layer":"aerodrome_label","minzoom":10,"filter":["all",["has","iata"]],"layout":{"icon-image":"airport_11","icon-size":1,"text-anchor":"top","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-max-width":9,"text-offset":[0,0.6],"text-optional":true,"text-padding":2,"text-size":12},"paint":{"text-color":"#666","text-halo-blur":0.5,"text-halo-color":"#ffffff","text-halo-width":1}},{"id":"label_other","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":8,"filter":["match",["get","class"],["city","continent","country","state","town","village"],false,true],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-letter-spacing":0.1,"text-max-width":9,"text-size":["interpolate",["linear"],["zoom"],8,9,12,10],"text-transform":"uppercase"},"paint":{"text-color":"#333","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_village","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":9,"filter":["==",["get","class"],"village"],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",10,""],"icon-optional":false,"icon-size":0.2,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-max-width":8,"text-size":["interpolate",["exponential",1.2],["zoom"],7,10,11,12]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_town","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":6,"filter":["==",["get","class"],"town"],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",10,""],"icon-optional":false,"icon-size":0.2,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-max-width":8,"text-size":["interpolate",["exponential",1.2],["zoom"],7,12,11,14]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_state","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":5,"maxzoom":8,"filter":["==",["get","class"],"state"],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Italic"],"text-letter-spacing":0.2,"text-max-width":9,"text-size":["interpolate",["linear"],["zoom"],5,10,8,14],"text-transform":"uppercase"},"paint":{"text-color":"#333","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_city","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":3,"filter":["all",["==",["get","class"],"city"],["!=",["get","capital"],2]],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",9,""],"icon-optional":false,"icon-size":0.4,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Regular"],"text-max-width":8,"text-offset":[0,-0.1],"text-size":["interpolate",["exponential",1.2],["zoom"],4,11,7,13,11,18]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_city_capital","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":3,"filter":["all",["==",["get","class"],"city"],["==",["get","capital"],2]],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",9,""],"icon-optional":false,"icon-size":0.5,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Medium"],"text-max-width":8,"text-offset":[0,-0.2],"text-size":["interpolate",["exponential",1.2],["zoom"],4,12,7,14,11,20]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_country_3","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":2,"maxzoom":9,"filter":["all",["==",["get","class"],"country"],[">=",["get","rank"],3]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Medium"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],3,9,7,17]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_country_2","type":"symbol","source":"openmaptiles","source-layer":"place","maxzoom":9,"filter":["all",["==",["get","class"],"country"],["==",["get","rank"],2]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Medium"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],2,9,5,17]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}},{"id":"label_country_1","type":"symbol","source":"openmaptiles","source-layer":"place","maxzoom":9,"filter":["all",["==",["get","class"],"country"],["==",["get","rank"],1]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Roboto Medium"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],1,9,4,17]},"paint":{"text-color":"#000","text-halo-blur":1,"text-halo-color":"#fff","text-halo-width":1}}]}
 \ No newline at end of file
+diff --git a/app/src/main/java/app/vela/MainActivity.kt b/app/src/main/java/app/vela/MainActivity.kt
+index bf40d07c..936a0e5b 100644
+--- a/app/src/main/java/app/vela/MainActivity.kt
++++ b/app/src/main/java/app/vela/MainActivity.kt
+@@ -171,6 +171,7 @@ class MainActivity : ComponentActivity() {
+         val typing = event.isPrintingKey
+         if (!typing && app.vela.ui.MapKeys.handle(event)) return true
+         if (super.dispatchKeyEvent(event)) return true
++        if (app.vela.ui.SoftKeys.handle(event) { onBackPressedDispatcher.onBackPressed() }) return true
+         return typing && app.vela.ui.MapKeys.handle(event)
+     }
+ 
 diff --git a/app/src/main/java/app/vela/VelaApp.kt b/app/src/main/java/app/vela/VelaApp.kt
 index e1f97cf8..5d0c2bf2 100644
 --- a/app/src/main/java/app/vela/VelaApp.kt
@@ -4283,6 +4386,50 @@ index 35cce044..c6368605 100644
      }
  
      /** The same Place a tap on the map builds from the feature (VelaMapView's open-places tap). */
+diff --git a/app/src/main/java/app/vela/ui/DpadFocus.kt b/app/src/main/java/app/vela/ui/DpadFocus.kt
+index 2692bce5..a2e7f242 100644
+--- a/app/src/main/java/app/vela/ui/DpadFocus.kt
++++ b/app/src/main/java/app/vela/ui/DpadFocus.kt
+@@ -349,6 +349,13 @@ fun Modifier.dpadFieldEscape(): Modifier = composed {
+  * (a teal ring on the teal ON-switch read as "green on green"). Overridable per call via ringColor. */
+ private val DpadFocusRing = androidx.compose.ui.graphics.Color(0xFFFF6D00)
+ 
++/** The ring's width: 3 dp, and never under 3 physical pixels. On a 240 px keypad screen
++ *  [AdaptiveDensity] makes 3 dp two pixels, too thin to find at a glance. A border draws inside
++ *  the control's bounds, so a wider ring moves nothing. */
++@Composable
++private fun ringWidth(): androidx.compose.ui.unit.Dp =
++    with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(3.dp, 3f.toDp()) }
++
+ /**
+  * A clearly visible focus ring for D-pad traversal, drawn only while the element (or a
+  * descendant - Material buttons host their own focus target) holds focus AND the UI is
+@@ -368,6 +375,7 @@ fun Modifier.dpadHighlight(
+     // On a D-pad-first device the input mode may still read Touch until the first key
+     // event, so honor dpadFirst directly - rings must be visible from the very start.
+     val show = focused && (dpadFirst || inputModeManager.inputMode == InputMode.Keyboard)
++    val width = ringWidth()
+     this
+         .onFocusEvent { focused = it.hasFocus }
+         .then(
+@@ -376,7 +384,7 @@ fun Modifier.dpadHighlight(
+                 // controls - a teal ring on the ON (teal) switch was invisible, "green on green" (tester
+                 // 2026-07-19). Orange contrasts on teal, gray, and both light/dark; 3dp reads clearly at
+                 // arm's length and stays unmistakable after looking away.
+-                Modifier.border(3.dp, ringColor ?: DpadFocusRing, shape)
++                Modifier.border(width, ringColor ?: DpadFocusRing, shape)
+             } else {
+                 Modifier
+             },
+@@ -392,7 +400,7 @@ fun Modifier.dpadHighlight(
+  * row's focus with `onFocusEvent` and hand it to this on a box around the trailing control.
+  */
+ fun Modifier.dpadRingWhen(active: Boolean, shape: Shape): Modifier =
+-    if (active) this.border(3.dp, DpadFocusRing, shape) else this
++    if (active) composed { this.border(ringWidth(), DpadFocusRing, shape) } else this
+ 
+ /**
+  * `clickable` that drops Material's FOCUS state layer while a key user is driving, keeping the
 diff --git a/app/src/main/java/app/vela/ui/FullPlaceLoad.kt b/app/src/main/java/app/vela/ui/FullPlaceLoad.kt
 index 1581c3f0..81cf57fe 100644
 --- a/app/src/main/java/app/vela/ui/FullPlaceLoad.kt
@@ -4338,6 +4485,42 @@ index b594ef36..1cf0007b 100644
 -    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
 -    private const val KEY = "live_reviews_panel"
  }
+diff --git a/app/src/main/java/app/vela/ui/MapKeys.kt b/app/src/main/java/app/vela/ui/MapKeys.kt
+index d49ef894..6c229bcb 100644
+--- a/app/src/main/java/app/vela/ui/MapKeys.kt
++++ b/app/src/main/java/app/vela/ui/MapKeys.kt
+@@ -83,7 +83,17 @@ object MapKeys {
+ 
+     fun init(context: Context) {
+         val p = prefs(context)
+-        for (a in Action.entries) codes.getValue(a).intValue = p.getInt(a.pref, 0)
++        // Nova is built for keypad phones: with no map key ever saved, the keypad layout is the
++        // default, so 1 to 9 move the map from the first launch. Clearing keys in Settings saves
++        // them as 0, which is kept.
++        if (Action.entries.none { p.contains(it.pref) }) {
++            val e = p.edit()
++            for (a in Action.entries) e.putInt(a.pref, KEYPAD[a] ?: 0)
++            e.apply()
++            for (a in Action.entries) codes.getValue(a).intValue = KEYPAD[a] ?: 0
++        } else {
++            for (a in Action.entries) codes.getValue(a).intValue = p.getInt(a.pref, 0)
++        }
+         crosshair.value = p.getBoolean(CROSSHAIR_PREF, true)
+     }
+ 
+@@ -103,7 +113,11 @@ object MapKeys {
+ 
+     /** The action [keyCode] is set to, or null. */
+     fun actionFor(keyCode: Int): Action? =
+-        if (keyCode == 0) null else codes.entries.firstOrNull { it.value.intValue == keyCode }?.key
++        if (keyCode == 0) null else codes.entries.firstOrNull { it.value.intValue == keyCode }?.key ?: FIXED[keyCode]
++
++    /** Keypad keys that zoom when no action has them: * out and # in, as on feature-phone maps.
++     *  Giving either key to an action in Settings takes it from here. */
++    private val FIXED = mapOf(KeyEvent.KEYCODE_STAR to Action.ZOOM_OUT, KeyEvent.KEYCODE_POUND to Action.ZOOM_IN)
+ 
+     /** Keys that cannot be assigned: the app is driven with them. */
+     fun assignable(keyCode: Int): Boolean = keyCode !in RESERVED && keyCode != KeyEvent.KEYCODE_UNKNOWN
 diff --git a/app/src/main/java/app/vela/ui/PlaceContent.kt b/app/src/main/java/app/vela/ui/PlaceContent.kt
 index 9f00d0b1..1d7cdb73 100644
 --- a/app/src/main/java/app/vela/ui/PlaceContent.kt
@@ -4469,6 +4652,109 @@ index c13c0b96..baa85efa 100644
          Chip(R.string.cat_ev, "EV charging station", Sym.EvStation),
          Chip(R.string.cat_parking, "Parking", Sym.LocalParking),
          Chip(R.string.cat_pharmacy, "Pharmacy", Sym.LocalPharmacy),
+diff --git a/app/src/main/java/app/vela/ui/SoftKeys.kt b/app/src/main/java/app/vela/ui/SoftKeys.kt
+new file mode 100644
+index 00000000..d8c8f285
+--- /dev/null
++++ b/app/src/main/java/app/vela/ui/SoftKeys.kt
+@@ -0,0 +1,31 @@
++package app.vela.ui
++
++import android.view.KeyEvent
++import androidx.compose.runtime.mutableIntStateOf
++
++/**
++ * The two soft keys under a keypad phone's screen. A key no screen used acts here: the left one
++ * opens search while the map shows, the right one goes back. A screen that handles either key
++ * itself keeps it.
++ */
++object SoftKeys {
++    /** Bumped by the left soft key; the map's search bar arms its field on a change. */
++    val searchTick = mutableIntStateOf(0)
++
++    /** True when [keyCode] is a soft key this object acts on. */
++    fun isSoftKey(keyCode: Int): Boolean = keyCode == KeyEvent.KEYCODE_SOFT_LEFT || keyCode == KeyEvent.KEYCODE_SOFT_RIGHT
++
++    /**
++     * Acts on a soft key nothing else took. Acts on the key's up, and takes its down too so the
++     * system does not see half a press. True when the event was a soft key.
++     */
++    fun handle(event: KeyEvent, back: () -> Unit): Boolean {
++        if (!isSoftKey(event.keyCode)) return false
++        if (event.action != KeyEvent.ACTION_UP || event.isCanceled) return true
++        when (event.keyCode) {
++            KeyEvent.KEYCODE_SOFT_LEFT -> if (MapKeys.mapShowing) searchTick.intValue++
++            KeyEvent.KEYCODE_SOFT_RIGHT -> back()
++        }
++        return true
++    }
++}
+diff --git a/app/src/main/java/app/vela/ui/VelaMenu.kt b/app/src/main/java/app/vela/ui/VelaMenu.kt
+index a80cdf76..1072733f 100644
+--- a/app/src/main/java/app/vela/ui/VelaMenu.kt
++++ b/app/src/main/java/app/vela/ui/VelaMenu.kt
+@@ -109,7 +109,7 @@ fun VelaMenuScope.toggleItem(text: String, checked: Boolean, onToggle: (Boolean)
+         ) {
+             Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+             Spacer(Modifier.width(16.dp))
+-            Switch(checked = checked, onCheckedChange = onToggle)
++            Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = onToggle)
+         }
+         return
+     }
+@@ -144,7 +144,7 @@ fun VelaMenuScope.toggleItem(text: String, checked: Boolean, onToggle: (Boolean)
+     ) {
+         Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+         Spacer(Modifier.width(16.dp))
+-        Switch(checked = checked, onCheckedChange = onToggle)
++        Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = onToggle)
+     }
+ }
+ 
+@@ -156,7 +156,7 @@ fun VelaMenuScope.item(text: String, icon: ImageVector? = null, onClick: () -> U
+     if (!dpad) {
+         // Explicit themed ink: the popup's default let some items render full black next
+         // to the app's softer text (the results Price/Sort menus, user 2026-07-11).
+-        DropdownMenuItem(
++        DropdownMenuItem(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)),
+             text = { Text(text, color = MaterialTheme.colorScheme.onSurface) },
+             leadingIcon = icon?.let { { Icon(it, contentDescription = null) } },
+             onClick = onClick,
+diff --git a/app/src/main/java/app/vela/ui/WelcomeScreen.kt b/app/src/main/java/app/vela/ui/WelcomeScreen.kt
+index b224b669..91b9a912 100644
+--- a/app/src/main/java/app/vela/ui/WelcomeScreen.kt
++++ b/app/src/main/java/app/vela/ui/WelcomeScreen.kt
+@@ -370,7 +370,7 @@ private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: S
+             Modifier.padding(start = 8.dp, end = 18.dp, top = 14.dp, bottom = 14.dp),
+             verticalAlignment = Alignment.CenterVertically,
+         ) {
+-            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 10.dp))
++            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 10.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape))
+             Column {
+                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                 Spacer(Modifier.height(2.dp))
+diff --git a/app/src/main/java/app/vela/ui/map/LayersPanel.kt b/app/src/main/java/app/vela/ui/map/LayersPanel.kt
+index eed5f902..cbf647b5 100644
+--- a/app/src/main/java/app/vela/ui/map/LayersPanel.kt
++++ b/app/src/main/java/app/vela/ui/map/LayersPanel.kt
+@@ -99,7 +99,7 @@ internal fun BoxScope.LayersCorner(vm: MapViewModel, landscapeChrome: Boolean, d
+             shadowElevation = 3.dp,
+             modifier = Modifier.size(42.dp).dpadHighlight(CircleShape),
+         ) {
+-            IconButton(onClick = { open = true }) {
++            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { open = true }) {
+                 Icon(
+                     SymOutlined.Layers,
+                     contentDescription = stringResource(R.string.map_layers),
+@@ -308,7 +308,7 @@ private fun SwitchRow(text: String, checked: Boolean, onToggle: (Boolean) -> Uni
+     ) {
+         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+         Spacer(Modifier.width(12.dp))
+-        Switch(checked = checked, onCheckedChange = null)
++        Switch(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), checked = checked, onCheckedChange = null)
+     }
+ }
+ 
 diff --git a/app/src/main/java/app/vela/ui/map/MapFloaters.kt b/app/src/main/java/app/vela/ui/map/MapFloaters.kt
 index 7bb6a7d0..4e19cb1b 100644
 --- a/app/src/main/java/app/vela/ui/map/MapFloaters.kt
@@ -4484,10 +4770,36 @@ index 7bb6a7d0..4e19cb1b 100644
  }
  
 diff --git a/app/src/main/java/app/vela/ui/map/MapScreen.kt b/app/src/main/java/app/vela/ui/map/MapScreen.kt
-index 7a2e9b37..d0b7d884 100644
+index 7a2e9b37..dae54008 100644
 --- a/app/src/main/java/app/vela/ui/map/MapScreen.kt
 +++ b/app/src/main/java/app/vela/ui/map/MapScreen.kt
-@@ -2201,7 +2201,8 @@ fun MapScreen(
+@@ -192,6 +192,7 @@ import androidx.compose.ui.input.key.KeyEventType
+ import androidx.compose.ui.input.key.key
+ import androidx.compose.ui.input.key.onKeyEvent
+ import androidx.compose.ui.input.key.type
++import androidx.compose.ui.input.key.onPreviewKeyEvent
+ import app.vela.ui.dpadHighlight
+ import app.vela.ui.dpadLongClick
+ import app.vela.ui.dpadFieldEscape
+@@ -1659,7 +1660,7 @@ fun MapScreen(
+         if (!state.navigating && state.showSearchThisArea && state.selected == null && !searchOpen && !resultsShown) {
+             ElevatedButton(
+                 onClick = vm::searchThisArea,
+-                modifier = Modifier
++                modifier = (Modifier
+                     .align(Alignment.BottomCenter)
+                     .navigationBarsPadding()
+                     // Landscape with the results panel on the left: centered in the map beside it
+@@ -1667,7 +1668,7 @@ fun MapScreen(
+                     .padding(
+                         start = if (landscapeChrome && state.results.isNotEmpty()) sidePanelWidthDp else 0.dp,
+                         bottom = if (landscapeChrome && state.results.isNotEmpty()) 24.dp else 24.dp + chromeLift,
+-                    ),
++                    )).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+             ) {
+                 Icon(Sym.Refresh, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                 Text(stringResource(R.string.mapscreen_search_this_area))
+@@ -2201,7 +2202,8 @@ fun MapScreen(
          // In-app Street View (keyless pano tiles on a GL sphere). HALF-SCREEN over the map by
          // default (Google-style: the map underneath shows a rotating view cone at the pano and
          // eases along as you walk), with a corner button to go full screen.
@@ -4497,7 +4809,7 @@ index 7a2e9b37..d0b7d884 100644
              app.vela.ui.place.StreetViewScreen(
                  pano = state.streetView,
                  bitmap = state.streetViewBitmap,
-@@ -2632,7 +2633,8 @@ fun MapScreen(
+@@ -2632,7 +2634,8 @@ fun MapScreen(
                  }
                  if (bareMap) {
                      // A newer release on GitHub (self-updater; the check is a Settings toggle).
@@ -4507,6 +4819,221 @@ index 7a2e9b37..d0b7d884 100644
                          UpdateCard(
                              versionName = u.versionName,
                              notes = u.notes,
+@@ -3187,7 +3190,7 @@ private fun SearchResults(
+                 ) {
+                     if (mapLayers != null) Box {
+                         var layerMenu by remember { mutableStateOf(false) }
+-                        ElevatedFilterChip(
++                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = mapLayers.hidden.isNotEmpty(),
+                             onClick = { layerMenu = true },
+                             label = { Text(stringResource(R.string.mapscreen_layers_chip)) },
+@@ -3204,7 +3207,7 @@ private fun SearchResults(
+                     }
+                     // A custom map's markers are not business listings: no hours, rating or price to filter by.
+                     if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null }) {
+-                    ElevatedFilterChip(
++                    ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                         selected = openOnly,
+                         onClick = { openOnly = !openOnly; app.vela.ui.SearchActions.openNow?.invoke(openOnly) },
+                         label = { Text(stringResource(R.string.mapscreen_filter_open_now)) },
+@@ -3218,7 +3221,7 @@ private fun SearchResults(
+                     // Sort: a menu (Relevance / Rating / Distance). LEFT of the filters like
+                     // Google's results header (user 2026-07-13).
+                     Box {
+-                        ElevatedFilterChip(
++                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = sortMode > 0,
+                             onClick = { sortMenu = true },
+                             label = {
+@@ -3244,7 +3247,7 @@ private fun SearchResults(
+                     // Rating floor: a MENU of Google's tiers (3.5+/4.0+/4.5+) — the old fixed
+                     // 4.0★ toggle couldn't say what it did or offer another bar.
+                     Box {
+-                        ElevatedFilterChip(
++                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = minRating > 0.0,
+                             onClick = { ratingMenu = true },
+                             label = { Text(if (minRating > 0.0) String.format(Locale.US, "%.1f+ ★", minRating) else stringResource(R.string.mapscreen_filter_rating)) },
+@@ -3262,7 +3265,7 @@ private fun SearchResults(
+                     }
+                     // Price ceiling: a menu of the four levels instead of blind cycling.
+                     Box {
+-                        ElevatedFilterChip(
++                        ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = priceMax > 0,
+                             onClick = { priceMenu = true },
+                             label = { Text(if (priceMax == 0) stringResource(R.string.mapscreen_filter_price) else "≤ " + "$".repeat(priceMax)) },
+@@ -3279,7 +3282,7 @@ private fun SearchResults(
+                         }
+                     }
+                     // Wheelchair accessible — the one attribute filter the keyless response supports.
+-                    ElevatedFilterChip(
++                    ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                         selected = accessibleOnly,
+                         onClick = { accessibleOnly = !accessibleOnly },
+                         label = { Text(stringResource(R.string.mapscreen_filter_accessible)) },
+@@ -3351,7 +3354,7 @@ private fun SearchResults(
+ 
+ /** One Google-style result card: photo strip, text block, action pills. Split out of
+  *  SearchResults: the list body overflowed the 64KB per-method bytecode limit. */
+-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
++@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
+ @Composable
+ private fun ResultPlaceCard(
+     place: Place,
+@@ -3373,10 +3376,20 @@ private fun ResultPlaceCard(
+     val gallery = remember(place.id, place.photoUrls, photosOk) { if (photosOk) place.photoUrls.take(3) else emptyList() }
+     // Google-style result card: photo strip FIRST (full-bleed), then the text
+     // block, then the action pills. Cards breathe with a plain gap, no bars.
++    // D-pad: the card is one focus stop and its action pills sit inside it, where Up and Down
++    // never land. Right on the focused card steps into the pills, Directions first.
++    val cardFocusManager = LocalFocusManager.current
++    var cardFocused by remember { mutableStateOf(false) }
+     Column(
+         Modifier
+             .fillMaxWidth()
+             .then(if (selected == true) Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)) else Modifier)
++            .onPreviewKeyEvent { e ->
++                cardFocused && e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown &&
++                    e.key == androidx.compose.ui.input.key.Key.DirectionRight &&
++                    cardFocusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Enter)
++            }
++            .onFocusChanged { cardFocused = it.isFocused }
+             .dpadHighlight(RoundedCornerShape(6.dp))
+             .combinedClickable(onClick = { onPick() }, onLongClick = onLongPress),
+     ) {
+@@ -4675,7 +4688,7 @@ private fun ChooseOnMapOverlay(
+                     style = MaterialTheme.typography.bodyMedium,
+                     modifier = Modifier.weight(1f),
+                 )
+-                IconButton(onClick = onCancel) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onCancel) {
+                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel))
+                 }
+             }
+@@ -4695,7 +4708,7 @@ private fun ChooseOnMapOverlay(
+             modifier = Modifier
+                 .align(Alignment.BottomCenter)
+                 .navigationBarsPadding()
+-                .padding(bottom = 24.dp),
++                .padding(bottom = 24.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+         ) {
+             Icon(Sym.Check, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+             Text(
+@@ -5115,7 +5128,7 @@ private fun ShortcutCell(
+         }
+         if (place != null) {
+             Box {
+-                IconButton(onClick = { menu = true }, modifier = Modifier.size(28.dp)) {
++                IconButton(onClick = { menu = true }, modifier = Modifier.size(28.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(
+                         Sym.MoreVert,
+                         contentDescription = stringResource(R.string.mapscreen_edit_shortcut, label),
+@@ -5180,7 +5193,7 @@ private fun ShortcutRow(
+         if (place != null) {
+             var menu by remember { mutableStateOf(false) }
+             Box {
+-                IconButton(onClick = { menu = true }) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { menu = true }) {
+                     // Same ink as the row's text - the default LocalContentColor went near-black
+                     // on the fixed sheet gray under some themes (user report).
+                     Icon(
+@@ -5249,7 +5262,7 @@ private fun SavedRow(
+         )
+         var menu by remember { mutableStateOf(false) }
+         Box {
+-            IconButton(onClick = { menu = true }) {
++            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { menu = true }) {
+                 Icon(
+                     Sym.MoreVert,
+                     contentDescription = stringResource(R.string.mapscreen_saved_place_options),
+@@ -5291,7 +5304,7 @@ private fun AssignBanner(kind: ShortcutKind, onCancel: () -> Unit) {
+             color = MaterialTheme.colorScheme.onSurface,
+             modifier = Modifier.weight(1f),
+         )
+-        TextButton(onClick = onCancel) { Text(stringResource(R.string.mapscreen_cancel)) }
++        TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onCancel) { Text(stringResource(R.string.mapscreen_cancel)) }
+     }
+ }
+ 
+@@ -5516,7 +5529,7 @@ private fun SuggestionOverflow(
+     val inList = place != null && lists.any { l -> l.places.any { it.matches(place.id, place.featureId) } }
+     var showRename by remember { mutableStateOf(false) }
+     Box {
+-        IconButton(onClick = { onOpenChange(true) }) {
++        IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onOpenChange(true) }) {
+             Icon(
+                 Sym.MoreVert,
+                 contentDescription = stringResource(R.string.mapscreen_suggestion_options),
+@@ -5602,7 +5615,7 @@ private fun InfoCard(
+                     horizontalArrangement = Arrangement.End,
+                     verticalAlignment = Alignment.CenterVertically,
+                 ) {
+-                    TextButton(onClick = onAction) { Text(actionLabel) }
++                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onAction) { Text(actionLabel) }
+                     Spacer(Modifier.width(4.dp))
+                     Button(
+                         onClick = onPill,
+@@ -5621,7 +5634,7 @@ private fun InfoCard(
+                     Text(title, fontWeight = FontWeight.SemiBold, color = SheetPalette.ink(dark))
+                     Text(body, style = MaterialTheme.typography.bodySmall, color = SheetPalette.dim(dark))
+                 }
+-                TextButton(onClick = onAction) { Text(actionLabel) }
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onAction) { Text(actionLabel) }
+             }
+         }
+         if (autoMs != null) {
+@@ -5743,7 +5756,7 @@ private fun UpdateCard(
+             val plainNotes = remember(notes) { plainReleaseNotes(notes) }
+             if (plainNotes.isNotEmpty() && downloadPct == null) {
+                 var showNotes by remember { mutableStateOf(false) }
+-                TextButton(onClick = { showNotes = !showNotes }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showNotes = !showNotes }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                     Text(stringResource(if (showNotes) R.string.update_notes_hide else R.string.update_notes_show), style = MaterialTheme.typography.labelLarge)
+                 }
+                 if (showNotes) {
+@@ -5772,7 +5785,7 @@ private fun UpdateCard(
+                     horizontalArrangement = Arrangement.End,
+                     verticalAlignment = Alignment.CenterVertically,
+                 ) {
+-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
++                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
+                     Spacer(Modifier.width(4.dp))
+                     // A filled primary pill, same treatment as the dialogs' confirm button: the
+                     // action reads by SHAPE and fill, not by text color alone (color-blind safe).
+@@ -5833,11 +5846,11 @@ private fun NoticeCard(notice: Notice, onDismiss: () -> Unit, modifier: Modifier
+             }
+             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                 notice.url?.let { url ->
+-                    TextButton(onClick = {
++                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                     }) { Text(stringResource(R.string.mapscreen_learn_more)) }
+                 }
+-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.mapscreen_dismiss)) }
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.mapscreen_dismiss)) }
+             }
+         }
+     }
+@@ -5907,7 +5920,7 @@ private fun FasterRouteCard(
+             // user 2026-07-14); onSecondaryContainer is guaranteed against secondaryContainer. The
+             // confirm is the app's filled primary pill, like the update card's, in the same color
+             // as the countdown bar under it.
+-            TextButton(
++            TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 onClick = onDismiss,
+                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSecondaryContainer),
+             ) { Text(stringResource(R.string.mapscreen_no)) }
+@@ -6269,7 +6282,7 @@ private fun ParkingHistorySheet(
+                                     color = MaterialTheme.colorScheme.primary,
+                                 )
+                             } else {
+-                                IconButton(onClick = { onDelete(entry) }) {
++                                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onDelete(entry) }) {
+                                     Icon(Sym.Delete, contentDescription = stringResource(R.string.parking_history_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                 }
+                             }
 diff --git a/app/src/main/java/app/vela/ui/map/MapViewModel.kt b/app/src/main/java/app/vela/ui/map/MapViewModel.kt
 index 1d2799ca..6792df6e 100644
 --- a/app/src/main/java/app/vela/ui/map/MapViewModel.kt
@@ -4753,6 +5280,29 @@ index 1d2799ca..6792df6e 100644
      /**
       * "Update downloaded regions" doing what it says (2026-09-22). The setting used to decide only
       * whether the Update BUTTON could use a patch; nothing ever updated on its own, whatever the
+diff --git a/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt b/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
+index d39cae0d..3dacd7a3 100644
+--- a/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
++++ b/app/src/main/java/app/vela/ui/map/ResumeNavCard.kt
+@@ -1,5 +1,6 @@
+ package app.vela.ui.map
+ 
++import app.vela.ui.dpadHighlight
+ import androidx.compose.foundation.layout.BoxScope
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+@@ -51,9 +52,9 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
+                 style = MaterialTheme.typography.titleMedium,
+             )
+             Row(Modifier.align(Alignment.End).padding(top = 8.dp)) {
+-                TextButton(onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
+                 Spacer(Modifier.width(8.dp))
+-                Button(onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
++                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
+             }
+         }
+     }
 diff --git a/app/src/main/java/app/vela/ui/map/VelaMapView.kt b/app/src/main/java/app/vela/ui/map/VelaMapView.kt
 index 0e6df5ad..10ab0775 100644
 --- a/app/src/main/java/app/vela/ui/map/VelaMapView.kt
@@ -4813,10 +5363,56 @@ index 0e6df5ad..10ab0775 100644
          if (hi != null) parts += Expression.lt(Expression.get("rank"), Expression.literal(hi))
          if (osmHideBusiness) parts += Expression.not(Expression.`in`(Expression.get("class"), Expression.literal(OSM_BUSINESS_CLASSES)))
          if (osmPoiExclude.isNotEmpty()) parts += Expression.not(Expression.`in`(Expression.get("name"), Expression.literal(osmPoiExclude.toTypedArray<Any>())))
+diff --git a/app/src/main/java/app/vela/ui/place/GoogleChooser.kt b/app/src/main/java/app/vela/ui/place/GoogleChooser.kt
+index 2b82562b..41ff7d56 100644
+--- a/app/src/main/java/app/vela/ui/place/GoogleChooser.kt
++++ b/app/src/main/java/app/vela/ui/place/GoogleChooser.kt
+@@ -243,7 +243,7 @@ fun GoogleStyleDirectionsPanel(
+                             },
+                             modifier = Modifier.weight(1f),
+                         )
+-                        Button(onClick = onStartNav) {
++                        Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onStartNav) {
+                             Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
+                             Spacer(Modifier.width(8.dp))
+                             Text(stringResource(R.string.place_start))
+@@ -517,7 +517,7 @@ fun GoogleStyleDirectionsPanel(
+                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                             ) {
+                                 app.vela.ui.QuickCategories.all().map { Triple(it.label, it.query, it.icon) }.forEach { (labelRes, query, icon) ->
+-                                    FilterChip(
++                                    FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                                         selected = false,
+                                         onClick = { onSearchAlongRoute(query) },
+                                         label = { Text(stringResource(labelRes)) },
+@@ -560,12 +560,12 @@ fun GoogleStyleDirectionsPanel(
+                     Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = if (compact) 6.dp else 12.dp),
+                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                 ) {
+-                    Button(onClick = onStartNav) {
++                    Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onStartNav) {
+                         Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
+                         Spacer(Modifier.width(8.dp))
+                         Text(stringResource(R.string.place_start))
+                     }
+-                    FilledTonalButton(onClick = onEditStops) {
++                    FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onEditStops) {
+                         Icon(Sym.AddLocationAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                         Spacer(Modifier.width(8.dp))
+                         Text(stringResource(R.string.exp_chooser_add_stops))
 diff --git a/app/src/main/java/app/vela/ui/place/PlaceSheet.kt b/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
-index ffe14086..ae4fcefe 100644
+index ffe14086..300f10eb 100644
 --- a/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
 +++ b/app/src/main/java/app/vela/ui/place/PlaceSheet.kt
+@@ -974,7 +974,7 @@ fun PlaceSheet(
+                     Icon(Sym.MyLocation, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
+                     Spacer(Modifier.width(8.dp))
+                     Text(coords, style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.weight(1f))
+-                    IconButton(onClick = {
++                    IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                         val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                         cb.setPrimaryClip(ClipData.newPlainText("coordinates", coords))
+                         Toast.makeText(context, context.getString(R.string.place_coordinates_copied), Toast.LENGTH_SHORT).show()
 @@ -1135,7 +1135,8 @@ fun PlaceSheet(
                  // coverage shows a brief "no Street View here" toast.
                  // Hidden without Google: the imagery is Google's, and a pill that always answers
@@ -4838,6 +5434,160 @@ index ffe14086..ae4fcefe 100644
                  Spacer(Modifier.height(16.dp))
                  Text(stringResource(R.string.place_people_also_search), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = ink)
                  Row(
+@@ -1246,7 +1249,7 @@ fun PlaceSheet(
+                     Icon(Sym.Place, contentDescription = null, tint = dim, modifier = Modifier.size(18.dp))
+                     Spacer(Modifier.width(8.dp))
+                     Text(addr, style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.weight(1f))
+-                    IconButton(onClick = {
++                    IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                         val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                         cb.setPrimaryClip(ClipData.newPlainText("address", addr))
+                         Toast.makeText(context, context.getString(R.string.place_address_copied), Toast.LENGTH_SHORT).show()
+@@ -1549,12 +1552,12 @@ internal fun SaveToListSheet(
+                             modifier = Modifier.weight(1f).dpadFieldEscape(),
+                         )
+                         Spacer(Modifier.width(8.dp))
+-                        Button(onClick = { if (newName.isNotBlank()) { onCreateWith(newName.trim()); newName = ""; creating = false } }, enabled = newName.isNotBlank()) {
++                        Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { if (newName.isNotBlank()) { onCreateWith(newName.trim()); newName = ""; creating = false } }, enabled = newName.isNotBlank()) {
+                             Text(stringResource(R.string.list_save))
+                         }
+                     }
+                 } else {
+-                    TextButton(onClick = { creating = true }, modifier = Modifier.padding(horizontal = 12.dp)) {
++                    TextButton(onClick = { creating = true }, modifier = Modifier.padding(horizontal = 12.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                         Icon(Sym.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                         Spacer(Modifier.width(4.dp))
+                         Text(stringResource(R.string.mapscreen_new_list))
+@@ -1586,9 +1589,9 @@ private fun NoteEditorDialog(
+                 Spacer(Modifier.height(16.dp))
+                 Row(verticalAlignment = Alignment.CenterVertically) {
+                     Spacer(Modifier.weight(1f))
+-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.list_cancel)) }
++                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) { Text(stringResource(R.string.list_cancel)) }
+                     Spacer(Modifier.width(4.dp))
+-                    Button(onClick = { onSave(text.trim().ifBlank { null }) }) { Text(stringResource(R.string.list_save)) }
++                    Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onSave(text.trim().ifBlank { null }) }) { Text(stringResource(R.string.list_save)) }
+                 }
+             }
+         }
+@@ -1845,8 +1848,8 @@ fun DirectionsPanel(
+                         label = { Text(eta ?: label) },
+                         leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                         shape = androidx.compose.foundation.shape.CircleShape,
+-                        modifier = (if (mode == TravelMode.DRIVE) Modifier.focusRequester(dirAutoFocus) else Modifier)
+-                            .semantics { contentDescription = if (eta != null) "$label, $eta" else label },
++                        modifier = ((if (mode == TravelMode.DRIVE) Modifier.focusRequester(dirAutoFocus) else Modifier)
++                            .semantics { contentDescription = if (eta != null) "$label, $eta" else label }).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                     )
+                 }
+             }
+@@ -1874,7 +1877,7 @@ fun DirectionsPanel(
+                         2 to R.string.place_transit_train,
+                         3 to R.string.place_transit_tram,
+                     ).forEach { (kind, label) ->
+-                        FilterChip(
++                        FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = kind in transitPrefer,
+                             onClick = { onTransitPrefer(if (kind in transitPrefer) transitPrefer - kind else transitPrefer + kind) },
+                             label = { Text(stringResource(label)) },
+@@ -1895,7 +1898,7 @@ fun DirectionsPanel(
+                         2 to R.string.place_transit_fewer_transfers,
+                         3 to R.string.place_transit_less_walking,
+                     ).forEach { (pref, label) ->
+-                        FilterChip(
++                        FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                             selected = transitRoutePref == pref,
+                             onClick = { onTransitRoutePref(if (transitRoutePref == pref) 0 else pref) },
+                             label = { Text(stringResource(label)) },
+@@ -2009,7 +2012,7 @@ fun DirectionsPanel(
+                             // One-shot ACTION chips, not selection state - a permanently
+                             // unselected FilterChip read as unfilled/disabled next to the
+                             // filled pills (user 2026-07-11); solid tonal fill, no border.
+-                            FilterChip(
++                            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                                 selected = false,
+                                 onClick = { onSearchAlongRoute(query) },
+                                 border = null,
+@@ -2039,12 +2042,12 @@ fun DirectionsPanel(
+                 if (routes.isNotEmpty()) {
+                     Spacer(Modifier.height(10.dp))
+                     Row(Modifier.padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+-                        Button(onClick = onStartNav, modifier = Modifier.weight(1f)) {
++                        Button(onClick = onStartNav, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                             Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                             Text(stringResource(R.string.place_start))
+                         }
+                         onSteps?.let {
+-                            FilledTonalButton(onClick = it) {
++                            FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = it) {
+                                 // Soft glyph ink: the solid List glyph at the label's own color
+                                 // read darker than the word beside it (user 2026-07-11).
+                                 Icon(
+@@ -2071,7 +2074,7 @@ fun DirectionsPanel(
+             app.vela.ui.SheetFold(startComposed, { ((160f - dirH.value) / 160f).coerceIn(0f, 1f) }) {
+                 Button(
+                     onClick = onStartNav,
+-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp),
++                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) {
+                     Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                     Text(stringResource(R.string.place_start))
+@@ -2187,16 +2190,16 @@ internal fun DepartTimeChooser(
+             // nothing is emitted until a picker confirms — the old flow fired a fetch on the
+             // bare chip tap with an unpicked "now" (user 2026-07-11).
+             val pill = androidx.compose.foundation.shape.CircleShape
+-            FilterChip(selected = mode == 0, onClick = { mode = 0; emit() }, label = { Text(stringResource(R.string.place_leave_now)) }, shape = pill)
+-            FilterChip(selected = mode == 1, onClick = { mode = 1; showTimePicker = true }, label = { Text(stringResource(R.string.place_depart_at)) }, shape = pill)
+-            FilterChip(selected = mode == 2, onClick = { mode = 2; showTimePicker = true }, label = { Text(stringResource(R.string.place_arrive_by)) }, shape = pill)
+-            if (isTransit) FilterChip(selected = mode == 3, onClick = { mode = 3; emit() }, label = { Text(stringResource(R.string.place_last_available)) }, shape = pill)
++            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 0, onClick = { mode = 0; emit() }, label = { Text(stringResource(R.string.place_leave_now)) }, shape = pill)
++            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 1, onClick = { mode = 1; showTimePicker = true }, label = { Text(stringResource(R.string.place_depart_at)) }, shape = pill)
++            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 2, onClick = { mode = 2; showTimePicker = true }, label = { Text(stringResource(R.string.place_arrive_by)) }, shape = pill)
++            if (isTransit) FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = mode == 3, onClick = { mode = 3; emit() }, label = { Text(stringResource(R.string.place_last_available)) }, shape = pill)
+         }
+         // Time + date fields for depart/arrive (Google-style: a time field AND a date field).
+         if (mode == 1 || mode == 2) {
+             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+-                FilledTonalButton(onClick = { showTimePicker = true }) { Text(time.format(fmt)) }
+-                FilledTonalButton(onClick = { showDatePicker = true }) { Text(date.format(dateFmt)) }
++                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showTimePicker = true }) { Text(time.format(fmt)) }
++                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showDatePicker = true }) { Text(date.format(dateFmt)) }
+             }
+         }
+ 
+@@ -2490,7 +2493,7 @@ fun TransitNavSheet(
+                     else "${nav.stepIndex + 1} / ${itin.steps.size}",
+                     style = MaterialTheme.typography.titleMedium, color = dim, modifier = Modifier.weight(1f),
+                 )
+-                IconButton(onClick = onEnd) { Icon(Sym.Close, contentDescription = stringResource(R.string.place_close_directions), tint = dim) }
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onEnd) { Icon(Sym.Close, contentDescription = stringResource(R.string.place_close_directions), tint = dim) }
+             }
+             Spacer(Modifier.height(8.dp))
+             // The legs scroll in all the room between the header and the buttons, so Back and Next
+@@ -2518,12 +2521,12 @@ fun TransitNavSheet(
+             }
+             Spacer(Modifier.height(12.dp))
+             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+-                FilledTonalButton(onClick = onBack, enabled = nav.stepIndex > 0, modifier = Modifier.weight(1f)) {
++                FilledTonalButton(onClick = onBack, enabled = nav.stepIndex > 0, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Text(stringResource(R.string.settings_back))
+                 }
+                 // The last card's button ends the guidance (issue #811): Next had nothing left
+                 // to advance to and only said the arrival line again.
+-                Button(onClick = if (nav.arrived) onEnd else onNext, modifier = Modifier.weight(1f)) {
++                Button(onClick = if (nav.arrived) onEnd else onNext, modifier = Modifier.weight(1f).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Text(stringResource(if (nav.arrived) R.string.nav_done else R.string.transit_nav_next))
+                 }
+             }
+@@ -2654,7 +2657,7 @@ private fun TransitRow(t: TransitItinerary, nowSec: Long, ink: Color, dim: Color
+             HorizontalDivider(color = dim.copy(alpha = 0.25f))
+             // Step-by-step guidance (Moovit-style) for this itinerary.
+             if (t.steps.isNotEmpty()) {
+-                Button(onClick = { onStartTransit(t) }, modifier = Modifier.fillMaxWidth()) {
++                Button(onClick = { onStartTransit(t) }, modifier = Modifier.fillMaxWidth().dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
+                     Text(stringResource(R.string.place_start))
+                 }
 @@ -3340,11 +3343,12 @@ object FullReviewsOverlay {
   *  edge-to-edge window. The gallery is drawn after the reviews page so a review-photo tap layers on top. */
  @Composable
@@ -4853,11 +5603,181 @@ index ffe14086..ae4fcefe 100644
          PhotoGalleryContent(r.urls, r.dates, r.start) { GalleryOverlay.dismiss() }
      }
  }
+@@ -3502,7 +3506,7 @@ private fun PhotoGalleryContent(urls: List<String>, dates: List<String?>, start:
+                 )
+                 IconButton(
+                     onClick = onDismiss,
+-                    modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp),
++                    modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) {
+                     Icon(Sym.Close, contentDescription = stringResource(R.string.place_close), tint = Color.White)
+                 }
+@@ -3687,7 +3691,7 @@ private fun PanelControls(
+         Spacer(Modifier.width(6.dp))
+         var sortOpen by remember { mutableStateOf(false) }
+         Box {
+-            IconButton(onClick = { sortOpen = true }) {
++            IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { sortOpen = true }) {
+                 Icon(Sym.Sort, contentDescription = stringResource(R.string.place_sort_reviews), tint = dim)
+             }
+             // Display label localizes; the SECOND element stays the English LOGIC KEY - onSort
+@@ -3713,7 +3717,7 @@ private fun PanelControls(
+     ) {
+         items(chips.size) { i ->
+             val c = chips[i]
+-            FilterChip(
++            FilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 selected = selected == c.label,
+                 onClick = { onChip(c.label) },
+                 label = { Text(if (c.count != null) "${c.label}  ${c.count}" else c.label) },
+@@ -3972,7 +3976,7 @@ private fun FullScreenReviewsContent(featureId: String, place: Place, ink: Color
+                     verticalAlignment = Alignment.CenterVertically,
+                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                 ) {
+-                    IconButton(onClick = onClose, modifier = Modifier.focusRequester(reviewsBackFocus)) {
++                    IconButton(onClick = onClose, modifier = Modifier.focusRequester(reviewsBackFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                         Icon(Sym.Close, contentDescription = stringResource(R.string.place_close), tint = ink)
+                     }
+                     Column(Modifier.weight(1f)) {
+@@ -4873,7 +4877,7 @@ private fun PlaceTabRow(
+                 "Menu" -> menuTabName ?: stringResource(R.string.place_tab_menu)
+                 else -> key
+             }
+-            Tab(selected = i == selected, onClick = { onSelect(key) }, text = { Text(label, maxLines = 1, softWrap = false) })
++            Tab(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)), selected = i == selected, onClick = { onSelect(key) }, text = { Text(label, maxLines = 1, softWrap = false) })
+         }
+     }
+     // Always the scrolling row, whose tabs are as wide as their labels (Google's layout). The
+diff --git a/app/src/main/java/app/vela/ui/place/StopsEditor.kt b/app/src/main/java/app/vela/ui/place/StopsEditor.kt
+index 5b3c52f7..84131fdd 100644
+--- a/app/src/main/java/app/vela/ui/place/StopsEditor.kt
++++ b/app/src/main/java/app/vela/ui/place/StopsEditor.kt
+@@ -105,7 +105,7 @@ fun StopsEditorSheet(
+                     color = ink,
+                     modifier = Modifier.weight(1f),
+                 )
+-                IconButton(onClick = onDismiss) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) {
+                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
+                 }
+             }
+@@ -236,7 +236,7 @@ fun StopsEditorSheet(
+             }
+             Spacer(Modifier.height(10.dp))
+             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+-                Button(onClick = { onApply(order) }) {
++                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { onApply(order) }) {
+                     Text(stringResource(R.string.nav_done))
+                 }
+             }
+@@ -294,7 +294,7 @@ fun TripEditorSheet(
+                     color = ink,
+                     modifier = Modifier.weight(1f),
+                 )
+-                IconButton(onClick = onDismiss) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onDismiss) {
+                     Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
+                 }
+             }
+@@ -430,7 +430,7 @@ fun TripEditorSheet(
+             }
+             Spacer(Modifier.height(10.dp))
+             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+-                Button(onClick = { onApply(order.map { it.point }) }, modifier = Modifier.focusRequester(doneFocus)) {
++                Button(onClick = { onApply(order.map { it.point }) }, modifier = Modifier.focusRequester(doneFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Text(stringResource(R.string.nav_done))
+                 }
+             }
+diff --git a/app/src/main/java/app/vela/ui/search/SearchBar.kt b/app/src/main/java/app/vela/ui/search/SearchBar.kt
+index b6470bef..b69b6d02 100644
+--- a/app/src/main/java/app/vela/ui/search/SearchBar.kt
++++ b/app/src/main/java/app/vela/ui/search/SearchBar.kt
+@@ -100,6 +100,14 @@ fun SearchBar(
+     val keyboard = LocalSoftwareKeyboardController.current
+     val focusManager = LocalFocusManager.current
+     val inputMode = LocalInputModeManager.current
++    // The left soft key (SoftKeys) opens search from anywhere on the map, as OK on the bar does.
++    val softSearch = app.vela.ui.SoftKeys.searchTick.intValue
++    val softSearchAtStart = remember { softSearch }
++    LaunchedEffect(softSearch) {
++        if (softSearch != softSearchAtStart) {
++            if (fieldArmed) runCatching { fieldFocus.requestFocus() } else fieldArmed = true
++        }
++    }
+     LaunchedEffect(fieldArmed) {
+         if (fieldArmed) {
+             runCatching { fieldFocus.requestFocus() }
+@@ -136,7 +144,7 @@ fun SearchBar(
+             // A back arrow while the full-screen search page is open, else the
+             // search glyph.
+             if (onBack != null) {
+-                IconButton(onClick = onBack, modifier = Modifier.size(40.dp)) {
++                IconButton(onClick = onBack, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(
+                         Sym.ArrowBack,
+                         contentDescription = stringResource(R.string.search_close_cd),
+@@ -264,7 +272,7 @@ fun SearchBar(
+                 )
+             }
+             if (query.isNotEmpty()) {
+-                IconButton(onClick = onClear, modifier = Modifier.size(40.dp)) {
++                IconButton(onClick = onClear, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(
+                         Sym.Close,
+                         contentDescription = stringResource(R.string.search_clear_cd),
+@@ -303,7 +311,7 @@ fun SearchBar(
+             // kind of thing. Only on the bare map (onOpenLists != null) and only with the field
+             // empty, so it never crowds the clear button while typing.
+             if (onOpenLists != null && query.isEmpty()) {
+-                IconButton(onClick = onOpenLists, modifier = Modifier.size(40.dp)) {
++                IconButton(onClick = onOpenLists, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(
+                         SymOutlined.Bookmarks,
+                         contentDescription = stringResource(R.string.mapscreen_section_lists),
+@@ -315,7 +323,7 @@ fun SearchBar(
+             // Google-style) and only when something can service it (onMic != null). Sits just
+             // before the settings gear.
+             if (onMic != null && query.isEmpty()) {
+-                IconButton(onClick = onMic, modifier = Modifier.size(40.dp)) {
++                IconButton(onClick = onMic, modifier = Modifier.size(40.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(
+                         SymOutlined.Mic,
+                         contentDescription = stringResource(R.string.search_voice_cd),
+@@ -329,7 +337,7 @@ fun SearchBar(
+                 // drew as an ellipse and looked like it was spinning off-axis (user report).
+                 CircularProgressIndicator(Modifier.padding(end = 10.dp).size(22.dp), strokeWidth = 2.dp)
+             } else {
+-                IconButton(onClick = onOpenSettings) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = onOpenSettings) {
+                     // Explicit soft ink: this row is not a Surface, so an untinted Icon fell
+                     // back to LocalContentColor's BLACK and the gear read darker than the mic
+                     // beside it (user 2026-07-11). Glyphs wear onSurfaceVariant, text keeps ink.
+diff --git a/app/src/main/java/app/vela/ui/settings/SettingsComponents.kt b/app/src/main/java/app/vela/ui/settings/SettingsComponents.kt
+index 8566382f..d9e41f80 100644
+--- a/app/src/main/java/app/vela/ui/settings/SettingsComponents.kt
++++ b/app/src/main/java/app/vela/ui/settings/SettingsComponents.kt
+@@ -117,7 +117,7 @@ internal fun SelectableRow(label: String, selected: Boolean, onClick: () -> Unit
+         // separately-focusable RadioButton made the row TWO focus stops, and a horizontal (LEFT/
+         // RIGHT) D-pad move into that nested target cleared focus with no way back (dpad audit
+         // 2026-07-08) - the Material "clickable row + indicator" pattern.
+-        RadioButton(selected = selected, onClick = null)
++        RadioButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = selected, onClick = null)
+         androidx.compose.foundation.layout.Spacer(Modifier.width(14.dp))
+         Text(label, style = MaterialTheme.typography.bodyLarge)
+     }
 diff --git a/app/src/main/java/app/vela/ui/settings/SettingsHub.kt b/app/src/main/java/app/vela/ui/settings/SettingsHub.kt
-index 4c636d4d..ccdafba6 100644
+index 4c636d4d..3dfc1df5 100644
 --- a/app/src/main/java/app/vela/ui/settings/SettingsHub.kt
 +++ b/app/src/main/java/app/vela/ui/settings/SettingsHub.kt
-@@ -342,19 +342,14 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+@@ -310,7 +310,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+     R.string.settings_parking_button to SettingsSection.MAP,
+     R.string.settings_auto_parking to SettingsSection.MAP,
+     R.string.settings_auto_parking_bt to SettingsSection.MAP,
+-    R.string.settings_two_finger_tilt to SettingsSection.MAP,
+     R.string.settings_keep_north_up to SettingsSection.MAP,
+     R.string.settings_turn_with_travel to SettingsSection.MAP,
+     R.string.settings_start_view to SettingsSection.MAP,
+@@ -342,19 +341,14 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
      R.string.settings_transit_stops_train to SettingsSection.PLACES,
      R.string.settings_place_pages to SettingsSection.PLACES,
      // Places (place pages)
@@ -4877,7 +5797,15 @@ index 4c636d4d..ccdafba6 100644
      R.string.settings_hide_adult to SettingsSection.PLACES,
      R.string.settings_hide_external_links to SettingsSection.PLACES,
      // Navigation
-@@ -450,7 +445,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+@@ -369,7 +363,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+     R.string.settings_turn_declutter to SettingsSection.PERFORMANCE,
+     R.string.settings_category_chips to SettingsSection.MAP,
+     R.string.settings_road_label to SettingsSection.NAVIGATION,
+-    R.string.settings_prefer_buttons to SettingsSection.NAVIGATION,
+     R.string.settings_zoom_key_in to SettingsSection.NAVIGATION,
+     R.string.settings_zoom_key_out to SettingsSection.NAVIGATION,
+     R.string.settings_map_key_pan_up to SettingsSection.NAVIGATION,
+@@ -450,7 +443,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
      R.string.settings_name_trips to SettingsSection.DIAGNOSTICS,
      R.string.settings_texture_render to SettingsSection.PERFORMANCE,
      R.string.settings_speech_preload to SettingsSection.PERFORMANCE,
@@ -4885,7 +5813,7 @@ index 4c636d4d..ccdafba6 100644
      R.string.settings_performance to SettingsSection.PERFORMANCE,
      R.string.settings_save_trips to SettingsSection.DIAGNOSTICS,
      R.string.settings_building_debug to SettingsSection.DIAGNOSTICS,
-@@ -462,7 +456,4 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+@@ -462,7 +454,4 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
      // About
      R.string.settings_support to SettingsSection.ABOUT,
      R.string.settings_version to SettingsSection.ABOUT,
@@ -4894,7 +5822,7 @@ index 4c636d4d..ccdafba6 100644
 -    R.string.settings_update_check_now to SettingsSection.ABOUT,
  )
 diff --git a/app/src/main/java/app/vela/ui/settings/sections/AboutSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/AboutSettings.kt
-index 10c6c66c..84698230 100644
+index 10c6c66c..74ca3c64 100644
 --- a/app/src/main/java/app/vela/ui/settings/sections/AboutSettings.kt
 +++ b/app/src/main/java/app/vela/ui/settings/sections/AboutSettings.kt
 @@ -70,6 +70,34 @@ Onboarding.openDonate(context)
@@ -4932,6 +5860,23 @@ index 10c6c66c..84698230 100644
          Spacer(Modifier.height(8.dp))
          // The project itself (issue #739): people go back and forth between the app and GitHub.
          SettingsGroup(title = stringResource(R.string.settings_project)) {
+@@ -84,14 +112,14 @@ Onboarding.openDonate(context)
+         Row {
+             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
+                 FilledTonalButton(
+-                    modifier = Modifier.dpadRowSibling(projFocus, 0),
++                    modifier = Modifier.dpadRowSibling(projFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                     onClick = { open(app.vela.core.config.VelaLinks.site()) },
+                 ) { Text(stringResource(R.string.settings_project_site_button)) }
+             }
+             Spacer(Modifier.width(8.dp))
+             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
+                 FilledTonalButton(
+-                    modifier = Modifier.dpadRowSibling(projFocus, 1),
++                    modifier = Modifier.dpadRowSibling(projFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                     onClick = { open(app.vela.core.config.VelaLinks.repo()) },
+                 ) { Text(stringResource(R.string.settings_project_github_button)) }
+             }
 @@ -205,92 +233,8 @@ Onboarding.openDonate(context)
              checked = app.vela.ui.WhatsNew.enabled.value,
              onCheckedChange = { app.vela.ui.WhatsNew.setEnabled(context, it) },
@@ -5027,6 +5972,82 @@ index 10c6c66c..84698230 100644
          Spacer(Modifier.height(10.dp))
          }
          // Breathing room under the last control so the button doesn't sit right on the
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/DiagnosticsSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/DiagnosticsSettings.kt
+index 063a8265..a943f0cb 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/DiagnosticsSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/DiagnosticsSettings.kt
+@@ -100,7 +100,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             GroupDivider()
+             Spacer(Modifier.height(6.dp))
+             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape, Modifier.padding(horizontal = 16.dp)) {
+-                FilledTonalButton(onClick = {
++                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                     val intent = vm.diagShareIntent()
+                     if (intent != null) runCatching { context.startActivity(intent) }
+                     else android.widget.Toast.makeText(
+@@ -143,7 +143,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+         if (app.vela.diag.NavTrace.enabled.value) {
+             Spacer(Modifier.height(6.dp))
+             DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape, Modifier.padding(horizontal = 16.dp)) {
+-                FilledTonalButton(onClick = {
++                FilledTonalButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                     val intent = app.vela.diag.NavTrace.shareIntent(context)
+                     if (intent != null) runCatching { context.startActivity(intent) }
+                     else android.widget.Toast.makeText(
+@@ -437,7 +437,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             Row(verticalAlignment = Alignment.CenterVertically) {
+                 DpadRingBox(androidx.compose.material3.ButtonDefaults.filledTonalShape) {
+                     FilledTonalButton(
+-                        modifier = Modifier.dpadRowSibling(crashFocus, 0),
++                        modifier = Modifier.dpadRowSibling(crashFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                         onClick = {
+                             app.vela.diag.CrashCatcher.shareIntent(context)?.let { runCatching { context.startActivity(it) } }
+                         },
+@@ -446,7 +446,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+                 Spacer(Modifier.width(8.dp))
+                 DpadRingBox(androidx.compose.material3.ButtonDefaults.textShape) {
+                     TextButton(
+-                        modifier = Modifier.dpadRowSibling(crashFocus, 1),
++                        modifier = Modifier.dpadRowSibling(crashFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                         onClick = {
+                             app.vela.diag.CrashCatcher.clear(context); crashReports = emptyList()
+                         },
+@@ -461,7 +461,7 @@ internal fun DiagnosticsSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+                 Spacer(Modifier.height(4.dp))
+                 Hint(stringResource(R.string.settings_crash_diag_offer))
+                 DpadRingBox(androidx.compose.material3.ButtonDefaults.textShape) {
+-                    TextButton(onClick = { showDiagConsent = true }) {
++                    TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { showDiagConsent = true }) {
+                         Text(stringResource(R.string.settings_crash_enable_diag))
+                     }
+                 }
+@@ -587,11 +587,11 @@ private fun TripShareDialog(
+                 }
+             }
+             Row {
+-                TextButton(onClick = { runCatching { saver.launch(vm.tripFullFileName(meta)) } }) {
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { runCatching { saver.launch(vm.tripFullFileName(meta)) } }) {
+                     Text(stringResource(R.string.settings_trip_save_phone))
+                 }
+                 // Still reachable, but it is the reach: this is the file that names your front door.
+-                TextButton(onClick = {
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                     val intent = vm.exportTripIntent(meta)
+                     if (intent != null) runCatching { context.startActivity(intent) }
+                     else android.widget.Toast.makeText(
+@@ -744,10 +744,10 @@ private fun TripBatchShareDialog(
+                 }
+             }
+             Row {
+-                TextButton(onClick = { runCatching { saver.launch(vm.tripsFullFileName()) } }) {
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { runCatching { saver.launch(vm.tripsFullFileName()) } }) {
+                     Text(stringResource(R.string.settings_trip_save_phone))
+                 }
+-                TextButton(onClick = {
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                     onClose()
+                     scope.launch {
+                         val intent = withContext(Dispatchers.IO) { vm.shareFullTripsZipIntent(metas) }
 diff --git a/app/src/main/java/app/vela/ui/settings/sections/GoogleUses.kt b/app/src/main/java/app/vela/ui/settings/sections/GoogleUses.kt
 index b26d0008..8c8d1af9 100644
 --- a/app/src/main/java/app/vela/ui/settings/sections/GoogleUses.kt
@@ -5094,6 +6115,111 @@ index b26d0008..8c8d1af9 100644
          GroupDivider()
          OtherLocationsRow(compact = true)
      }
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/MapSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/MapSettings.kt
+index b9b61612..d9c76e67 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/MapSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/MapSettings.kt
+@@ -76,13 +76,7 @@ internal fun MapSettingsScreen(onBack: () -> Unit, homeSet: Boolean = false) {
+         GroupDivider()
+         AutoParkingRows()
+         GroupDivider()
+-        ToggleRow(
+-            label = stringResource(R.string.settings_two_finger_tilt),
+-            checked = app.vela.ui.MapTilt.on.value,
+-            onCheckedChange = { app.vela.ui.MapTilt.set(context, it) },
+-            hint = stringResource(R.string.settings_two_finger_tilt_hint),
+-        )
+-        GroupDivider()
++        // Nova build: "Tilt with two fingers" is not shown. Nova is for keypad phones with no touchscreen.
+         ToggleRow(
+             label = stringResource(R.string.settings_keep_north_up),
+             checked = app.vela.ui.NorthLock.on.value,
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/MovedGroups.kt b/app/src/main/java/app/vela/ui/settings/sections/MovedGroups.kt
+index cbd112f4..5c9c1dce 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/MovedGroups.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/MovedGroups.kt
+@@ -349,7 +349,7 @@ internal fun ParkingHistoryGroup(vm: app.vela.ui.map.MapViewModel) {
+             } else {
+             Hint(stringResource(R.string.settings_parking_history_hint))
+             Box(Modifier.padding(horizontal = 8.dp)) {
+-                TextButton(onClick = { vm.clearParkingHistory() }) { Text(stringResource(R.string.parking_history_clear_all)) }
++                TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.clearParkingHistory() }) { Text(stringResource(R.string.parking_history_clear_all)) }
+             }
+             }
+             state.parkingHistory.forEachIndexed { pi, entry ->
+@@ -378,7 +378,7 @@ internal fun ParkingHistoryGroup(vm: app.vela.ui.map.MapViewModel) {
+                         // D-pad: Restore/Delete sit side by side inside the L/R-swallowing Column,
+                         // so the pair drives its own LEFT/RIGHT (issue #24 pattern).
+                         val rowFocus = remember(entry.savedAtMillis) { List(2) { FocusRequester() } }
+-                        TextButton(modifier = Modifier.dpadRowSibling(rowFocus, 0), onClick = { vm.restoreParkingFromHistory(entry) }) { Text(stringResource(R.string.parking_history_restore)) }
++                        TextButton(modifier = Modifier.dpadRowSibling(rowFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.restoreParkingFromHistory(entry) }) { Text(stringResource(R.string.parking_history_restore)) }
+                         IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape).dpadRowSibling(rowFocus, 1), onClick = { vm.deleteParkingHistoryEntry(entry) }) {
+                             Icon(Sym.Delete, contentDescription = stringResource(R.string.parking_history_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                         }
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/NavigationSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/NavigationSettings.kt
+index ec5d1887..4b91c2dc 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/NavigationSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/NavigationSettings.kt
+@@ -190,13 +190,8 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
+             hint = stringResource(R.string.settings_bike_safe_hint),
+         )
+         GroupDivider()
+-        ToggleRow(
+-            label = stringResource(R.string.settings_prefer_buttons),
+-            checked = app.vela.ui.PreferButtons.on.value,
+-            onCheckedChange = { app.vela.ui.PreferButtons.set(context, it) },
+-            hint = stringResource(R.string.settings_prefer_buttons_hint),
+-        )
+-        GroupDivider()
++        // Nova build: "Prefer buttons over swipes" is not shown. A phone with no touchscreen always gets
++        // the buttons (PreferButtons), and Nova is for keypad phones.
+         MapKeyRows()
+         GroupDivider()
+         ToggleRow(
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/OfflineSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/OfflineSettings.kt
+index b43da4a4..ee4a514b 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/OfflineSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/OfflineSettings.kt
+@@ -647,9 +647,9 @@ private fun RegionRow(
+                 FilledTonalButton(
+                     onClick = { vm.updateRegion(region) },
+                     enabled = state.routingDownloadingId == null && state.poiPackDownloadingId == null && state.regionUpdatingId == null,
+-                    modifier = Modifier.dpadFocusKept(keeper),
++                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) { Text(stringResource(R.string.settings_update_region)) }
+-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.deleteRoutingGraph(region.id) }) {
+                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
+                 }
+             }
+@@ -660,15 +660,15 @@ private fun RegionRow(
+                 FilledTonalButton(
+                     onClick = { vm.downloadPoiPackFor(region) },
+                     enabled = state.routingDownloadingId == null && state.poiPackDownloadingId == null,
+-                    modifier = Modifier.dpadFocusKept(keeper),
++                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) { Text(stringResource(R.string.settings_get_places)) }
+-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }) {
++                IconButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.deleteRoutingGraph(region.id) }) {
+                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
+                 }
+             }
+             installed -> {
+                 DpadFocusHandoff(keeper)
+-                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }, modifier = Modifier.dpadFocusKept(keeper)) {
++                IconButton(onClick = { vm.deleteRoutingGraph(region.id) }, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_routing_remove))
+                 }
+             }
+@@ -678,7 +678,7 @@ private fun RegionRow(
+                     // The row already states the installed size, so the tap downloads.
+                     onClick = { vm.downloadRoutingGraph(region) },
+                     enabled = state.routingDownloadingId == null,
+-                    modifier = Modifier.dpadFocusKept(keeper),
++                    modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) { Text(stringResource(R.string.settings_download)) }
+             }
+         }
 diff --git a/app/src/main/java/app/vela/ui/settings/sections/PerformanceSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/PerformanceSettings.kt
 index 51ab95e8..7f01b48a 100644
 --- a/app/src/main/java/app/vela/ui/settings/sections/PerformanceSettings.kt
@@ -5108,6 +6234,143 @@ index 51ab95e8..7f01b48a 100644
          GroupDivider()
          // From Navigation (2026-10-03): it exists for the frame rate in turns, so it lives with the
          // other speed choices.
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/SavedPlacesSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/SavedPlacesSettings.kt
+index 4b453d20..0f9cc1c4 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/SavedPlacesSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/SavedPlacesSettings.kt
+@@ -70,7 +70,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             val savedFocus = remember { List(2) { FocusRequester() } }
+             FilledTonalButton(
+                 // The top focusable control: Back routes its DOWN here, UP from here goes back to Back.
+-                modifier = topRow.dpadRowSibling(savedFocus, 0),
++                modifier = topRow.dpadRowSibling(savedFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 onClick = {
+                     val intent = vm.exportSavedIntent()
+                     if (intent != null) runCatching { context.startActivity(intent) }
+@@ -79,7 +79,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             ) { Text(stringResource(R.string.settings_export)) }
+             Spacer(Modifier.width(8.dp))
+             FilledTonalButton(
+-                modifier = Modifier.dpadRowSibling(savedFocus, 1),
++                modifier = Modifier.dpadRowSibling(savedFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 onClick = { launchImport(context) { importLauncher.launch(IMPORT_MIME) } },
+             ) { Text(stringResource(R.string.settings_import)) }
+         }
+@@ -101,7 +101,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             // Same L/R sibling wiring as the saved-places pair above (issue #24).
+             val listsFocus = remember { List(2) { FocusRequester() } }
+             FilledTonalButton(
+-                modifier = Modifier.dpadRowSibling(listsFocus, 0),
++                modifier = Modifier.dpadRowSibling(listsFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 onClick = {
+                     val intent = vm.exportListsIntent()
+                     if (intent != null) runCatching { context.startActivity(intent) }
+@@ -110,7 +110,7 @@ internal fun SavedPlacesSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onC
+             ) { Text(stringResource(R.string.settings_export)) }
+             Spacer(Modifier.width(8.dp))
+             FilledTonalButton(
+-                modifier = Modifier.dpadRowSibling(listsFocus, 1),
++                modifier = Modifier.dpadRowSibling(listsFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 onClick = { launchImport(context) { listImportLauncher.launch(IMPORT_MIME) } },
+             ) { Text(stringResource(R.string.settings_import)) }
+         }
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/SearchSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/SearchSettings.kt
+index 7b2af4b4..a0ef678f 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/SearchSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/SearchSettings.kt
+@@ -162,7 +162,7 @@ internal fun SearchSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onOpenQu
+                         Modifier.fillMaxWidth().dpadHighlight(DpadShape(6.dp)).dpadClickable(enabled = !active) { vm.selectAsrEngine(engine) }.dpadFocusKept(keeper).padding(horizontal = 16.dp, vertical = 8.dp),
+                         verticalAlignment = Alignment.CenterVertically,
+                     ) {
+-                        RadioButton(selected = active, onClick = null)
++                        RadioButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), selected = active, onClick = null)
+                         Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                             Text(engine.displayName, style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+                             Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/VoiceLibrary.kt b/app/src/main/java/app/vela/ui/settings/sections/VoiceLibrary.kt
+index 6a1589c6..0951787c 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/VoiceLibrary.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/VoiceLibrary.kt
+@@ -285,7 +285,7 @@ private fun VoiceRow(
+             }
+             active -> {
+                 DpadFocusHandoff(keeper)
+-                IconButton(onClick = onDelete, modifier = Modifier.dpadFocusKept(keeper)) {
++                IconButton(onClick = onDelete, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_voice_row_remove, v.displayName), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                 }
+             }
+@@ -299,15 +299,15 @@ private fun VoiceRow(
+                 val useDeleteFocus = remember { List(2) { FocusRequester() } }
+                 FilledTonalButton(
+                     onClick = onUse,
+-                    modifier = Modifier.dpadFocusKept(keeper).dpadRowSibling(useDeleteFocus, 0),
++                    modifier = Modifier.dpadFocusKept(keeper).dpadRowSibling(useDeleteFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                 ) { Text(stringResource(R.string.settings_voice_row_use)) }
+-                IconButton(onClick = onDelete, modifier = Modifier.dpadRowSibling(useDeleteFocus, 1)) {
++                IconButton(onClick = onDelete, modifier = Modifier.dpadRowSibling(useDeleteFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) {
+                     Icon(Sym.Delete, contentDescription = stringResource(R.string.settings_voice_row_remove, v.displayName), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                 }
+             }
+             else -> {
+                 DpadFocusHandoff(keeper)
+-                FilledTonalButton(onClick = onDownload, enabled = !anyDownloading, modifier = Modifier.dpadFocusKept(keeper)) { Text(stringResource(R.string.settings_download)) }
++                FilledTonalButton(onClick = onDownload, enabled = !anyDownloading, modifier = Modifier.dpadFocusKept(keeper).dpadHighlight(androidx.compose.foundation.shape.CircleShape)) { Text(stringResource(R.string.settings_download)) }
+             }
+         }
+         LaunchedEffect(downloading, active, installed) { keeper.retarget() }
+diff --git a/app/src/main/java/app/vela/ui/settings/sections/VoiceSettings.kt b/app/src/main/java/app/vela/ui/settings/sections/VoiceSettings.kt
+index e9c20ed8..2776a482 100644
+--- a/app/src/main/java/app/vela/ui/settings/sections/VoiceSettings.kt
++++ b/app/src/main/java/app/vela/ui/settings/sections/VoiceSettings.kt
+@@ -184,9 +184,9 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
+             ) {
+                 // D-pad L/R across the pair (issue #24 - Test voice unreachable). See dpadRowSibling.
+                 val voiceTestFocus = remember { List(2) { FocusRequester() } }
+-                FilledTonalButton(modifier = Modifier.dpadRowSibling(voiceTestFocus, 0), onClick = { vm.testVoice() }) { Text(stringResource(R.string.settings_voice_test), maxLines = 1) }
++                FilledTonalButton(modifier = Modifier.dpadRowSibling(voiceTestFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.testVoice() }) { Text(stringResource(R.string.settings_voice_test), maxLines = 1) }
+                 FilledTonalButton(
+-                    modifier = Modifier.dpadRowSibling(voiceTestFocus, 1),
++                    modifier = Modifier.dpadRowSibling(voiceTestFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+                     onClick = {
+                         runCatching {
+                             context.startActivity(
+@@ -267,9 +267,9 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
+                 Row(verticalAlignment = Alignment.CenterVertically) {
+                     // D-pad L/R across the pair (issue #24). See dpadRowSibling.
+                     val playFocus = remember { List(2) { FocusRequester() } }
+-                    FilledTonalButton(modifier = Modifier.dpadRowSibling(playFocus, 0), onClick = { vm.speakText(tryText) }, enabled = tryText.isNotBlank()) { Text(stringResource(R.string.settings_voice_speak)) }
++                    FilledTonalButton(modifier = Modifier.dpadRowSibling(playFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.speakText(tryText) }, enabled = tryText.isNotBlank()) { Text(stringResource(R.string.settings_voice_speak)) }
+                     Spacer(Modifier.width(8.dp))
+-                    FilledTonalButton(modifier = Modifier.dpadRowSibling(playFocus, 1), onClick = {
++                    FilledTonalButton(modifier = Modifier.dpadRowSibling(playFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = {
+                         vm.speakText(navSampleText)
+                     }) { Text(stringResource(R.string.settings_voice_nav_sample)) }
+                 }
+@@ -282,9 +282,9 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
+                         modifier = Modifier.weight(1f),
+                     )
+                     val speedFocus = remember { List(2) { FocusRequester() } }  // D-pad L/R across -/+ (issue #24)
+-                    FilledTonalButton(modifier = Modifier.dpadRowSibling(speedFocus, 0), onClick = { vm.setVoiceSpeed(-0.1f) }) { Text("−") }
++                    FilledTonalButton(modifier = Modifier.dpadRowSibling(speedFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.setVoiceSpeed(-0.1f) }) { Text("−") }
+                     Spacer(Modifier.width(6.dp))
+-                    FilledTonalButton(modifier = Modifier.dpadRowSibling(speedFocus, 1), onClick = { vm.setVoiceSpeed(0.1f) }) { Text("+") }
++                    FilledTonalButton(modifier = Modifier.dpadRowSibling(speedFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.setVoiceSpeed(0.1f) }) { Text("+") }
+                 }
+                 Hint(stringResource(R.string.settings_voice_speed_hint))
+                 // Multi-speaker Vela voices (libritts_r=904, VCTK=109, Arctic=18) - let the user audition +
+@@ -300,9 +300,9 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
+                             modifier = Modifier.weight(1f),
+                         )
+                         val speakerFocus = remember { List(2) { FocusRequester() } }  // D-pad L/R across left/right steppers (issue #24)
+-                        FilledTonalButton(modifier = Modifier.dpadRowSibling(speakerFocus, 0), onClick = { vm.stepSpeaker(-1) }) { Text("◀") }
++                        FilledTonalButton(modifier = Modifier.dpadRowSibling(speakerFocus, 0).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.stepSpeaker(-1) }) { Text("◀") }
+                         Spacer(Modifier.width(6.dp))
+-                        FilledTonalButton(modifier = Modifier.dpadRowSibling(speakerFocus, 1), onClick = { vm.stepSpeaker(1) }) { Text("▶") }
++                        FilledTonalButton(modifier = Modifier.dpadRowSibling(speakerFocus, 1).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = { vm.stepSpeaker(1) }) { Text("▶") }
+                     }
+                     Spacer(Modifier.height(8.dp))
+                     // Jump straight to a variant number (904 is a lot to step through).
 diff --git a/app/src/main/java/app/vela/update/SelfUpdater.kt b/app/src/main/java/app/vela/update/SelfUpdater.kt
 index db3e8d9d..513f6272 100644
 --- a/app/src/main/java/app/vela/update/SelfUpdater.kt
@@ -5120,6 +6383,40 @@ index db3e8d9d..513f6272 100644
          val currentVersionCode = legacyCode(installedVersionCode)
          runCatching {
              fun releaseToInfo(o: JSONObject): UpdateInfo? {
+diff --git a/app/src/main/java/app/vela/voice/PiperSynth.kt b/app/src/main/java/app/vela/voice/PiperSynth.kt
+index 1a40d6ed..4e2b37b6 100644
+--- a/app/src/main/java/app/vela/voice/PiperSynth.kt
++++ b/app/src/main/java/app/vela/voice/PiperSynth.kt
+@@ -60,6 +60,20 @@ class PiperSynth @Inject constructor(
+     @Volatile private var tts: OfflineTts? = null
+     @Volatile private var track: AudioTrack? = null
+     @Volatile private var loadFailed = false
++
++    /** The sherpa-onnx runtime is in the package for this process's ABI. A build without it for the
++     *  ABI the phone runs (a 32-bit process, a system image that put the app on a 32-bit ABI) cannot
++     *  load any voice, so guidance goes to the system TTS instead of staying silent. */
++    private val nativeRuntime: Boolean by lazy {
++        val found = runCatching {
++            (context.classLoader as? dalvik.system.BaseDexClassLoader)?.findLibrary("sherpa-onnx-jni") != null
++        }.getOrDefault(false)
++        if (!found) Log.w(TAG, "no sherpa-onnx runtime for ${android.os.Build.SUPPORTED_ABIS.joinToString()} " +
++            "(nativeLibraryDir=${context.applicationInfo.nativeLibraryDir}); guidance uses the system voice")
++        found
++    }
++
++    override val unavailable: Boolean get() = !nativeRuntime || loadFailed
+     @Volatile private var generation = 0
+ 
+     init {
+@@ -141,7 +155,7 @@ class PiperSynth @Inject constructor(
+         // No `tts != null` short-circuit: ensureLoaded must be able to REBUILD when the selected voice
+         // changed. It's idempotent per-voice (returns the current engine when the right voice is up), so
+         // a warm-up on the already-loaded voice is a cheap no-op.
+-        if (loadFailed || !VelaPiper.isReady(context)) return
++        if (loadFailed || !nativeRuntime || !VelaPiper.isReady(context)) return
+         // BACKGROUND priority while warming (see AsrRecognizer.warmUp: the load competed with the
+         // map's render thread at launch). The worker is also the thread that speaks, so a prompt
+         // queued behind a slow background load raises it back ([speak] calls [boostBackground]).
 diff --git a/app/src/main/java/app/vela/web/ReviewsPanel.kt b/app/src/main/java/app/vela/web/ReviewsPanel.kt
 index 3f84f692..e1b09ad7 100644
 --- a/app/src/main/java/app/vela/web/ReviewsPanel.kt
@@ -5165,7 +6462,7 @@ index a1e74a78..ede1c467 100644
          return session {
              var reqId = ""
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 3b82705e..c056be3f 100644
+index 3b82705e..51e952d6 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -499,6 +499,9 @@
@@ -5178,6 +6475,24 @@ index 3b82705e..c056be3f 100644
      <string name="settings_support">Support</string>
      <string name="settings_support_hint">Vela is free and ad-free. If it\'s become useful, a donation helps keep development going. Entirely optional.</string>
      <string name="settings_support_button">Support Vela</string>
+@@ -795,7 +798,7 @@
+     <string name="welcome_feature_no_tracking_title">No tracking</string>
+     <string name="welcome_feature_private_body">No account, no ads, no analytics, and no Vela server.</string>
+     <string name="welcome_feature_places_title">Real places &amp; routes</string>
+-    <string name="welcome_feature_places_body">Live search, reviews, photos, transit, and traffic-aware directions.</string>
++    <string name="welcome_feature_places_body">Live search, transit, and traffic-aware directions.</string>
+     <string name="welcome_feature_open_source_title">Free &amp; open source</string>
+     <string name="welcome_feature_open_source_body">GPLv3, built for GrapheneOS and other de-Googled phones.</string>
+     <string name="welcome_get_started">Get started</string>
+@@ -1333,7 +1336,7 @@
+     <string name="settings_hub_saved_sub">Your lists, export, parking history</string>
+     <string name="settings_hub_privacy_sub">What Google receives, clearing history</string>
+     <string name="settings_hub_diagnostics_sub">Crash reports, trips, demo mode, experiments</string>
+-    <string name="settings_hub_about_sub">Version, updates, support</string>
++    <string name="settings_hub_about_sub">Version, support, source code</string>
+     <string name="settings_theme_amoled">AMOLED black</string>
+     <string name="settings_map_theme_title">Map</string>
+     <string name="settings_map_theme_follow">Same as the app</string>
 diff --git a/app/src/test/java/app/vela/ui/NovaMapFilterTest.kt b/app/src/test/java/app/vela/ui/NovaMapFilterTest.kt
 new file mode 100644
 index 00000000..5efa6d44
@@ -5853,6 +7168,44 @@ index 00000000..e9001274
 +        }
 +    }
 +}
+diff --git a/core/src/main/java/app/vela/core/voice/NeuralSynth.kt b/core/src/main/java/app/vela/core/voice/NeuralSynth.kt
+index bef11911..0147e4dc 100644
+--- a/core/src/main/java/app/vela/core/voice/NeuralSynth.kt
++++ b/core/src/main/java/app/vela/core/voice/NeuralSynth.kt
+@@ -12,6 +12,11 @@ interface NeuralSynth {
+     /** True once the model is loaded and it can actually produce audio. */
+     val ready: Boolean
+ 
++    /** True when this synth cannot produce audio on this install: its native runtime is not in the
++     *  package for the process's ABI, or the voice model failed to load. [VoiceGuide] then speaks
++     *  through the system TTS, so guidance is never silent. */
++    val unavailable: Boolean get() = false
++
+     /** The language code of the currently-selected voice ("en", "ru", "fr", …), or null if unknown.
+      *  A Piper voice is a single-language model — reading another language's text through it is
+      *  gibberish — so [VoiceGuide] compares this to the language the nav text is generated in and
+diff --git a/core/src/main/java/app/vela/core/voice/VoiceGuide.kt b/core/src/main/java/app/vela/core/voice/VoiceGuide.kt
+index c2f3a994..e50e57bf 100644
+--- a/core/src/main/java/app/vela/core/voice/VoiceGuide.kt
++++ b/core/src/main/java/app/vela/core/voice/VoiceGuide.kt
+@@ -498,7 +498,7 @@ class VoiceGuide @Inject constructor(
+         val n = neural
+         // Before the first drive nothing is initialized yet (init runs at Start) and [neural] is
+         // the chosen voice; once a system engine is the active one, there is nothing to prepare.
+-        if (muted || n == null || (currentEngine != null && !useNeural) ||
++        if (muted || n == null || n.unavailable || (currentEngine != null && !useNeural) ||
+             !(n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))
+         ) { onDone(); return }
+         n.prepare(forSpeech(SpokenScript.forVoice(text, n.voiceLanguage ?: t, roadNameLatin)), onDone)
+@@ -537,7 +537,7 @@ class VoiceGuide @Inject constructor(
+         // read Russian" bug) — voiceLanguage==null means unknown → trust it (old behavior).
+         // ...or when another INSTALLED voice speaks it (the phone switched to Russian mid-drive
+         // with Irina installed): the synth swaps the loaded voice, the selection stays.
+-        if (useNeural && n != null && (n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))) {
++        if (useNeural && n != null && !n.unavailable && (n.voiceLanguage.let { it == null || it == t } || n.voiceFor(t))) {
+             // The neural synth fires onDone exactly ONCE per speak() (including aborted/
+             // interrupted utterances — PiperSynth's finally), so the refcount balances without
+             // any interrupt special-casing. Do NOT reset the count here: the interrupted
 diff --git a/core/src/test/java/app/vela/core/nova/NovaBlockTest.kt b/core/src/test/java/app/vela/core/nova/NovaBlockTest.kt
 new file mode 100644
 index 00000000..2a3574f9
@@ -6114,3 +7467,103 @@ index 00000000..2a3574f9
 +        assertTrue(groceries.places.none(NovaBlock::blocked))
 +    }
 +}
+diff --git a/docs/dpad.md b/docs/dpad.md
+index 9c2ded59..7bccefe8 100644
+--- a/docs/dpad.md
++++ b/docs/dpad.md
+@@ -112,6 +112,10 @@ left and right, rotate counterclockwise and clockwise, and select. Each takes an
+ | 5 | Tap whatever is under the crosshair |
+ | 5 held 500 ms | Long press at the crosshair: drop a pin, or set the Choose on map point |
+ 
++In the Nova build the keypad layout is the default: with no map key ever saved, `MapKeys.init`
++saves it on first launch. * zooms out and # zooms in while no action has those keys
++(`MapKeys.FIXED`).
++
+ They work from anywhere on the map, engaged or not, and rest while a Settings page is open.
+ `MainActivity.dispatchKeyEvent` offers a key that types only after nothing else took it, so the
+ same key still types in a text field, and offers a key that does not type (volume, camera)
+@@ -134,6 +138,13 @@ A key move ends like a finger's: "Search this area" offers itself and the map lo
+ new view. The native moves never report camera idle, so the controller reports it
+ (`MapDpadController.onMoveEnd`) 300 ms after the move, once after the last key of a quick series.
+ 
++### Soft keys
++
++`ui/SoftKeys.kt` takes `KEYCODE_SOFT_LEFT` and `KEYCODE_SOFT_RIGHT` after nothing else took
++them. The left soft key arms the map's search field (`SoftKeys.searchTick`, read by `SearchBar`)
++while the map shows and does nothing over Settings. The right soft key is Back. Both act on the
++key's up and take its down.
++
+ ### Key paths for gestures
+ 
+ | Gesture | Key path |
+diff --git a/docs/system-app.md b/docs/system-app.md
+new file mode 100644
+index 00000000..5d427d71
+--- /dev/null
++++ b/docs/system-app.md
+@@ -0,0 +1,65 @@
++# Installing Vela Nova as a system app
++
++Vela Nova runs as a normal app or as an app built into the system image (for example a phone
++where it is preinstalled in `/system/app`). This page covers the system image case.
++
++## Which APK
++
++Use the APK for the phone's chip. For the Kyocera E4830 and other keypad phones that run 32-bit
++ARM apps, that is the `armeabi-v7a` APK. Since 0.5.2958-nova.4 it carries the voice runtime
++(`libonnxruntime.so` and `libsherpa-onnx-jni.so`) for 32-bit ARM. Earlier Nova builds left it out,
++so a downloaded Vela voice could not play in a 32-bit process. Navigation then stayed silent,
++because the app still chose the downloaded voice.
++
++## Where to put it
++
++```
++/system/app/VelaNova/VelaNova.apk      (mode 0644, owner root)
++```
++
++`/system/app` is enough. Vela asks for no privileged permission, so it does not need
++`/system/priv-app` and needs no `privapp-permissions` XML.
++
++The native libraries stay inside the APK (stored uncompressed and page aligned, and the
++manifest sets `extractNativeLibs="false"`), and Android loads them from there. There is no need
++to copy them to `/system/app/VelaNova/lib/`. If your build process extracts them anyway, extract
++all of them for the chip, including `libonnxruntime.so` and `libsherpa-onnx-jni.so`. A partial
++`lib/` folder is the most likely way to lose the voice again.
++
++## Checking it
++
++After a reboot:
++
++```
++adb shell dumpsys package app.vela.nova | grep -E "codePath|primaryCpuAbi|flags="
++```
++
++`flags` should include `SYSTEM`. After choosing and downloading a voice, start a route and look
++for these lines:
++
++```
++adb logcat -s PiperSynth
++PiperSynth: loaded <voice> in ... ms
++PiperSynth: spoke ...s audio ...
++```
++
++If the runtime is missing for the process's chip, the log says `no sherpa-onnx runtime for ...`
++and Vela speaks through the phone's text-to-speech engine instead of staying silent.
++
++## Optional: location permission by default
++
++A system app still asks for location on first use. To grant it ahead of time, a system
++integrator can add a default-permissions file, for example
++`/system/etc/default-permissions/default-permissions-app.vela.nova.xml`:
++
++```xml
++<?xml version="1.0" encoding="utf-8"?>
++<exceptions>
++    <exception package="app.vela.nova">
++        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false"/>
++        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false"/>
++    </exception>
++</exceptions>
++```
++
++This is not needed for the app or the voice to work.
