@@ -3206,7 +3206,15 @@ private fun SearchResults(
                         }
                     }
                     // A custom map's markers are not business listings: no hours, rating or price to filter by.
-                    if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null }) {
+                    // Nova: nor are coordinates, ZIP codes, towns or roads; the filters stay while one is on,
+                    // so it can still be turned off.
+                    val noFilterOn = !openOnly && sortMode == 0 && minRating == 0.0 && priceMax == 0
+                    val onlyPlacesWithoutListings = results.isNotEmpty() && results.all { r ->
+                        r.category.let { c -> c == null || c.trim().lowercase() in app.vela.ui.place.NOT_A_BUSINESS }
+                    }
+                    if (!results.any { it.pinColor != null || it.pinIconUrl != null || it.mapLayer != null } &&
+                        !(noFilterOn && onlyPlacesWithoutListings)
+                    ) {
                     ElevatedFilterChip(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                         selected = openOnly,
                         onClick = { openOnly = !openOnly; app.vela.ui.SearchActions.openNow?.invoke(openOnly) },

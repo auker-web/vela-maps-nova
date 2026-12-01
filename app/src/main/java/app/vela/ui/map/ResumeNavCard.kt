@@ -19,6 +19,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.vela.R
@@ -34,6 +35,16 @@ import app.vela.ui.theme.isAppInDarkTheme
 @Composable
 internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
     val dark = isAppInDarkTheme()
+    // Nova: on a keypad the card starts with focus on Resume (it sat three DOWN presses away,
+    // behind the search box, the category chips and the map).
+    val resumeFocus = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+    val dpadFirst = app.vela.ui.rememberDpadFirstDevice()
+    androidx.compose.runtime.LaunchedEffect(dpadFirst) {
+        if (dpadFirst) repeat(40) {
+            if (runCatching { resumeFocus.requestFocus() }.isSuccess) return@LaunchedEffect
+            kotlinx.coroutines.delay(50)
+        }
+    }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = SheetPalette.bg(dark),
@@ -54,7 +65,7 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
             Row(Modifier.align(Alignment.End).padding(top = 8.dp)) {
                 TextButton(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::dismissResume) { Text(stringResource(R.string.mapscreen_dismiss)) }
                 Spacer(Modifier.width(8.dp))
-                Button(modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
+                Button(modifier = Modifier.focusRequester(resumeFocus).dpadHighlight(androidx.compose.foundation.shape.CircleShape), onClick = vm::resumeNav) { Text(stringResource(R.string.mapscreen_resume)) }
             }
         }
     }

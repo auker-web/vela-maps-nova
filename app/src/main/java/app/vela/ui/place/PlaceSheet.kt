@@ -5094,7 +5094,7 @@ private fun Modifier.bleed(start: androidx.compose.ui.unit.Dp, end: androidx.com
 }
 
 /** Place categories that name an area or a road, not a business (no opening hours by nature). */
-private val NOT_A_BUSINESS = setOf(
+internal val NOT_A_BUSINESS = setOf(
     "postal code", "zip code", "postcode", "city", "town", "village", "hamlet", "county", "state",
     "province", "country", "region", "district", "neighborhood", "neighbourhood", "suburb",
     "locality", "municipality", "township", "census-designated place", "unincorporated community",
