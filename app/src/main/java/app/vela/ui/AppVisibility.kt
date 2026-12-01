@@ -8,4 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
  *  wrongly parked. */
 object AppVisibility {
     val foreground = MutableStateFlow(true)
+
+    /** True only between MainActivity's onStart and onStop. Unlike [foreground] it starts false,
+     *  so a process that runs without the activity (Android Auto) never reads it as on screen. */
+    @Volatile var activityStarted = false
 }

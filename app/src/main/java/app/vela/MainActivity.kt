@@ -228,11 +228,13 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.vela.ui.AppVisibility.foreground.value = true
+        app.vela.ui.AppVisibility.activityStarted = true
     }
 
     override fun onStop() {
         super.onStop()
         app.vela.ui.AppVisibility.foreground.value = false
+        app.vela.ui.AppVisibility.activityStarted = false
         app.vela.ui.StartView.saveLast(this) // the view the map was left on, for the next launch
     }
 

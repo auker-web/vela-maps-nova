@@ -460,7 +460,16 @@ class NavigationService : Service() {
          *  by the ViewModel, does not depend on it. */
         fun start(context: Context) {
             runCatching {
-                ContextCompat.startForegroundService(context, Intent(context, NavigationService::class.java))
+                val intent = Intent(context, NavigationService::class.java)
+                // With the map on screen the app is in the foreground, so a plain start is allowed
+                // and onStartCommand still promotes the service with startForeground. This avoids
+                // startForegroundService's deadline: Android raises an ANR when startForeground
+                // has not run within 5 to 10 s, and on a slow phone the main thread can still be
+                // busy drawing the first navigation frame by then. Off screen (Android Auto, or
+                // the system refusing the plain start) it uses startForegroundService as before.
+                val started = app.vela.ui.AppVisibility.activityStarted &&
+                    runCatching { context.startService(intent) }.isSuccess
+                if (!started) ContextCompat.startForegroundService(context, intent)
             }.onFailure { Log.w(TAG, "could not start nav service", it) }
         }
 

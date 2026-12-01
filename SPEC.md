@@ -6850,6 +6850,15 @@ announces the turn without the street. The banner, the step list and the road pi
   undoes the rewrite. `consolidateExits` does. The traffic-light cue is added at speak time to
   whichever form is spoken (`NavEngine.lightLead`). `SpokenRoadNamesTest` pins both.
 
+#### Starting the nav service
+
+`NavigationService.start` uses a plain `startService` while `MainActivity` is started
+(`AppVisibility.activityStarted`), and `onStartCommand` still promotes the service with
+`startForeground`. `startForegroundService` gives the service 5 to 10 s to call
+`startForeground` or Android raises an ANR, and on a slow phone the main thread can still be
+drawing the first navigation frame. With no activity on screen (Android Auto), or when the
+system refuses the plain start, it uses `startForegroundService` as before.
+
 #### Live update notification
 
 On API 36 and above the nav notification asks to be promoted to a live update
