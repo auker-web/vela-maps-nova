@@ -288,7 +288,7 @@ adb:
 | Search overlay | The armed field. Down reaches the rows | Back |
 | Results sheet | The search bar keeps focus. Down reaches the filter chips and rows | Back clears the search |
 | Place sheet | The drag handle | Back |
-| Route chooser (`GoogleStyleDirectionsPanel`, the default) and the classic panel (`DirectionsPanel`) | The Drive tab | Back |
+| Route chooser (`GoogleStyleDirectionsPanel`, the default) and the classic panel (`DirectionsPanel`) | The Drive tab. The chooser asks again when the route arrives (the tabs are rebuilt then) and keeps asking for up to about 10 s while nothing in it has focus. A cold start from a navigation link can leave nothing focused (Compose places no focus before the first key), so the chooser also claims the first arrow (`FirstKeyFocus`) and that key lands on the Drive tab | Back |
 | Choose on map | The map target, engaged | OK confirms, Back cancels |
 | Step list | The first step, or the current step during a drive | Back |
 | Transit route detail (`RouteDetailSheet`) | The back arrow | Back |

@@ -127,6 +127,17 @@ fun rememberDpadMode(): Boolean {
 }
 
 /**
+ * Lets a screen take focus when it opened with nothing focused, which happens when a
+ * cold start opens it (a route from a navigation link): Compose places no focus until the first
+ * key, and that key would land on the first focusable on screen instead. MainActivity offers each
+ * arrow key to [claim] first. It returns true when it moved focus to its own start, and the key is
+ * then used up; it sets itself to null once its screen has had focus.
+ */
+object FirstKeyFocus {
+    @Volatile var claim: (() -> Boolean)? = null
+}
+
+/**
  * D-pad-FIRST initial focus (hard rule, docs/dpad.md): place focus on this element as soon
  * as the screen/overlay appears, so a D-pad user NEVER has to press a key just to "wake up"
  * focus - every screen or view must land already focused. Attach the returned

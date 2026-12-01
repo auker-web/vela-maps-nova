@@ -159,6 +159,9 @@ class MainActivity : ComponentActivity() {
         return b.build()
     }
 
+    /** The key whose down [app.vela.ui.FirstKeyFocus] used, so its up is used up too. */
+    private var firstKeyUp = 0
+
     @Deprecated("Deprecated in Java")
     /** The map keys (Settings > Navigation, issue #694). A key that types is offered only after
      *  nothing else took it, so a digit still types in a text field. */
@@ -170,7 +173,20 @@ class MainActivity : ComponentActivity() {
         }
         val typing = event.isPrintingKey
         if (!typing && app.vela.ui.MapKeys.handle(event)) return true
-        if (super.dispatchKeyEvent(event)) return true
+        // A screen opened with nothing focused (a route from a navigation link) takes the first
+        // arrow for its own start instead of the first focusable on screen (FirstKeyFocus).
+        val arrow = event.keyCode in DPAD_ARROWS
+        if (arrow && event.action == android.view.KeyEvent.ACTION_DOWN) {
+            if (app.vela.ui.FirstKeyFocus.claim?.invoke() == true) { firstKeyUp = event.keyCode; return true }
+        }
+        if (event.action == android.view.KeyEvent.ACTION_UP && event.keyCode == firstKeyUp) {
+            firstKeyUp = 0
+            return true
+        }
+        val handled = super.dispatchKeyEvent(event)
+        // Compose took its initial focus on that key; the screen can claim it now.
+        if (arrow && event.action == android.view.KeyEvent.ACTION_UP) app.vela.ui.FirstKeyFocus.claim?.invoke()
+        if (handled) return true
         if (app.vela.ui.SoftKeys.handle(event) { onBackPressedDispatcher.onBackPressed() }) return true
         return typing && app.vela.ui.MapKeys.handle(event)
     }
@@ -277,5 +293,12 @@ class MainActivity : ComponentActivity() {
                 vm.openSharedText(text)
             }
         }
+    }
+
+    private companion object {
+        val DPAD_ARROWS = setOf(
+            android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent.KEYCODE_DPAD_DOWN,
+            android.view.KeyEvent.KEYCODE_DPAD_LEFT, android.view.KeyEvent.KEYCODE_DPAD_RIGHT,
+        )
     }
 }

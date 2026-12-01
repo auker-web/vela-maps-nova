@@ -49,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -136,7 +137,36 @@ fun GoogleStyleDirectionsPanel(
     val ink = SheetPalette.ink(dark)
     val dim = SheetPalette.dim(dark)
     val collapsed = remember { mutableStateOf(true) } // Google opens at the summary, not the list
-    val firstFocus = app.vela.ui.rememberDpadAutoFocus() // D-pad: the panel opens on the Drive tab
+    // D-pad: the panel opens on the Drive tab. A navigation link opens it before the route is
+    // in, and the tabs are rebuilt when it arrives, which drops the focus they had and leaves
+    // nothing focused. So ask again when the route arrives, and keep asking (up to ~10 s) while
+    // nothing in the panel has focus. Focus the user put inside the panel is left alone. On a
+    // cold start Compose may place no focus before the first key, so until the panel has had
+    // focus it also claims the first arrow (FirstKeyFocus), which lands on the Drive tab.
+    val firstFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val dpadFirst = app.vela.ui.rememberDpadFirstDevice()
+    var panelHasFocus by remember { mutableStateOf(false) }
+    val routeReady = activeRoute != null || routes.isNotEmpty()
+    var everFocused by remember { mutableStateOf(false) }
+    androidx.compose.runtime.DisposableEffect(dpadFirst) {
+        val claim: () -> Boolean = claim@{
+            if (everFocused) {
+                app.vela.ui.FirstKeyFocus.claim = null
+                return@claim false
+            }
+            runCatching { firstFocus.requestFocus() }
+            panelHasFocus
+        }
+        if (dpadFirst) app.vela.ui.FirstKeyFocus.claim = claim
+        onDispose { if (app.vela.ui.FirstKeyFocus.claim === claim) app.vela.ui.FirstKeyFocus.claim = null }
+    }
+    LaunchedEffect(dpadFirst, routeReady) {
+        if (dpadFirst) repeat(200) {
+            if (panelHasFocus) return@LaunchedEffect
+            runCatching { firstFocus.requestFocus() }
+            kotlinx.coroutines.delay(50)
+        }
+    }
     // A third, smaller state below the summary (issue #616): the time and Start on one line, so a
     // small screen can see the route. Handle tap: summary <-> minimized (list -> summary); swipe
     // down from the summary minimizes, swipe up restores; a map pan minimizes.
@@ -205,7 +235,8 @@ fun GoogleStyleDirectionsPanel(
     }
 
     Card(
-        modifier.coversMap().fillMaxWidth(),
+        modifier.coversMap().fillMaxWidth()
+            .onFocusChanged { panelHasFocus = it.hasFocus; if (it.hasFocus) everFocused = true },
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = SheetPalette.bg(dark), contentColor = ink),
